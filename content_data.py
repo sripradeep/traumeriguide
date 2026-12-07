@@ -191,6 +191,8 @@ PROPERTY_RULES = [
 ADDRESS = "1580 W State Route 89A, Lot 6 · Sedona, AZ 86336"
 WIFI_NETWORK = "TraumeriWiFi"
 WIFI_PASSWORD = "5edon@123"
+BRAND = {"name": "Traumeri Sedona", "mark": "T"}
+GUIDE_FOR = "Traumeri Casita &amp; Traumeri Casa"
 
 CASITA = {
     "slug": "casita",
@@ -246,4 +248,69 @@ CASA = {
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/e9ba9029-95fd-4056-aa0f-acd777cfed7b.jpeg?im_w=1440", "Bedroom"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/1b2b63d5-0825-4899-b727-047395939421.jpeg?im_w=1440", "Kitchen"),
     ],
+}
+
+
+# ------------------------------------------------- CASA VERDE (50 View Dr) ---
+# A separate home, not on the Traumeri compound. "overrides" replaces any of
+# the shared values above for this page only; everything else is shared.
+CASAVERDE = {
+    "slug": "casaverde",
+    "name": "Casa Verde @West Sedona",
+    "title_word": "Getaway",
+    "tagline": "A pet-friendly 3-bedroom, 3-bath West Sedona home with an 8-person hot tub, a grill, and a fenced yard.",
+    "overview": ("Casa Verde is a pet-friendly 3-bedroom, 3-bath home in West Sedona, minutes from the shops, "
+        "restaurants, and trailheads along SR 89A. Spend the day on the red rock trails, then fire up the grill, "
+        "eat outside, and finish the evening in the 8-person hot tub under Sedona's dark skies. There's room for "
+        "families, friend groups, two couples traveling together — and your dog."),
+    "stats": [("Bedrooms","3"), ("Bathrooms","3"), ("Max Guests","8"),
+              ("To Uptown Sedona","~10 min"), ("To Tlaquepaque","~8 min"), ("To Devil's Bridge","~12 min")],
+    "checkin": "4:00 PM", "checkout": "11:00 AM",
+    "entry": ("Self check-in with a Yale smart lock — your door code is sent before arrival. Tap the Yale logo "
+        "to wake the keypad, enter your code, then press the checkmark (✓)."),
+    "parking_spot": "4", "parking_note": ("The driveway fits up to 4 standard-sized cars in a 2×2 layout (two side by side, "
+        "with room for two more directly behind them). When you arrive, pull right into the driveway."),
+    "amenities": ["8-person hot tub","Outdoor grill & outdoor dining","Fire pit","Fenced private yard with lawn & play area",
+        "Sun loungers","King, Queen, and Twin XL-over-Queen bunk + Queen sleeper sofa",
+        "3 full bathrooms (two with electric bidets)","Full kitchen with dual coffee maker (K-Cup + drip) — no dishwasher",
+        "Washer & dryer","Central A/C & heating","Smart TV & board games","Pack 'n Play & kids' dinnerware",
+        "High-speed WiFi","Free driveway parking (4 cars)","Pet friendly (up to 2, pet fee applies)"],
+    "rooms_note": ("Primary bedroom with a King bed, a second bedroom with a Queen bed, a bunk room with a Twin XL over a "
+        "Queen bunk bed, plus a Queen sleeper sofa in the living room."),
+    "photos": [
+        ("https://uc.orez.io/i/1bf29ee0e4594b96bb8643ce6ee1e822-Large", "Casa Verde @West Sedona"),
+        ("https://uc.orez.io/i/b8469a8a33e6401baed437d67b1b415d-Large", "Casa Verde @West Sedona"),
+        ("https://uc.orez.io/i/300a544dc92640c49242a3ba28020ff8-Large", "Casa Verde @West Sedona"),
+        ("https://uc.orez.io/i/c5ad070a49aa4263997c7cdc464d9fd5-Large", "Casa Verde @West Sedona"),
+        ("https://uc.orez.io/i/ad212a4fd25b4403932eba8e7db5ff91-Large", "Casa Verde @West Sedona"),
+    ],
+    "overrides": {
+        "BRAND": {"name": "Casa Verde Sedona", "mark": "C", "href": "#stay"},
+        "GUIDE_FOR": "Casa Verde @West Sedona",
+        "ADDRESS": "50 View Dr · Sedona, AZ 86336",
+        "WIFI_NETWORK": None,  # not in OwnerRez yet; add network + password to show them on the page
+        "WIFI_PASSWORD": None,
+        "DINING_INTRO": DINING_INTRO.replace("from the casitas", "from Casa Verde"),
+        "DINING_TIP": DINING_TIP.replace("For West Sedona walkable options, ", "Close to home, ")
+                                .replace(" are a 5–10 minute walk from the casitas — no car needed.",
+                                         " are just a few minutes away in West Sedona."),
+        "DINING": [dict(d, time="West Sedona", tags=["Nearby"] + d["tags"][1:],
+                        desc=d["desc"].replace("One of the few true walk-to spots from the casitas.",
+                                               "Just a few minutes away in West Sedona."))
+                   if d["name"] == "ChocolaTree Organic Eatery" else d for d in DINING],
+        "HIKES_INTRO": HIKES_INTRO.replace("from the casitas", "from Casa Verde"),
+        "GUEST_TIPS": [
+            {"h":"Getting Around","p":"A car is recommended for trailheads and day trips. Groceries, cafés, and restaurants along SR 89A in West Sedona are just a few minutes away. Download the AllTrails app before hiking for real-time conditions and closures."}
+            if t["h"] == "Getting Around" else
+            {"h":"Quiet Hours","p":"In line with City of Sedona ordinances, please keep noise to a minimum between 9:00 PM and 8:00 AM — Casa Verde is on a residential street with neighbors close by."}
+            if t["h"] == "Quiet Hours" else t
+            for t in GUEST_TIPS],
+        "PROPERTY_RULES": [
+            {"h":"Quiet Hours","p":"Casa Verde is in a residential neighborhood — please keep noise to a minimum between 9 PM and 8 AM. The home has a noise monitor and exterior security cameras only; there are no cameras inside."},
+            {"h":"Smoke-Free Home","p":"Casa Verde is entirely smoke-free, including vaping."},
+            {"h":"Pets","p":"Up to 2 pets are welcome with a pet fee. Please keep pets off the beds and out of the hot tub, and clean up after them in the yard."},
+            {"h":"Check-Out","p":"By 11:00 AM: leave beds and towels where they are, leave used dishes in the sink, turn off the lights, and lock all doors and windows."},
+            {"h":"Breakages","p":"Accidents happen — if something breaks, just let your host know. Minor issues are rarely charged; for anything larger, the cost will always be agreed with you first."},
+        ],
+    },
 }
