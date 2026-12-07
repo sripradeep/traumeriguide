@@ -190,10 +190,11 @@ def build_property_page(p):
 
 def build_landing():
     def pcard(p):
+        cover = p["photos"][0][0] if p.get("photos") else f"assets/img/{p['slug']}/exterior.jpg"
         return f'''<div class="property-card">
         <div class="ph" style="border-radius:0;">
-          <div class="ph-fallback">{c.ICONS['camera']}<div>Add {p['slug']}/exterior.jpg</div></div>
-          <img src="assets/img/{p['slug']}/exterior.jpg" alt="{p['name']}" loading="lazy">
+          <div class="ph-fallback">{c.ICONS['camera']}<div>{p['name']}</div></div>
+          <img src="{cover}" alt="{p['name']}" loading="lazy">
         </div>
         <div class="pc-body">
           <h3>{p['name']}</h3>
