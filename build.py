@@ -155,7 +155,7 @@ def property_home_section(p):
     </div>
   </section>'''
 
-def page_head(title, desc):
+def page_head(title, desc, theme=None):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -167,7 +167,7 @@ def page_head(title, desc):
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>'''
+<body{f' class="theme-{theme}"' if theme else ''}>'''
 
 def build_property_page(p):
     hero = f'''<section class="hero">
@@ -193,7 +193,7 @@ def build_property_page(p):
         '<script src="../assets/js/main.js"></script>',
         "</body></html>",
     ])
-    html = page_head(f"{p['name']} Guest Guide | Sedona, AZ", f"Guest guide for {p['name']} in Sedona, Arizona — house info, dining, hikes, spiritual sites, points of interest, scenic drives, and shopping.") + "\n" + body
+    html = page_head(f"{p['name']} Guest Guide | Sedona, AZ", f"Guest guide for {p['name']} in Sedona, Arizona — house info, dining, hikes, spiritual sites, points of interest, scenic drives, and shopping.", p.get("theme")) + "\n" + body
     out_dir = os.path.join(ROOT, p["slug"])
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w") as f:
