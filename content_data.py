@@ -256,6 +256,7 @@ CASA = {
 # the shared values above for this page only; everything else is shared.
 CASAVERDE = {
     "slug": "casaverde",
+    "theme": "verde",  # modern green palette, see .theme-verde in style.css
     "name": "Casa Verde @West Sedona",
     "title_word": "Getaway",
     "tagline": "A pet-friendly 3-bedroom, 3-bath West Sedona home with an 8-person hot tub, a grill, and a fenced yard.",
