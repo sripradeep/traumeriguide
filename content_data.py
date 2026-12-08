@@ -325,6 +325,7 @@ LANDING = {
     "lede": ("Three private red-rock homes in West Sedona, each with its own hot tub, and a full local guide "
              "to the trails, restaurants, vortexes, and views nearby."),
     "overrides": {
+        "BRAND": {"name": "Veedu Stays Sedona", "mark": "V"},
         "ADDRESS": "West Sedona · Sedona, Arizona",
         "GUIDE_FOR": "Traumeri Casita, Traumeri Casa &amp; Casa Verde",
     },

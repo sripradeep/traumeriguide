@@ -218,7 +218,7 @@ def build_landing():
       </div>'''
     nav_html = f'''<header class="nav">
     <div class="wrap">
-      <a class="brand" href="index.html"><span class="brand-mark">T</span>Traumeri Sedona</a>
+      {brand_html(c.LANDING)}
     </div>
   </header>'''
     hero = f'''<section class="hero landing-hero">
@@ -246,7 +246,7 @@ def build_landing():
         '<script src="assets/js/main.js"></script>',
         "</body></html>",
     ])
-    html = page_head("Traumeri Sedona | Guest Guide", f"Guest guide hub for {c.LANDING['guide_names']} in Sedona, Arizona.").replace('href="../assets', 'href="assets') + "\n" + body
+    html = page_head(f"{val(c.LANDING, 'BRAND')['name']} | Guest Guide", f"Guest guide hub for {c.LANDING['guide_names']} in Sedona, Arizona.").replace('href="../assets', 'href="assets') + "\n" + body
     with open(os.path.join(ROOT, "index.html"), "w") as f:
              f.write(html)
     print("wrote index.html", len(html), "bytes")
