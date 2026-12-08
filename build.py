@@ -5,6 +5,10 @@ import content_data as c
 
 ROOT = os.path.dirname(__file__)
 
+def val(p, key):
+    """A property's override for a shared content_data value, or the shared value."""
+    return (p or {}).get("overrides", {}).get(key, getattr(c, key))
+
 def ph(img_path, label, alt, big=False):
     """Photo placeholder block: shows real image if present, graceful fallback if not."""
     return f'''<div class="ph">
@@ -12,7 +16,7 @@ def ph(img_path, label, alt, big=False):
       <img src="{img_path}" alt="{alt}" loading="lazy">
     </div>'''
 
-def nav(active_root, rel=""):
+def nav(active_root, rel="", p=None):
     items = [
         ("Dining", "dining"), ("Hikes", "hikes"), ("Spiritual Sites", "spiritual"),
         ("Points of Interest", "poi"), ("Scenic Drives", "drives"), ("Shopping", "shopping"),
@@ -22,13 +26,18 @@ def nav(active_root, rel=""):
     home_href = "#stay" if active_root else f"{rel}index.html"
     return f'''<header class="nav">
     <div class="wrap">
-      <a class="brand" href="{rel}index.html"><span class="brand-mark">T</span>Traumeri Sedona</a>
+      {brand_html(p, rel)}
       <nav class="navlinks">
         <a class="home-link" href="{home_href}">Your Stay</a>
         {links}
       </nav>
     </div>
   </header>'''
+
+def brand_html(p=None, rel=""):
+    b = val(p, "BRAND")
+    href = b.get("href") or f"{rel}index.html"
+    return f'<a class="brand" href="{href}"><span class="brand-mark">{b["mark"]}</span>{b["name"]}</a>'
 
 def card_grid(items, img_dir):
     cards = []
@@ -71,8 +80,8 @@ def section(kicker, heading, accent_word, lede, intro, tip, items, img_dir, anch
     </div>
   </section>'''
 
-def guest_tips_section():
-    cards = "".join(f'<div class="rule-card"><h4>{t["h"]}</h4><p>{t["p"]}</p></div>' for t in c.GUEST_TIPS)
+def guest_tips_section(p=None):
+    cards = "".join(f'<div class="rule-card"><h4>{t["h"]}</h4><p>{t["p"]}</p></div>' for t in val(p, "GUEST_TIPS"))
     return f'''<section id="tips" class="section alt">
     <div class="wrap">
       <div class="section-head">
@@ -85,13 +94,14 @@ def guest_tips_section():
     </div>
   </section>'''
 
-def footer():
+def footer(p=None):
+    b = val(p, "BRAND")
     return f'''<footer>
     <div class="wrap">
-      <div class="brand"><span class="brand-mark">T</span>Traumeri Sedona</div>
-      <p>{c.ADDRESS}</p>
+      <div class="brand"><span class="brand-mark">{b["mark"]}</span>{b["name"]}</div>
+      <p>{val(p, "ADDRESS")}</p>
       <p>Questions about your stay? Email <a href="mailto:veedu.stays@gmail.com">veedu.stays@gmail.com</a></p>
-      <p class="legal">An independently published guest guide for Traumeri Casita &amp; Traumeri Casa. Not affiliated with Airbnb. Hours, prices, and details for third-party businesses are approximate and may change — please confirm directly before visiting. Updated June 2026.</p>
+      <p class="legal">An independently published guest guide for {val(p, "GUIDE_FOR")}. Not affiliated with Airbnb. Hours, prices, and details for third-party businesses are approximate and may change — please confirm directly before visiting. Updated June 2026.</p>
       <p class="legal">Local-guide photos courtesy of Wikimedia Commons contributors, used under their respective free licenses.</p>
     </div>
   </footer>'''
@@ -99,7 +109,7 @@ def footer():
 def property_home_section(p):
     stats = "".join(f'<div class="stat-box"><div class="label">{l}</div><div class="value">{v}</div></div>' for l, v in p["stats"])
     amenities = "".join(f"<li>{a}</li>" for a in p["amenities"])
-    rules = "".join(f'<div class="rule-card"><h4>{r["h"]}</h4><p>{r["p"]}</p></div>' for r in c.PROPERTY_RULES)
+    rules = "".join(f'<div class="rule-card"><h4>{r["h"]}</h4><p>{r["p"]}</p></div>' for r in val(p, "PROPERTY_RULES"))
     if p.get("photos"):
         photos = "".join(ph(url, label, label) for url, label in p["photos"])
     else:
@@ -110,6 +120,9 @@ def property_home_section(p):
             ph(f"../assets/img/{p['slug']}/bedroom.jpg", "Add bedroom.jpg", f"{p['name']} bedroom"),
             ph(f"../assets/img/{p['slug']}/kitchen.jpg", "Add kitchen.jpg", f"{p['name']} kitchen"),
         ])
+    wifi_net, wifi_pw = val(p, "WIFI_NETWORK"), val(p, "WIFI_PASSWORD")
+    wifi = (f'''<div class="row"><b>WiFi Network:</b> <code>{wifi_net}</code></div>
+        <div class="row"><b>WiFi Password:</b> <code>{wifi_pw}</code></div>''' if wifi_net else "")
     return f'''<section id="stay" class="section">
     <div class="wrap">
       <div class="section-head">
@@ -122,8 +135,7 @@ def property_home_section(p):
       <p style="max-width:760px;margin:0 auto 32px;color:var(--ink);">{p['overview']}</p>
       <div class="stat-grid">{stats}</div>
       <div class="info-card">
-        <div class="row"><b>WiFi Network:</b> <code>{c.WIFI_NETWORK}</code></div>
-        <div class="row"><b>WiFi Password:</b> <code>{c.WIFI_PASSWORD}</code></div>
+        {wifi}
         <div class="row"><b>Check-in:</b> {p['checkin']} &nbsp;·&nbsp; <b>Check-out:</b> {p['checkout']}</div>
         <div class="row"><b>Entry:</b> {p['entry']}</div>
         <div class="row"><b>Sleeping arrangements:</b> {p['rooms_note']}</div>
@@ -160,24 +172,24 @@ def page_head(title, desc):
 def build_property_page(p):
     hero = f'''<section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">{c.ADDRESS}</div>
+      <div class="hero-badge">{val(p, "ADDRESS")}</div>
       <h1>Your Sedona <span class="italic-accent">{p['title_word']}</span></h1>
       <p class="lede">{p['tagline']}</p>
       <a class="btn" href="#stay">{c.ICONS['arrow']}Explore Your Guide</a>
     </div>
   </section>'''
     body = "\n".join([
-        nav(active_root=True, rel="../"),
+        nav(active_root=True, rel="../", p=p),
         hero,
         property_home_section(p),
-        section("Eat &amp; Drink", "Local", "Dining", "Where to eat, from walkable cafes to the best reservation in town.", c.DINING_INTRO, c.DINING_TIP, c.DINING, "dining", "dining", alt=True),
-        section("On Foot", "Sedona", "Hikes", "Red rock trails for every energy level, all within a short drive.", c.HIKES_INTRO, c.HIKES_TIP, c.HIKES, "hikes", "hikes"),
-        section("Sacred Ground", "Vortexes &amp;", "Spiritual Sites", "Four famous energy vortexes, plus two quieter places for reflection.", c.SPIRITUAL_INTRO, c.SPIRITUAL_TIP, c.SPIRITUAL, "spiritual", "spiritual", alt=True),
-        section("Worth The Detour", "Points of", "Interest", "State parks, ancient ruins, and only-in-Sedona experiences.", c.POI_INTRO, c.POI_TIP, c.POI, "poi", "poi"),
-        section("Behind The Wheel", "Scenic", "Drives", "Big views without leaving the car — from a quick loop to a half-day out-and-back.", c.DRIVES_INTRO, c.DRIVES_TIP, c.DRIVES, "drives", "drives", alt=True),
-        section("Browse &amp; Buy", "Sedona", "Shopping", "Art villages, crystal shops, and Native American trading posts.", c.SHOPPING_INTRO, c.SHOPPING_TIP, c.SHOPPING, "shopping", "shopping"),
-        guest_tips_section(),
-        footer(),
+        section("Eat &amp; Drink", "Local", "Dining", "Where to eat, from walkable cafes to the best reservation in town.", val(p, "DINING_INTRO"), val(p, "DINING_TIP"), val(p, "DINING"), "dining", "dining", alt=True),
+        section("On Foot", "Sedona", "Hikes", "Red rock trails for every energy level, all within a short drive.", val(p, "HIKES_INTRO"), val(p, "HIKES_TIP"), val(p, "HIKES"), "hikes", "hikes"),
+        section("Sacred Ground", "Vortexes &amp;", "Spiritual Sites", "Four famous energy vortexes, plus two quieter places for reflection.", val(p, "SPIRITUAL_INTRO"), val(p, "SPIRITUAL_TIP"), val(p, "SPIRITUAL"), "spiritual", "spiritual", alt=True),
+        section("Worth The Detour", "Points of", "Interest", "State parks, ancient ruins, and only-in-Sedona experiences.", val(p, "POI_INTRO"), val(p, "POI_TIP"), val(p, "POI"), "poi", "poi"),
+        section("Behind The Wheel", "Scenic", "Drives", "Big views without leaving the car — from a quick loop to a half-day out-and-back.", val(p, "DRIVES_INTRO"), val(p, "DRIVES_TIP"), val(p, "DRIVES"), "drives", "drives", alt=True),
+        section("Browse &amp; Buy", "Sedona", "Shopping", "Art villages, crystal shops, and Native American trading posts.", val(p, "SHOPPING_INTRO"), val(p, "SHOPPING_TIP"), val(p, "SHOPPING"), "shopping", "shopping"),
+        guest_tips_section(p),
+        footer(p),
         '<script src="../assets/js/main.js"></script>',
         "</body></html>",
     ])
@@ -190,10 +202,11 @@ def build_property_page(p):
 
 def build_landing():
     def pcard(p):
+        cover = p["photos"][0][0] if p.get("photos") else f"assets/img/{p['slug']}/exterior.jpg"
         return f'''<div class="property-card">
         <div class="ph" style="border-radius:0;">
-          <div class="ph-fallback">{c.ICONS['camera']}<div>Add {p['slug']}/exterior.jpg</div></div>
-          <img src="assets/img/{p['slug']}/exterior.jpg" alt="{p['name']}" loading="lazy">
+          <div class="ph-fallback">{c.ICONS['camera']}<div>{p['name']}</div></div>
+          <img src="{cover}" alt="{p['name']}" loading="lazy">
         </div>
         <div class="pc-body">
           <h3>{p['name']}</h3>
@@ -241,3 +254,4 @@ if __name__ == "__main__":
     build_landing()
     build_property_page(c.CASITA)
     build_property_page(c.CASA)
+    build_property_page(c.CASAVERDE)
