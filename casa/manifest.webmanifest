@@ -1,7 +1,7 @@
 {
   "name": "Traumeri Casa Guest Guide",
   "short_name": "Casa",
-  "description": "A spacious 2-bedroom home with two patios, a hot tub, and a fireplace \u2014 sleeps up to 6.",
+  "description": "A spacious 2-bedroom home with two patios, a hot tub, and a fire pit \u2014 sleeps up to 6.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

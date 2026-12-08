@@ -2,6 +2,8 @@
 """Structured content for the Traumeri Sedona guest guides."""
 
 ICONS = {
+    "flame": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.6 0-3.6-2.5-5.7-4-8.4-.5 2-1.6 3-2.7 3.4C12.6 7 11 4.2 8.5 2.5 8.8 6 5 8.6 5 15.4 5 19.3 8 22 12 22z"/></svg>',
+    "drop": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5s7 7.6 7 12.5a7 7 0 0 1-14 0c0-4.9 7-12.5 7-12.5z"/></svg>',
     "download": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg>',
     "share": '<svg class="inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>',
     "spa": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 14h18v3a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M8 10c0-1.5 1-1.5 1-3s-1-1.5-1-3M12 10c0-1.5 1-1.5 1-3s-1-1.5-1-3M16 10c0-1.5 1-1.5 1-3s-1-1.5-1-3"/></svg>',
@@ -199,8 +201,9 @@ PROPERTY_RULES = [
     {"h":"Quiet Hours","p":"This is a friendly residential compound — please keep noise to a minimum between 9 PM and 8 AM out of respect for neighbors and the other Traumeri home onsite."},
     {"h":"Smoke-Free Home","p":"Both casitas are entirely smoke-free, indoors and out, including vaping. A cleaning fee applies for any violation."},
     {"h":"No Parties","p":"Parties and events are not permitted. Please keep visitors to the registered guests on your booking."},
-    {"h":"Your Home, Your Spaces","p":"The lot holds two separate homes and there are no shared facilities. Traumeri Casita has its own fenced backyard, outdoor dining area, and bistro seating; Traumeri Casa has the paver patio with the dining area and fireplace in the middle of the property. Please use only the outdoor areas and amenities of the home you booked."},
+    {"h":"Your Home, Your Spaces","p":"The lot holds two separate homes and there are no shared facilities. Traumeri Casita has its own fenced backyard, outdoor dining area, and bistro seating; Traumeri Casa has the back patio with its hot tub, and the paver patio in the middle of the property with the dining area, fire pit, and grill. Please use only the outdoor areas and amenities of the home you booked."},
     {"h":"Extra Vehicles","p":"Please park only in your assigned space and keep the open area between the spots clear so everyone can get in and out. If you're bringing more cars than your home has spots, please plan on parking off the property nearby."},
+    {"h":"Home Safety","p":"For your peace of mind, the home has smoke and carbon monoxide alarms, and a fire extinguisher and first aid kit in the kitchen area and bathroom vanity. There are security cameras at the property entrance and doors only — never inside. In an emergency, call 911."},
     {"h":"Pets","p":"Pets are welcome with prior approval and as noted on your booking — please keep pets supervised at all times and clean up after them."},
     {"h":"Breakages","p":"Accidents happen — if something breaks, just let your host know. Minor issues are rarely charged; for anything larger, the cost will always be agreed with you first."},
 ]
@@ -261,6 +264,27 @@ HOWTO_HOT_TUB_CASAVERDE = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
              "tub heats, and the wrong setting can leave the water cold."),
    "p": ("Water not as warm as you'd like? Message us and we'll check it. If a setting was changed, it can take several "
          "hours to heat back up, so keep the cover on while it warms.")}
+
+HOWTO_GRILL = {"h": "BBQ Grill", "icon": "flame", "p": (
+    "The grill on the paved patio is yours to use. When you're done cooking, give the grates a quick brush so "
+    "it's ready for the next guests. A grill left very dirty may mean an extra cleaning fee.")}
+
+# Casa: DeerValley smart waterfall workstation sink.
+HOWTO_SMART_SINK = {"h": "Smart Kitchen Sink", "icon": "drop",
+    "intro": "The kitchen sink has four water modes, chosen with the piano-style buttons on the sink.", "steps": [
+    "<b>Faucet</b> for everyday washing, <b>Waterfall</b> for a wide sheet of water into the sink, and <b>Rainfall</b> for a gentle spray to rinse produce.",
+    "<b>Cup Washer:</b> turn a glass or mug upside down and press it onto the rinser to clean the inside.",
+    "Turn the knob to set the water temperature. The digital display shows how warm the water is.",
+    "Press the button again to switch that mode off when you're done.",
+]}
+
+# Casa: LG induction range.
+HOWTO_INDUCTION = {"h": "Induction Cooktop", "icon": "flame",
+    "intro": "The LG range has an induction cooktop. It heats the pan itself, so it's fast and the glass stays cooler.", "steps": [
+    "Use the pots and pans in the kitchen; they all work on induction. Induction only heats magnetic cookware, so glass, aluminum, and copper pans won't heat.",
+    "Set the pan on a cooking zone, touch that zone's control, and set the heat level.",
+    "Turn the zone off when you're done. The glass stays hot for a while after cooking, so give it a few minutes before wiping it.",
+], "p": "Buttons not responding? The controls may be locked. Press and hold <b>Lock</b> for about 3 seconds to unlock them. A soft hum while cooking is normal for induction."}
 
 # Casita: Keurig K-Mini Plus (single serve).
 HOWTO_COFFEE_KMINI = {"h": "Coffee Maker", "icon": "coffee", "steps": [
@@ -367,25 +391,26 @@ CASA = {
     "name": "Traumeri Casa",
     "walk_map": dict(TRAUMERI_WALK_MAP, home=dict(TRAUMERI_WALK_MAP["home"], name="Traumeri Casa")),
     "title_word": "Retreat",
-    "tagline": "A spacious 2-bedroom home with two patios, a hot tub, and a fireplace — sleeps up to 6.",
+    "tagline": "A spacious 2-bedroom home with two patios, a hot tub, and a fire pit — sleeps up to 6.",
     "overview": ("Traumeri Casa is the larger of two independent homes on the same quiet Sedona compound — "
         "a fully remodeled 2-bedroom retreat with a king bedroom, a queen bedroom, and a sleeper sofa, "
-        "comfortably sleeping up to six. The paved outdoor living area in the middle of the property anchors "
-        "the stay: a hot tub, a fireplace, a BBQ grill, and a long dining table set against red rock and "
-                "mountain views, with two dedicated parking spots just steps from the door."),
+        "comfortably sleeping up to six. Soak in the hot tub on the back patio, then gather in the paved outdoor "
+        "living area in the middle of the property, with a fire pit, a BBQ grill, and a long dining table set "
+        "against red rock and mountain views. Two dedicated parking spots are just steps from the door."),
     "stats": [("Bedrooms","2"), ("Bathrooms","2"), ("Max Guests","6"),
               ("To Uptown Sedona","~10 min"), ("To Tlaquepaque","~8 min"), ("To Devil's Bridge","~12 min")],
     "checkin": "4:00 PM", "checkout": "11:00 AM",
     "entry": "Self check-in with a smart lock — your door code is sent about 24 hours before arrival. Enter through the patio.",
     "parking_spot": "1–2", "parking_note": "2 dedicated spots — Spaces #1 and #2. Please keep the open area between spots clear for the other home's guests.",
-    "amenities": ["Private hot tub","Fireplace on the paved patio","BBQ grill","King bed + queen bed + sleeper sofa",
+    "amenities": ["Private hot tub on the back patio","Fire pit on the paved patio","BBQ grill","King bed + queen bed + sleeper sofa",
         "Fully remodeled kitchen with coffee nook","Dining seats up to 6","Front patio seating","In-unit washer/dryer",
         "High-speed WiFi","Free parking (2 spots)","Pet friendly (with approval)"],
     "rooms_note": "1 king bedroom, 1 queen bedroom, plus a sleeper sofa in the living room — comfortably sleeps up to 6.",
     "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
     "checkout_steps": ["Leave beds and towels right where they are.", "Pop any used dishes in the dishwasher.",
                        "Turn off the lights and fans.", "Lock all doors and windows."],
-    "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASA, HOWTO_COFFEE_KDUO, HOWTO_THERMOSTAT, HOWTO_TV, HOWTO_UMBRELLAS],
+    "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASA, HOWTO_INDUCTION, HOWTO_SMART_SINK, HOWTO_COFFEE_KDUO,
+               HOWTO_THERMOSTAT, HOWTO_GRILL, HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/43e0a778-5d90-4fd0-9310-42700ad99d88.jpeg?im_w=1440", "Traumeri Casa exterior"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/8ea11539-f9f7-4f28-8037-215eea4c2a53.jpeg?im_w=1440", "Living room"),
