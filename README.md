@@ -30,15 +30,19 @@ Don't hand-edit the HTML files — they're generated. Instead:
    and `casa/index.html`.
 3. Commit and push (see below).
 
-## Updating the Casa Verde walking map
+## Updating the walking maps
 
-The "Walkable from Casa Verde" map is built from `assets/maps/casaverde-walking.kml`
-(an OpenStreetMap map, no Google account shown). To change the places:
+The "Walkable from …" maps on all three guides are built from
+`assets/maps/west-sedona-walking.kml` (an OpenStreetMap map, no Google account
+shown). Each page sets its own house position in `content_data.py` (`walk_map`
+→ `home`), so walk times are measured from that house; Traumeri Casita and Casa
+share `TRAUMERI_WALK_MAP`, whose `notes` reword notes that only make sense from
+Casa Verde. To change the places:
 
 1. Edit the places in Google My Maps (or any tool that exports KML). Each folder
    becomes a filter on the page; each place needs coordinates.
 2. Export it: ⋮ → **Export to KML/KMZ** → tick **Export to a .KML file**.
-3. Replace `assets/maps/casaverde-walking.kml` with the new file, run
+3. Replace `assets/maps/west-sedona-walking.kml` with the new file, run
    `python3 build.py`, and commit.
 
 The popup shows each place's category and `Notes` from the KML description.

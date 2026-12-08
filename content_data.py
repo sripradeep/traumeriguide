@@ -201,9 +201,28 @@ WIFI_PASSWORD = "5edon@123"
 BRAND = {"name": "Traumeri Sedona", "mark": "T"}
 GUIDE_FOR = "Traumeri Casita &amp; Traumeri Casa"
 
+# Walking map for the Traumeri lot: same places file as Casa Verde, with walk
+# times from the Traumeri lot. "notes" replaces KML notes written from Casa
+# Verde's point of view.
+TRAUMERI_WALK_MAP = {
+    "title": "Walkable from Traumeri",
+    "text": ("Restaurants, coffee, groceries, parks, and trailheads within a short walk of the house. "
+             "Tap a pin or a name for details and walking directions."),
+    "kml": "assets/maps/west-sedona-walking.kml",
+    "home": {"name": "Traumeri Casita & Casa", "address": "1580 W State Route 89A, Sedona, AZ 86336",
+             "lat": 34.8655567, "lng": -111.7881266},  # from OwnerRez
+    "notes": {
+        "Spa of Sedona": "Full-service day spa on 89A for post-hike massages and facials.",
+        "Northview Park / Northview Road": "Quiet neighborhood green space just south of 89A for easy morning or sunset strolls.",
+        "Starbucks Coffee Company (89A)": "Early-opening coffee stop for pre-sunrise hikes.",
+        "Walgreens": "Late-night pharmacy, toiletries, snacks, and travel essentials.",
+    },
+}
+
 CASITA = {
     "slug": "casita",
     "name": "Traumeri Casita",
+    "walk_map": dict(TRAUMERI_WALK_MAP, home=dict(TRAUMERI_WALK_MAP["home"], name="Traumeri Casita")),
     "title_word": "Hideaway",
     "tagline": "A cozy 1-bedroom casita with a private hot tub, steps from West Sedona's restaurants and trails.",
     "overview": ("Traumeri Casita is the smaller of two independent homes on a quiet, gated Sedona "
@@ -232,6 +251,7 @@ CASITA = {
 CASA = {
     "slug": "casa",
     "name": "Traumeri Casa",
+    "walk_map": dict(TRAUMERI_WALK_MAP, home=dict(TRAUMERI_WALK_MAP["home"], name="Traumeri Casa")),
     "title_word": "Retreat",
     "tagline": "A spacious 2-bedroom home with two patios, a hot tub, and a fireplace — sleeps up to 6.",
     "overview": ("Traumeri Casa is the larger of two independent homes on the same quiet Sedona compound — "
@@ -289,7 +309,7 @@ CASAVERDE = {
                  "Tap a pin or a name for details and walking directions."),
         # Places come from a KML file, e.g. exported from Google My Maps
         # (Export to KML/KMZ > "Export to a .KML file"). Replace the file to update the map.
-        "kml": "assets/maps/casaverde-walking.kml",
+        "kml": "assets/maps/west-sedona-walking.kml",
         "home": {"name": "Casa Verde", "address": "50 View Dr, Sedona, AZ 86336",
                  "lat": 34.8621673, "lng": -111.7892974},  # from OwnerRez
     },
