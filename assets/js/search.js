@@ -80,7 +80,7 @@
 
   function go(e) {
     close();
-    if (e.h && e.h.indexOf('mailto:') === 0) { location.href = e.h; return; }
+    if (e.h && /^(mailto|tel|sms):/.test(e.h)) { location.href = e.h; return; }
     if (e.b !== undefined) {
       var btn = document.querySelector('.wm-list button[data-id="' + e.b + '"]');
       if (btn) { btn.click(); flash(btn.closest('li')); }

@@ -118,7 +118,7 @@ def footer(p=None, rel=""):
     <div class="wrap">
       <div class="brand">{mark}{b["name"]}</div>{host}
       <p>{val(p, "ADDRESS")}</p>
-      <p>Questions about your stay? Email <a href="mailto:{c.CONTACT_EMAIL}">{c.CONTACT_EMAIL}</a></p>
+      <p>Questions about your stay? Text us at <a href="sms:{c.CONTACT_TEL}">{c.CONTACT_PHONE}</a> (preferred) or email <a href="mailto:{c.CONTACT_EMAIL}">{c.CONTACT_EMAIL}</a></p>
       <p class="legal">An independently published guest guide for {val(p, "GUIDE_FOR")}. Not affiliated with Airbnb. Hours, prices, and details for third-party businesses are approximate and may change — please confirm directly before visiting. Updated June 2026.</p>
       <p class="legal">Local-guide photos courtesy of Wikimedia Commons contributors, used under their respective free licenses.</p>
     </div>
@@ -443,6 +443,8 @@ def search_index(p):
     add("Amenities", "Essentials", ", ".join(p["amenities"]), "amenities", "features included provided")
     if p.get("walk_map"):
         add("Walking map", "Essentials", p["walk_map"]["text"], "walk-map", "walk walkable nearby map distance", 1)
+    add("Text the host", "Essentials", f"Text Veedu Stays at {c.CONTACT_PHONE} — the quickest way to reach us", "sms:" + c.CONTACT_TEL,
+        "phone call text sms number contact help host emergency")
     add("Email the host", "Essentials", f"Questions about your stay? Email {c.CONTACT_EMAIL}", "mailto:" + c.CONTACT_EMAIL,
         "contact help message host problem issue")
     for h in p.get("howtos", []):

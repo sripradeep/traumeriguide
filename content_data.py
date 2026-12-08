@@ -13,6 +13,7 @@ ICONS = {
     "snow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>',
     "tv": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
     "sun": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    "trash": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 3h4l1 4H9z"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>',
     "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>',
     "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-7.2-7-12a7 7 0 1 1 14 0c0 4.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
     "clock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
@@ -28,6 +29,8 @@ ICONS = {
 }
 
 CONTACT_EMAIL = "veedu.stays@gmail.com"
+CONTACT_PHONE = "(561) 907-7476"
+CONTACT_TEL = "+15619077476"
 VEEDU_LOGO = "assets/img/veedu-logo.svg"  # host logo: every page header, landing footer, and "Hosted by" in home footers
 
 # ---------------------------------------------------------------- DINING ----
@@ -193,11 +196,13 @@ SHOPPING = [
 # --------------------------------------------------------- GUEST TIPS ------
 GUEST_TIPS = [
     {"h":"Getting Around","p":"A car is recommended for trailheads and day trips, though West Sedona (ChocolaTree, Vespa Cafe, Whole Foods) is genuinely walkable from the casitas. Download the AllTrails app before hiking for real-time conditions and closures."},
-    {"h":"Red Rock Pass","p":"Most Forest Service trailheads (Devil's Bridge, Cathedral Rock, Bell Rock, Boynton Canyon, and more) require a $5 day pass or $15 weekly pass, sold at trailhead kiosks and local visitor centers. An America the Beautiful annual pass also works."},
+    {"h":"Trailhead Parking &amp; Red Rock Pass","p":"Most Forest Service trailheads (Devil's Bridge, Cathedral Rock, Bell Rock, Boynton Canyon, and more) need a Red Rock Pass displayed on your dashboard. Buy a daily or weekly pass at trailhead kiosks, the Sedona Chamber of Commerce visitor center, or many local stores &mdash; an America the Beautiful pass also works. Popular lots fill by mid-morning, so start early or take the free trailhead shuttle. <a href=\"https://www.fs.usda.gov/r03/coconino/passes\" target=\"_blank\" rel=\"noopener\">Current pass details &rarr;</a>"},
+    {"h":"Free Trailhead Shuttle","p":"The free Sedona Shuttle runs from park-and-ride lots to the Cathedral Rock, Soldier Pass, Little Horse, Dry Creek Vista, and Mescal trailheads. Dry Creek Vista and Mescal are the easiest ways to reach Devil's Bridge without hunting for parking. Days and hours change with the season. <a href=\"https://www.sedonashuttle.com\" target=\"_blank\" rel=\"noopener\">Check the current schedule &rarr;</a>"},
+    {"h":"Verde Shuttle Around Town","p":"The Verde Shuttle runs along SR 89A through West Sedona, Uptown, and Tlaquepaque, and on to Cottonwood &mdash; handy for dinner in Uptown without looking for parking. Fares are a couple of dollars. <a href=\"https://www.verdeshuttle.com\" target=\"_blank\" rel=\"noopener\">Stops and hours &rarr;</a>"},
     {"h":"Best Time to Visit","p":"March–May and September–November bring the most comfortable hiking temperatures. Summer days run hot (90s°F) but evenings cool off pleasantly at Sedona's ~4,500 ft elevation — start hikes by 7am in summer."},
     {"h":"Quiet Hours","p":"In line with City of Sedona ordinances, please keep noise to a minimum between 9:00 PM and 8:00 AM — both casitas sit in a residential compound shared with neighbors."},
     {"h":"Wildlife Note","p":"Javelina, coyotes, and the occasional rattlesnake are present in the area, especially around dusk — keep a respectful distance and keep pets leashed outdoors."},
-    {"h":"Emergency Contacts","p":"Sedona Fire & Police (non-emergency): 928-282-3100 · Verde Valley Medical Center: 928-639-6000 · For anything property-related, email veedu.stays@gmail.com anytime."},
+    {"h":"Emergency &amp; Medical","p":"In an emergency, call <b>911</b>. The nearest emergency room is the Sedona Emergency Department at Verde Valley Medical Center's Sedona campus, 3700 W State Route 89A in West Sedona (open 24/7, 928-204-4100). The main hospital is Verde Valley Medical Center, 269 S Candy Lane in Cottonwood. Sedona Fire &amp; Police (non-emergency): 928-282-3100. For anything about the home, text Veedu Stays at <a href=\"sms:+15619077476\">(561) 907-7476</a> (the quickest way to reach us) or email <a href=\"mailto:veedu.stays@gmail.com\">veedu.stays@gmail.com</a>."},
 ]
 
 PROPERTY_RULES = [
@@ -268,9 +273,43 @@ HOWTO_HOT_TUB_CASAVERDE = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
    "p": ("Water not as warm as you'd like? Message us and we'll check it. If a setting was changed, it can take several "
          "hours to heat back up, so keep the cover on while it warms.")}
 
-HOWTO_GRILL = {"h": "BBQ Grill", "icon": "flame", "p": (
-    "The grill on the paved patio is yours to use. When you're done cooking, give the grates a quick brush so "
-    "it's ready for the next guests. A grill left very dirty may mean an extra cleaning fee.")}
+def howto_trash(where):
+    return {"h": "Trash &amp; Recycling", "icon": "trash", "p": (
+        f"The trash and recycling bins are kept {where}. Please bag kitchen trash and drop it in the bins whenever "
+        "it fills up, and keep the lids closed &mdash; javelinas and other wildlife will go after an open bin. "
+        "Before you check out, take any remaining trash out to the bins.")}
+
+FIRE_RESTRICTIONS = (
+    "<b>Fire restrictions:</b> when Sedona Fire District has Stage I or Stage II fire restrictions in place "
+    "(usually late spring through summer), wood and charcoal fires are not allowed &mdash; that includes wood-burning "
+    "fire pits. Propane grills are still fine. Check the current stage at "
+    "<a href=\"https://www.sedonafire.org/fire-restrictions/\" target=\"_blank\" rel=\"noopener\">sedonafire.org</a> before you light a fire.")
+PROPANE_STEPS = [
+    "Open the grill lid, then open the propane tank valve by turning it counter-clockwise.",
+    "Turn a burner knob to high and press the igniter. Light the other burners the same way.",
+    "Let it heat for about 10 minutes with the lid closed before you start cooking.",
+    "When you're done, turn every burner knob off, then close the tank valve (clockwise).",
+    "Give the grates a quick brush while they're still warm so the grill is ready for the next guests.",
+]
+PROPANE_NOTE = "Propane is on us &mdash; if the tank runs low, just let us know and we'll replace it."
+
+HOWTO_GRILL_CASITA = {"h": "Propane BBQ", "icon": "flame", "steps": PROPANE_STEPS, "p": PROPANE_NOTE}
+HOWTO_GRILL_CASA = {"h": "Propane Grill &amp; Fire Pit", "icon": "flame", "wide": True,
+    "intro": "The propane grill and the propane fire pit are on the paved patio and are yours to use.",
+    "steps": PROPANE_STEPS + [
+        "<b>Fire pit:</b> turn its control knob on to light it, and turn it fully off when you head inside.",
+    ],
+    "p": PROPANE_NOTE + " Never leave the fire pit burning unattended, and keep it off when it's windy."}
+HOWTO_GRILL_CASAVERDE = {"h": "Propane BBQ &amp; Wood Fire Pit", "icon": "flame", "wide": True,
+    "intro": "Casa Verde has a propane BBQ and a wood-burning fire pit with a grill grate you can cook over.",
+    "steps": PROPANE_STEPS + [
+        "<b>Fire pit:</b> use only dry firewood &mdash; no trash, paper plates, or yard waste. There may be some firewood "
+        "left from earlier guests; more is sold at local grocery stores and gas stations.",
+        "Keep an adult with the fire the whole time, and skip it on windy evenings.",
+        "Before you go to bed, drown the fire with water and stir the ashes until they're cool to the touch.",
+    ],
+    "alert": FIRE_RESTRICTIONS,
+    "p": PROPANE_NOTE}
 
 # Casa: DeerValley smart waterfall workstation sink.
 HOWTO_SMART_SINK = {"h": "Smart Kitchen Sink", "icon": "drop",
@@ -393,7 +432,8 @@ CASITA = {
     "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
     "checkout_steps": ["Leave beds and towels right where they are.", "Leave any used dishes in the sink.",
                        "Turn off the lights.", "Lock all doors and windows."],
-    "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASITA, HOWTO_SLEEPER, HOWTO_COFFEE_KMINI, HOWTO_SPLIT_AC, HOWTO_TV, HOWTO_UMBRELLAS],
+    "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASITA, HOWTO_SLEEPER, HOWTO_COFFEE_KMINI, HOWTO_SPLIT_AC, HOWTO_GRILL_CASITA, howto_trash("by the mailbox"),
+               HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/322dcd9c-a460-4a1b-92de-258159199cc4.jpeg?im_w=1440", "Traumeri Casita exterior"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/d818c5af-fb22-44e9-b802-e8aae62e1bfb.jpeg?im_w=1440", "Living room"),
@@ -429,7 +469,7 @@ CASA = {
     "checkout_steps": ["Leave beds and towels right where they are.", "Pop any used dishes in the dishwasher.",
                        "Turn off the lights and fans.", "Lock all doors and windows."],
     "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASA, HOWTO_SLEEPER, HOWTO_INDUCTION, HOWTO_SMART_SINK, HOWTO_COFFEE_KDUO,
-               HOWTO_THERMOSTAT, HOWTO_GRILL, HOWTO_TV, HOWTO_UMBRELLAS],
+               HOWTO_THERMOSTAT, HOWTO_GRILL_CASA, howto_trash("by the mailbox"), HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/43e0a778-5d90-4fd0-9310-42700ad99d88.jpeg?im_w=1440", "Traumeri Casa exterior"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/8ea11539-f9f7-4f28-8037-215eea4c2a53.jpeg?im_w=1440", "Living room"),
@@ -465,7 +505,8 @@ CASAVERDE = {
     ],
     "checkout_steps": ["Leave beds and towels right where they are.", "Leave any used dishes in the sink.",
                        "Turn off the lights.", "Lock all doors and windows."],
-    "howtos": [HOWTO_HOT_TUB, HOWTO_HOT_TUB_CASAVERDE, HOWTO_COFFEE_KDUO, HOWTO_THERMOSTAT, HOWTO_TV],
+    "howtos": [HOWTO_HOT_TUB, HOWTO_HOT_TUB_CASAVERDE, HOWTO_GRILL_CASAVERDE, HOWTO_COFFEE_KDUO, HOWTO_THERMOSTAT,
+               howto_trash("at the end of the driveway"), HOWTO_TV],
     "parking_spot": "4", "parking_note": ("The driveway fits up to 4 standard-sized cars in a 2×2 layout (two side by side, "
         "with room for two more directly behind them). When you arrive, pull right into the driveway."),
     "amenities": ["8-person Caldera Cantabria hot tub","Outdoor grill & outdoor dining","Fire pit","Fenced private yard with lawn & play area",
