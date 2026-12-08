@@ -56,7 +56,7 @@ Each home's guide can be saved to a phone's home screen and keeps working withou
 
 - `build.py` writes each home's `manifest.webmanifest` (name under the icon: `short_name` in `content_data.py`) and `sw.js`, the offline service worker at the site root.
 - To change how offline saving works, edit `assets/js/sw.template.js`, not `sw.js`. The build stamps a new version into `sw.js` whenever the pages, CSS, or JS change, so phones pick up the update.
-- Icons are in `assets/icons/` (`traumeri-*` for Casita and Casa, `casaverde-*` for Casa Verde).
+- Icons are in `assets/icons/` (`traumeri-*` for Casita, `casa-*` for Casa, `casaverde-*` for Casa Verde, `veedu-*` for the landing page).
 - The "Save this guide to your home screen" tip (`assets/js/pwa.js`) shows on phones only. Guests can close it, and it stays hidden after that.
 
 ## Adding photos

@@ -404,6 +404,7 @@ CASITA = {
 
 CASA = {
     "slug": "casa",
+    "theme": "blue",  # desert-sky blue palette, see .theme-blue in style.css
     "short_name": "Casa",  # name under the home-screen icon
     "name": "Traumeri Casa",
     "walk_map": dict(TRAUMERI_WALK_MAP, home=dict(TRAUMERI_WALK_MAP["home"], name="Traumeri Casa")),
