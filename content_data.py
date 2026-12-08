@@ -205,7 +205,7 @@ PROPERTY_RULES = [
 
 # ------------------------------------------------------------ HOW-TOS ----
 # Short "how do I..." cards for the house. Each property picks the ones it has
-# in its "howtos" list; "steps" renders as a numbered list, "p" as a note.
+# in its "howtos" list; "intro" renders above the numbered "steps", "p" below.
 SMARTLOCK_STEPS = [
     "<b>Wake it up:</b> tap the home button logo at the bottom left of the keypad.",
     "<b>Enter your code:</b> just type it — no need to press the checkmark, it unlocks automatically.",
@@ -220,17 +220,31 @@ HOWTO_HOT_TUB = {"h": "Hot Tub", "icon": "spa", "steps": [
     "Put the cover back on and clip it closed after every soak. It keeps the water hot and clean, and keeps critters out.",
 ], "p": "Keep soaks to about 15 minutes, supervise children at all times, and skip the tub if you've been drinking. It's professionally cleaned every Tuesday."}
 
-HOWTO_COFFEE = {"h": "Coffee Maker", "icon": "coffee", "steps": [
-    "Fill the water reservoir with fresh water.",
-    "Add coffee — you'll find a starter supply in the coffee nook.",
-    "Brew, then switch the machine off and empty the used grounds when you're done.",
+# Casita: Keurig K-Mini Plus (single serve).
+HOWTO_COFFEE_KMINI = {"h": "Coffee Maker", "icon": "coffee", "steps": [
+    "Fill the water reservoir with just the amount you want to brew, 6 to 12 oz. The K-Mini brews all the water in the tank.",
+    "Lift the handle, drop a K-Cup pod into the holder, and close the handle firmly.",
+    "Set your mug on the drip tray (remove the tray for a tall travel mug) and press the brew button.",
+    "Toss the used pod when it's done.",
+], "p": "This Keurig takes K-Cup pods only. You'll find a starter supply in the coffee nook."}
+
+# Casa and Casa Verde: Keurig K-Duo (single cup + carafe).
+HOWTO_COFFEE_KDUO = {"h": "Coffee Maker", "icon": "coffee", "intro": (
+    "The Keurig K-Duo brews a single cup from a K-Cup pod or a full carafe from ground coffee. "
+    "Both sides share the water reservoir at the back, so keep it filled with fresh water."), "steps": [
+    "<b>Single cup:</b> lift the handle, add a K-Cup pod, and close it. Place your mug, choose a cup size, and press brew.",
+    "<b>Carafe:</b> open the lid on the carafe side and add a filter and ground coffee to the brew basket.",
+    "Set the carafe on the warming plate, choose how many cups, and press brew.",
+    "Toss used pods and grounds when you're done. The warming plate turns itself off after a while.",
 ]}
 
+# Casita: Mitsubishi Electric wall-mounted split unit and its remote.
 HOWTO_SPLIT_AC = {"h": "Split A/C &amp; Heat", "icon": "snow", "steps": [
-    "Use the remote for the wall-mounted unit and press <b>Power</b>.",
-    "Press <b>Mode</b> to pick Cool (snowflake) or Heat (sun), then set the temperature with the arrows.",
-    "Keep doors and windows closed while it runs, and turn it off when you head out for the day.",
-]}
+    "Point the Mitsubishi remote at the wall-mounted unit and press the red <b>OFF/ON</b> button.",
+    "Press <b>MODE</b> to pick Cool (snowflake), Heat (sun), Dry (drop), or Auto. The mode shows on the remote's screen.",
+    "Use <b>TOO WARM ▼</b> to lower the temperature and <b>TOO COOL ▲</b> to raise it.",
+    "<b>FAN</b> changes the fan speed and <b>VANE</b> changes the airflow direction.",
+], "p": "Keep doors and windows closed while it runs, and turn it off with OFF/ON when you head out for the day."}
 
 HOWTO_THERMOSTAT = {"h": "A/C &amp; Heat", "icon": "snow", "steps": [
     "Use the wall thermostat to choose <b>Cool</b> or <b>Heat</b>.",
@@ -294,7 +308,7 @@ CASITA = {
     "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
     "checkout_steps": ["Leave beds and towels right where they are.", "Leave any used dishes in the sink.",
                        "Turn off the lights.", "Lock all doors and windows."],
-    "howtos": [HOWTO_HOT_TUB, HOWTO_COFFEE, HOWTO_SPLIT_AC, HOWTO_TV, HOWTO_UMBRELLAS],
+    "howtos": [HOWTO_HOT_TUB, HOWTO_COFFEE_KMINI, HOWTO_SPLIT_AC, HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/322dcd9c-a460-4a1b-92de-258159199cc4.jpeg?im_w=1440", "Traumeri Casita exterior"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/d818c5af-fb22-44e9-b802-e8aae62e1bfb.jpeg?im_w=1440", "Living room"),
@@ -327,7 +341,7 @@ CASA = {
     "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
     "checkout_steps": ["Leave beds and towels right where they are.", "Pop any used dishes in the dishwasher.",
                        "Turn off the lights and fans.", "Lock all doors and windows."],
-    "howtos": [HOWTO_HOT_TUB, HOWTO_COFFEE, HOWTO_THERMOSTAT, HOWTO_TV, HOWTO_UMBRELLAS],
+    "howtos": [HOWTO_HOT_TUB, HOWTO_COFFEE_KDUO, HOWTO_THERMOSTAT, HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/43e0a778-5d90-4fd0-9310-42700ad99d88.jpeg?im_w=1440", "Traumeri Casa exterior"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/8ea11539-f9f7-4f28-8037-215eea4c2a53.jpeg?im_w=1440", "Living room"),
@@ -362,18 +376,12 @@ CASAVERDE = {
     ],
     "checkout_steps": ["Leave beds and towels right where they are.", "Leave any used dishes in the sink.",
                        "Turn off the lights.", "Lock all doors and windows."],
-    "howtos": [HOWTO_HOT_TUB,
-               dict(HOWTO_COFFEE, steps=[
-                   "The dual coffee maker brews either side: a K-Cup pod on one side, or a pot of drip coffee on the other.",
-                   "Fill that side's water reservoir with fresh water, add a pod or grounds, and brew.",
-                   "Switch it off and toss used pods or grounds when you're done.",
-               ]),
-               HOWTO_THERMOSTAT, HOWTO_TV],
+    "howtos": [HOWTO_HOT_TUB, HOWTO_COFFEE_KDUO, HOWTO_THERMOSTAT, HOWTO_TV],
     "parking_spot": "4", "parking_note": ("The driveway fits up to 4 standard-sized cars in a 2×2 layout (two side by side, "
         "with room for two more directly behind them). When you arrive, pull right into the driveway."),
     "amenities": ["8-person hot tub","Outdoor grill & outdoor dining","Fire pit","Fenced private yard with lawn & play area",
         "Sun loungers","King, Queen, and Twin XL-over-Queen bunk + Queen sleeper sofa",
-        "3 full bathrooms (two with electric bidets)","Full kitchen with dual coffee maker (K-Cup + drip) — no dishwasher",
+        "3 full bathrooms (two with electric bidets)","Full kitchen with Keurig K-Duo coffee maker — no dishwasher",
         "Washer & dryer","Central A/C & heating","Smart TV & board games","Pack 'n Play & kids' dinnerware",
         "High-speed WiFi","Free driveway parking (4 cars)","Pet friendly (up to 2, pet fee applies)"],
     "walk_map": {
@@ -418,6 +426,7 @@ CASAVERDE = {
             for t in GUEST_TIPS],
         "PROPERTY_RULES": [
             {"h":"Quiet Hours","p":"Casa Verde is in a residential neighborhood — please keep noise to a minimum between 9 PM and 8 AM. The home has a noise monitor and exterior security cameras only; there are no cameras inside."},
+            {"h":"No Parties","p":"Parties and events are not permitted. Please keep visitors to the registered guests on your booking."},
             {"h":"Smoke-Free Home","p":"Casa Verde is entirely smoke-free, including vaping."},
             {"h":"Pets","p":"Up to 2 pets are welcome with a pet fee. Please keep pets off the beds and out of the hot tub, and clean up after them in the yard."},
             {"h":"Breakages","p":"Accidents happen — if something breaks, just let your host know. Minor issues are rarely charged; for anything larger, the cost will always be agreed with you first."},
