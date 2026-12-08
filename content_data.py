@@ -467,7 +467,7 @@ CASAVERDE = {
     "parking_spot": "4", "parking_note": ("The driveway fits up to 4 standard-sized cars in a 2×2 layout (two side by side, "
         "with room for two more directly behind them). When you arrive, pull right into the driveway."),
     "amenities": ["8-person Caldera Cantabria hot tub","Outdoor grill & outdoor dining","Fire pit","Fenced private yard with lawn & play area",
-        "Sun loungers","King, Queen, and Twin XL-over-Queen bunk + Queen sleeper sofa",
+        "Sun loungers","King, Queen, and Twin XL-over-Queen bunk + sleeper sofa",
         "3 full bathrooms (two with electric bidets)","Full kitchen with Keurig K-Duo coffee maker — no dishwasher",
         "Washer & dryer","Central A/C & heating","Smart TV & board games","Pack 'n Play & kids' dinnerware",
         "High-speed WiFi","Free driveway parking (4 cars)","Pet friendly (up to 2, pet fee applies)"],
@@ -482,7 +482,7 @@ CASAVERDE = {
                  "lat": 34.8621673, "lng": -111.7892974},  # from OwnerRez
     },
     "rooms_note": ("Primary bedroom with a King bed, a second bedroom with a Queen bed, a bunk room with a Twin XL over a "
-        "Queen bunk bed, plus a Queen sleeper sofa in the living room."),
+        "Queen bunk bed, plus a sleeper sofa in the living room."),
     "photos": [
         ("https://uc.orez.io/i/1bf29ee0e4594b96bb8643ce6ee1e822-Large", "Casa Verde @West Sedona"),
         ("https://uc.orez.io/i/b8469a8a33e6401baed437d67b1b415d-Large", "Casa Verde @West Sedona"),
