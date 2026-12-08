@@ -288,8 +288,8 @@ CASAVERDE = {
         "BRAND": {"name": "Casa Verde Sedona", "mark": "C", "href": "#stay"},
         "GUIDE_FOR": "Casa Verde @West Sedona",
         "ADDRESS": "50 View Dr · Sedona, AZ 86336",
-        "WIFI_NETWORK": None,  # not in OwnerRez yet; add network + password to show them on the page
-        "WIFI_PASSWORD": None,
+        "WIFI_NETWORK": "CasaVerde_WIFI",
+        "WIFI_PASSWORD": "5edon@123",
         "DINING_INTRO": DINING_INTRO.replace("from the casitas", "from Casa Verde"),
         "DINING_TIP": DINING_TIP.replace("For West Sedona walkable options, ", "Close to home, ")
                                 .replace(" are a 5–10 minute walk from the casitas — no car needed.",
