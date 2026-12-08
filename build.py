@@ -156,18 +156,25 @@ def property_home_section(p):
   </section>'''
 
 def walk_map_box(p):
-    """Optional card linking to a Google Maps list of places within walking distance."""
+    """Optional card with a map of places within walking distance: an embedded
+    Google My Maps map if walk_map has "embed", plus a button to open it in Google Maps."""
     m = p.get("walk_map")
     if not m:
         return ""
+    frame = f'''
+        <div class="walk-map-frame">
+          <iframe src="{m['embed'].replace('&', '&amp;')}" title="{m['title']} map" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>''' if m.get("embed") else ""
     return f'''
-      <div class="walk-map" id="walk-map">
-        <div class="walk-map-ico">{c.ICONS['pin']}</div>
-        <div class="walk-map-text">
-          <h4>{m['title']}</h4>
-          <p>{m['text']}</p>
-        </div>
-        <a class="btn" href="{m['url']}" target="_blank" rel="noopener">{c.ICONS['directions']}Open the Map</a>
+      <div class="walk-map{' has-embed' if frame else ''}" id="walk-map">
+        <div class="walk-map-head">
+          <div class="walk-map-ico">{c.ICONS['pin']}</div>
+          <div class="walk-map-text">
+            <h4>{m['title']}</h4>
+            <p>{m['text']}</p>
+          </div>
+        </div>{frame}
+        <a class="btn" href="{m['url']}" target="_blank" rel="noopener">{c.ICONS['directions']}Open in Google Maps</a>
       </div>'''
 
 def quick_card(p):
