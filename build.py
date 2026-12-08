@@ -102,7 +102,8 @@ def footer(p=None, rel=""):
     host = (f'''
       <a class="host" href="{rel}index.html"><img src="{rel}{c.VEEDU_LOGO}" alt="Veedu Stays" width="64" height="64"><span>Hosted by Veedu Stays</span></a>'''
             if p is not c.LANDING else "")
-    mark = (f'<img class="brand-logo" src="{rel}{b["logo"]}" alt="">' if b.get("logo")
+    # Home pages show the Veedu logo once, in the "Hosted by" line; the home keeps its own mark here.
+    mark = (f'<img class="brand-logo" src="{rel}{b["logo"]}" alt="">' if b.get("logo") and not host
             else f'<span class="brand-mark">{b["mark"]}</span>')
     return f'''<footer>
     <div class="wrap">
