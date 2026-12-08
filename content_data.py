@@ -27,7 +27,7 @@ ICONS = {
 }
 
 CONTACT_EMAIL = "veedu.stays@gmail.com"
-VEEDU_LOGO = "assets/img/veedu-logo.svg"  # host logo: landing page header and every footer
+VEEDU_LOGO = "assets/img/veedu-logo.svg"  # host logo: every page header, landing footer, and "Hosted by" in home footers
 
 # ---------------------------------------------------------------- DINING ----
 DINING_INTRO = ("Sedona's dining scene punches well above its size — red-rock-view "
@@ -347,7 +347,7 @@ HOWTO_UMBRELLAS = {"h": "Patio Umbrellas", "icon": "sun", "p": (
 ADDRESS = "1580 W State Route 89A, Lot 6 · Sedona, AZ 86336"
 WIFI_NETWORK = "TraumeriWiFi"
 WIFI_PASSWORD = "5edon@123"
-BRAND = {"name": "Traumeri Sedona", "mark": "T"}
+BRAND = {"name": "Traumeri Sedona", "mark": "T", "logo": VEEDU_LOGO}
 GUIDE_FOR = "Traumeri Casita &amp; Traumeri Casa"
 
 # Walking map for the Traumeri lot: same places file as Casa Verde, with walk
@@ -492,7 +492,7 @@ CASAVERDE = {
         ("https://uc.orez.io/i/ad212a4fd25b4403932eba8e7db5ff91-Large", "Casa Verde @West Sedona"),
     ],
     "overrides": {
-        "BRAND": {"name": "Casa Verde Sedona", "mark": "C", "href": "#stay"},
+        "BRAND": {"name": "Casa Verde Sedona", "mark": "C", "href": "#stay", "logo": VEEDU_LOGO},
         "GUIDE_FOR": "Casa Verde @West Sedona",
         "ADDRESS": "50 View Dr · Sedona, AZ 86336",
         "WIFI_NETWORK": "CasaVerde_WIFI",
