@@ -220,7 +220,10 @@ HOWTO_HOT_TUB = {"h": "Hot Tub Basics", "icon": "spa", "steps": [
     "Rinse off before you get in, and keep glass, food, soap, and pets out of the water.",
     "We look after the water, so please don't add any chemicals or change the heater settings.",
     "Put the cover back on and clip it closed after every soak. It keeps the water hot and clean, and keeps critters out.",
-], "p": "Keep soaks to about 15 minutes, supervise children at all times, and skip the tub if you've been drinking. It's professionally cleaned every Tuesday."}
+], "p": "Keep soaks to about 15 minutes, supervise children at all times, and skip the tub if you've been drinking."}
+
+# The Traumeri tubs are professionally cleaned on Tuesdays (OwnerRez listing).
+TRAUMERI_HOT_TUB = dict(HOWTO_HOT_TUB, p=HOWTO_HOT_TUB["p"] + " It's professionally cleaned every Tuesday.")
 
 # Hot tub control panels. "alert" renders as a highlighted warning.
 # Casita: the panel with the display in the middle and red/blue arrows.
@@ -246,6 +249,17 @@ HOWTO_HOT_TUB_CASA = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
              "slowly goes cold."),
    "p": ("Water not hot? If the display shows letters instead of a temperature, or the temperature keeps dropping, message us "
          "and we'll switch it back. It can then take several hours to heat back up, so keep the cover on while it warms.")}
+
+# Casa Verde: Caldera spa (8-person). General until we have a photo of its panel.
+HOWTO_HOT_TUB_CASAVERDE = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
+    "intro": "Casa Verde's 8-person hot tub is a Caldera spa. The control panel is on the edge of the tub.", "steps": [
+    "<b>Jets:</b> press the Jets button to turn the jets on. Press it again to change or turn them off.",
+    "<b>Light:</b> press the Light button to turn the tub light on and off.",
+    "<b>Temperature:</b> use the up and down arrows to make it warmer or cooler. It's already set to a comfortable temperature, so most guests never need to change it.",
+], "alert": ("<b>Please stick to the jets, light, and temperature buttons.</b> The menu and settings change how the "
+             "tub heats, and the wrong setting can leave the water cold."),
+   "p": ("Water not as warm as you'd like? Message us and we'll check it. If a setting was changed, it can take several "
+         "hours to heat back up, so keep the cover on while it warms.")}
 
 # Casita: Keurig K-Mini Plus (single serve).
 HOWTO_COFFEE_KMINI = {"h": "Coffee Maker", "icon": "coffee", "steps": [
@@ -336,7 +350,7 @@ CASITA = {
     "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
     "checkout_steps": ["Leave beds and towels right where they are.", "Leave any used dishes in the sink.",
                        "Turn off the lights.", "Lock all doors and windows."],
-    "howtos": [HOWTO_HOT_TUB, HOWTO_HOT_TUB_CASITA, HOWTO_COFFEE_KMINI, HOWTO_SPLIT_AC, HOWTO_TV, HOWTO_UMBRELLAS],
+    "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASITA, HOWTO_COFFEE_KMINI, HOWTO_SPLIT_AC, HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/322dcd9c-a460-4a1b-92de-258159199cc4.jpeg?im_w=1440", "Traumeri Casita exterior"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/d818c5af-fb22-44e9-b802-e8aae62e1bfb.jpeg?im_w=1440", "Living room"),
@@ -370,7 +384,7 @@ CASA = {
     "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
     "checkout_steps": ["Leave beds and towels right where they are.", "Pop any used dishes in the dishwasher.",
                        "Turn off the lights and fans.", "Lock all doors and windows."],
-    "howtos": [HOWTO_HOT_TUB, HOWTO_HOT_TUB_CASA, HOWTO_COFFEE_KDUO, HOWTO_THERMOSTAT, HOWTO_TV, HOWTO_UMBRELLAS],
+    "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASA, HOWTO_COFFEE_KDUO, HOWTO_THERMOSTAT, HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/43e0a778-5d90-4fd0-9310-42700ad99d88.jpeg?im_w=1440", "Traumeri Casa exterior"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/8ea11539-f9f7-4f28-8037-215eea4c2a53.jpeg?im_w=1440", "Living room"),
@@ -406,10 +420,10 @@ CASAVERDE = {
     ],
     "checkout_steps": ["Leave beds and towels right where they are.", "Leave any used dishes in the sink.",
                        "Turn off the lights.", "Lock all doors and windows."],
-    "howtos": [HOWTO_HOT_TUB, HOWTO_COFFEE_KDUO, HOWTO_THERMOSTAT, HOWTO_TV],
+    "howtos": [HOWTO_HOT_TUB, HOWTO_HOT_TUB_CASAVERDE, HOWTO_COFFEE_KDUO, HOWTO_THERMOSTAT, HOWTO_TV],
     "parking_spot": "4", "parking_note": ("The driveway fits up to 4 standard-sized cars in a 2×2 layout (two side by side, "
         "with room for two more directly behind them). When you arrive, pull right into the driveway."),
-    "amenities": ["8-person hot tub","Outdoor grill & outdoor dining","Fire pit","Fenced private yard with lawn & play area",
+    "amenities": ["8-person Caldera hot tub","Outdoor grill & outdoor dining","Fire pit","Fenced private yard with lawn & play area",
         "Sun loungers","King, Queen, and Twin XL-over-Queen bunk + Queen sleeper sofa",
         "3 full bathrooms (two with electric bidets)","Full kitchen with Keurig K-Duo coffee maker — no dishwasher",
         "Washer & dryer","Central A/C & heating","Smart TV & board games","Pack 'n Play & kids' dinnerware",
