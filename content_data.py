@@ -26,6 +26,7 @@ ICONS = {
 }
 
 CONTACT_EMAIL = "veedu.stays@gmail.com"
+VEEDU_LOGO = "assets/img/veedu-logo.svg"  # host logo: landing page header and every footer
 
 # ---------------------------------------------------------------- DINING ----
 DINING_INTRO = ("Sedona's dining scene punches well above its size — red-rock-view "
@@ -513,7 +514,7 @@ LANDING = {
     "lede": ("Three private red-rock homes in West Sedona, each with its own hot tub, and a full local guide "
              "to the trails, restaurants, vortexes, and views nearby."),
     "overrides": {
-        "BRAND": {"name": "Veedu Stays Sedona", "mark": "V"},
+        "BRAND": {"name": "Veedu Stays Sedona", "mark": "V", "logo": VEEDU_LOGO},
         "ADDRESS": "West Sedona · Sedona, Arizona",
         "GUIDE_FOR": "Traumeri Casita, Traumeri Casa &amp; Casa Verde",
     },
