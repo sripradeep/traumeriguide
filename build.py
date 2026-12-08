@@ -175,13 +175,14 @@ def quick_card(p):
         action("#parking", "car", "Parking"),
         action(f"mailto:{c.CONTACT_EMAIL}", "mail", "Email Host"),
     ])
-    return f'''<section class="quick" aria-label="Stay essentials">
+    return f'''<section class="quick" aria-label="House essentials">
     <div class="wrap">
       <div class="quick-card">
+        <div class="qc-title">{c.ICONS['home']}House Essentials</div>
         <div class="qc-times">
-          <div><div class="qc-label">Check-in</div><div class="qc-value">{p['checkin']}</div></div>
+          <div><div class="qc-label">Check-in from</div><div class="qc-value">{p['checkin']}</div></div>
           <div class="qc-sep"></div>
-          <div><div class="qc-label">Check-out</div><div class="qc-value">{p['checkout']}</div></div>
+          <div><div class="qc-label">Check-out by</div><div class="qc-value">{p['checkout']}</div></div>
         </div>
         {wifi}
         <div class="qc-actions">{actions}</div>
