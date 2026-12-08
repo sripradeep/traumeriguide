@@ -345,7 +345,7 @@ def quick_card(p):
 
 # Home-screen app settings by page theme: (icon file stem, theme colour, background colour).
 APP_THEMES = {None: ("traumeri", "#BD5B3A", "#FBF5EC"), "verde": ("casaverde", "#1E7A52", "#F7F9F6"),
-              "landing": ("veedu", "#D72D18", "#FBF5EC")}
+              "blue": ("casa", "#2B6CB0", "#F6F8FB"), "landing": ("veedu", "#D72D18", "#FBF5EC")}
 
 def app_head(p, rel):
     """Manifest, icons, and theme colour so the guide can be saved to a phone's home screen.
@@ -382,7 +382,17 @@ OFFLINE_FILES = ["index.html", "casita/index.html", "casa/index.html", "casaverd
                  "assets/css/style.css", "assets/js/main.js", "assets/js/walkmap.js", "assets/js/pwa.js",
                  "assets/vendor/leaflet/leaflet.js", "assets/vendor/leaflet/leaflet.css",
                  "assets/icons/traumeri-192.png", "assets/icons/casaverde-192.png",
-                 "assets/icons/veedu-192.png", "assets/img/veedu-logo.svg"]
+                 "assets/icons/veedu-192.png", "assets/icons/casa-192.png", "assets/img/veedu-logo.svg"]
+
+def bust_cache(html):
+    """Add ?v=<hash> to our CSS and JS links, so browsers fetch them again after a change
+    instead of using a copy GitHub Pages told them to keep for 10 minutes."""
+    import hashlib
+    for path in ("assets/css/style.css", "assets/js/main.js", "assets/js/pwa.js", "assets/js/walkmap.js"):
+        with open(os.path.join(ROOT, path), "rb") as f:
+            v = hashlib.sha256(f.read()).hexdigest()[:8]
+        html = html.replace(path + '"', f'{path}?v={v}"')
+    return html
 
 def write_service_worker():
     """sw.js at the site root, versioned by a hash of the offline files so phones pick up changes."""
@@ -444,7 +454,7 @@ def build_property_page(p):
     out_dir = os.path.join(ROOT, p["slug"])
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w") as f:
-        f.write(html)
+        f.write(bust_cache(html))
     write_manifest(p)
     print("wrote", p["slug"] + "/index.html", len(html), "bytes")
 
@@ -497,7 +507,7 @@ def build_landing():
     ])
     html = page_head(f"{val(c.LANDING, 'BRAND')['name']} | Guest Guide", f"Guest guide hub for {c.LANDING['guide_names']} in Sedona, Arizona.", extra=app_head(None, "")).replace('href="../assets', 'href="assets') + "\n" + body
     with open(os.path.join(ROOT, "index.html"), "w") as f:
-             f.write(html)
+             f.write(bust_cache(html))
     print("wrote index.html", len(html), "bytes")
 
 if __name__ == "__main__":

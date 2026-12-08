@@ -3,13 +3,13 @@
 //
 // - The guide pages and their CSS/JS are saved on install, so the guide opens
 //   with no signal.
-// - Pages: network first (guests see updates), saved copy when offline.
+// - Pages, CSS, JS, icons: network first (guests see updates), saved copy when offline.
 // - Photos and fonts: saved copy first, so whatever a guest has already seen
 //   works offline. Map tiles always come from the network.
-var VERSION = '6eee1daef89e';
+var VERSION = 'f9a45fa6d62d';
 var CORE = 'guide-core-' + VERSION;
 var EXTRA = 'guide-extra';
-var FILES = ["index.html", "casita/index.html", "casa/index.html", "casaverde/index.html", "assets/css/style.css", "assets/js/main.js", "assets/js/walkmap.js", "assets/js/pwa.js", "assets/vendor/leaflet/leaflet.js", "assets/vendor/leaflet/leaflet.css", "assets/icons/traumeri-192.png", "assets/icons/casaverde-192.png", "assets/icons/veedu-192.png", "assets/img/veedu-logo.svg"];
+var FILES = ["index.html", "casita/index.html", "casa/index.html", "casaverde/index.html", "assets/css/style.css", "assets/js/main.js", "assets/js/walkmap.js", "assets/js/pwa.js", "assets/vendor/leaflet/leaflet.js", "assets/vendor/leaflet/leaflet.css", "assets/icons/traumeri-192.png", "assets/icons/casaverde-192.png", "assets/icons/veedu-192.png", "assets/icons/casa-192.png", "assets/img/veedu-logo.svg"];
 var EXTRA_LIMIT = 150;
 // Map tiles aren't saved: OpenStreetMap asks apps not to store tiles in bulk.
 var SKIP = /tile\.openstreetmap\.org/;
@@ -54,7 +54,9 @@ self.addEventListener('fetch', function (e) {
   var k = key(req.url);
   var sameOrigin = new URL(req.url).origin === self.location.origin;
 
-  if (req.mode === 'navigate' || (sameOrigin && /\.html$/.test(new URL(k).pathname))) {
+  // Our own files (pages, CSS, JS, icons): network first, so an update shows up on
+  // the next visit; the saved copy is used when there's no signal.
+  if (req.mode === 'navigate' || sameOrigin) {
     e.respondWith(fetch(req).then(function (res) {
       if (res.ok) { var copy = res.clone(); caches.open(CORE).then(function (c) { c.put(k, copy); }); }
       return res;

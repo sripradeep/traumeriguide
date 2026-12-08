@@ -467,3 +467,36 @@ footer .host:hover{color:#fff;}
 .howto-photos img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:10px;}
 .howto-photos figcaption{font-size:.78rem;color:var(--muted);text-align:center;margin-top:4px;}
 @media(max-width:700px){.howto-photos{grid-template-columns:1fr 1fr;}.howto-photos figure:last-child{display:none;}}
+
+/* ---- Blue theme (Traumeri Casa): same typography as the base theme, desert-sky blues ---- */
+.theme-blue{
+  --bg:#F6F8FB;
+  --bg-soft:#EAF0F7;
+  --card:#FFFFFF;
+  --ink:#15202B;
+  --muted:#5A6675;
+  --accent:#2B6CB0;
+  --accent-dark:#1E4E82;
+  --gold:#3B82C4;
+  --tag-bg:#E1EAF5;
+  --tag-ink:#1E4E82;
+  --border:#DCE4EE;
+  --shadow: 0 8px 28px rgba(21,32,43,0.07);
+}
+.theme-blue .brand-mark{background:linear-gradient(135deg,#1E4E82,#4A90D9);}
+.theme-blue .nav{background:rgba(246,248,251,.9);}
+.theme-blue .hero{
+  background:
+    radial-gradient(ellipse at 25% 15%, rgba(110,170,235,.45), transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(8,18,32,.75), transparent 60%),
+    linear-gradient(160deg,#0C1A2E 0%,#16365E 45%,#2B6CB0 75%,#7DB4E6 100%);
+}
+.theme-blue .hero-badge{background:rgba(8,18,32,.45);}
+.theme-blue .hero h1 .italic-accent{color:#A9CFF5;}
+.theme-blue .ph{background:linear-gradient(135deg,#E3EBF5,#CBD8E8);}
+.theme-blue .ph .ph-fallback{color:#5A7A9E;}
+.theme-blue .card .badge{background:rgba(10,20,34,.72);}
+.theme-blue footer{background:#0F1A26;color:#D3DEEA;}
+.theme-blue footer p{color:#A5B5C7;}
+.theme-blue footer a{color:#9CC8F2;}
+.theme-blue footer .legal{color:#6C7E92;}

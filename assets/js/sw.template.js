@@ -3,7 +3,7 @@
 //
 // - The guide pages and their CSS/JS are saved on install, so the guide opens
 //   with no signal.
-// - Pages: network first (guests see updates), saved copy when offline.
+// - Pages, CSS, JS, icons: network first (guests see updates), saved copy when offline.
 // - Photos and fonts: saved copy first, so whatever a guest has already seen
 //   works offline. Map tiles always come from the network.
 var VERSION = '__VERSION__';
@@ -54,7 +54,9 @@ self.addEventListener('fetch', function (e) {
   var k = key(req.url);
   var sameOrigin = new URL(req.url).origin === self.location.origin;
 
-  if (req.mode === 'navigate' || (sameOrigin && /\.html$/.test(new URL(k).pathname))) {
+  // Our own files (pages, CSS, JS, icons): network first, so an update shows up on
+  // the next visit; the saved copy is used when there's no signal.
+  if (req.mode === 'navigate' || sameOrigin) {
     e.respondWith(fetch(req).then(function (res) {
       if (res.ok) { var copy = res.clone(); caches.open(CORE).then(function (c) { c.put(k, copy); }); }
       return res;
