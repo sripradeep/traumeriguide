@@ -250,13 +250,14 @@ HOWTO_HOT_TUB_CASA = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
    "p": ("Water not hot? If the display shows letters instead of a temperature, or the temperature keeps dropping, message us "
          "and we'll switch it back. It can then take several hours to heat back up, so keep the cover on while it warms.")}
 
-# Casa Verde: Caldera spa (8-person). General until we have a photo of its panel.
+# Casa Verde: Caldera Cantabria (Utopia series). General until we have a photo of its panel,
+# since the Utopia panel changed between model years.
 HOWTO_HOT_TUB_CASAVERDE = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
-    "intro": "Casa Verde's 8-person hot tub is a Caldera spa. The control panel is on the edge of the tub.", "steps": [
+    "intro": "Casa Verde's hot tub is a Caldera Cantabria. The main control panel is on the edge of the tub.", "steps": [
     "<b>Jets:</b> press the Jets button to turn the jets on. Press it again to change or turn them off.",
     "<b>Light:</b> press the Light button to turn the tub light on and off.",
     "<b>Temperature:</b> use the up and down arrows to make it warmer or cooler. It's already set to a comfortable temperature, so most guests never need to change it.",
-], "alert": ("<b>Please stick to the jets, light, and temperature buttons.</b> The menu and settings change how the "
+], "alert": ("<b>Please stick to the jets, light, and temperature buttons.</b> The Options menu and settings change how the "
              "tub heats, and the wrong setting can leave the water cold."),
    "p": ("Water not as warm as you'd like? Message us and we'll check it. If a setting was changed, it can take several "
          "hours to heat back up, so keep the cover on while it warms.")}
@@ -423,7 +424,7 @@ CASAVERDE = {
     "howtos": [HOWTO_HOT_TUB, HOWTO_HOT_TUB_CASAVERDE, HOWTO_COFFEE_KDUO, HOWTO_THERMOSTAT, HOWTO_TV],
     "parking_spot": "4", "parking_note": ("The driveway fits up to 4 standard-sized cars in a 2×2 layout (two side by side, "
         "with room for two more directly behind them). When you arrive, pull right into the driveway."),
-    "amenities": ["8-person Caldera hot tub","Outdoor grill & outdoor dining","Fire pit","Fenced private yard with lawn & play area",
+    "amenities": ["8-person Caldera Cantabria hot tub","Outdoor grill & outdoor dining","Fire pit","Fenced private yard with lawn & play area",
         "Sun loungers","King, Queen, and Twin XL-over-Queen bunk + Queen sleeper sofa",
         "3 full bathrooms (two with electric bidets)","Full kitchen with Keurig K-Duo coffee maker — no dishwasher",
         "Washer & dryer","Central A/C & heating","Smart TV & board games","Pack 'n Play & kids' dinnerware",
