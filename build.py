@@ -28,6 +28,7 @@ def nav(active_root, rel="", p=None):
     return f'''<header class="nav">
     <div class="wrap">
       {brand_html(p, rel)}
+      <button class="nav-search" type="button" aria-label="Search this guide" aria-controls="search">{c.ICONS['search']}<span>Search</span></button>
       <nav class="navlinks">
         <a class="home-link active" href="{home_href}">Your Stay</a>
         {links}
@@ -42,6 +43,14 @@ def brand_html(p=None, rel=""):
             else f'<span class="brand-mark">{b["mark"]}</span>')
     return f'<a class="brand" href="{href}">{mark}{b["name"]}</a>'
 
+def slugify(text):
+    text = re.sub(r"<[^>]+>", "", html.unescape(text)).lower().replace("&", "and").replace("'", "")
+    return "-".join(filter(None, "".join(ch if ch.isalnum() else "-" for ch in text).split("-")))
+
+def plain(text):
+    """Text without HTML tags, for the search index."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text))).strip()
+
 def card_grid(items, img_dir):
     cards = []
     for it in items:
@@ -50,7 +59,7 @@ def card_grid(items, img_dir):
         slug = "-".join(filter(None, slug.split("-")))
         tags = "".join(f'<span class="tag">{t}</span>' for t in it["tags"])
         img_src = it.get("img") or f"../assets/img/sedona/{img_dir}/{slug}.jpg"
-        cards.append(f'''<div class="card">
+        cards.append(f'''<div class="card" id="{img_dir}-{slugify(it['name'])}">
         <div class="ph" style="border-radius:0;aspect-ratio:16/11;">
           <div class="ph-fallback">{c.ICONS['camera']}<div>{it['name']}</div></div>
           <img src="{img_src}" alt="{it['name']}" loading="lazy">
@@ -84,7 +93,7 @@ def section(kicker, heading, accent_word, lede, intro, tip, items, img_dir, anch
   </section>'''
 
 def guest_tips_section(p=None):
-    cards = "".join(f'<div class="rule-card"><h4>{t["h"]}</h4><p>{t["p"]}</p></div>' for t in val(p, "GUEST_TIPS"))
+    cards = "".join(f'<div class="rule-card" id="tip-{slugify(t["h"])}"><h4>{t["h"]}</h4><p>{t["p"]}</p></div>' for t in val(p, "GUEST_TIPS"))
     return f'''<section id="tips" class="section alt">
     <div class="wrap">
       <div class="section-head">
@@ -118,7 +127,7 @@ def footer(p=None, rel=""):
 def property_home_section(p):
     stats = "".join(f'<div class="stat-box"><div class="label">{l}</div><div class="value">{v}</div></div>' for l, v in p["stats"])
     amenities = "".join(f"<li>{a}</li>" for a in p["amenities"])
-    rules = "".join(f'<div class="rule-card"><h4>{r["h"]}</h4><p>{r["p"]}</p></div>' for r in val(p, "PROPERTY_RULES"))
+    rules = "".join(f'<div class="rule-card" id="rule-{slugify(r["h"])}"><h4>{r["h"]}</h4><p>{r["p"]}</p></div>' for r in val(p, "PROPERTY_RULES"))
     if p.get("photos"):
         photos = "".join(ph(url, label, label) for url, label in p["photos"])
     else:
@@ -160,7 +169,7 @@ def property_home_section(p):
         <div class="row"><b>Entry:</b> {p['entry']}</div>{lock}
         <div class="row"><b>Sleeping arrangements:</b> {p['rooms_note']}</div>
       </div>{checkout}
-      <div class="amenities-box" style="margin-bottom:24px;">
+      <div class="amenities-box" id="amenities" style="margin-bottom:24px;">
         <h4>Amenities Highlights</h4>
         <ul class="amenities-list">{amenities}</ul>
       </div>
@@ -190,7 +199,7 @@ def howtos_box(p):
                 for src, cap in h["photos"]) + '</div>'
         alert = f'<div class="howto-alert">{h["alert"]}</div>' if h.get("alert") else ""
         wide = " wide" if h.get("wide") else ""
-        cards.append(f'<div class="howto-card{wide}"><h4><span class="ico">{c.ICONS[h["icon"]]}</span>{h["h"]}</h4>{intro}{steps}{alert}{note}</div>')
+        cards.append(f'<div class="howto-card{wide}" id="howto-{slugify(h["h"])}"><h4><span class="ico">{c.ICONS[h["icon"]]}</span>{h["h"]}</h4>{intro}{steps}{alert}{note}</div>')
     return f'''
       <div class="section-head" id="howto" style="margin-bottom:24px;">
         <h3 style="font-size:1.3rem;">Around the House</h3>
@@ -320,7 +329,7 @@ def quick_card(p):
         action("#howto", "spa", "How-Tos") if p.get("howtos") else "",
         action(f"mailto:{c.CONTACT_EMAIL}", "mail", "Email Host"),
     ])
-    return f'''<section class="quick" aria-label="House essentials">
+    return f'''<section class="quick" id="essentials" aria-label="House essentials">
     <div class="wrap">
       <div class="quick-card">
         <div class="qc-title">{c.ICONS['home']}House Essentials</div>
@@ -380,7 +389,7 @@ def write_manifest(p):
 
 # Files every page needs, saved for offline use when the service worker installs.
 OFFLINE_FILES = ["index.html", "casita/index.html", "casa/index.html", "casaverde/index.html",
-                 "assets/css/style.css", "assets/js/main.js", "assets/js/walkmap.js", "assets/js/pwa.js",
+                 "assets/css/style.css", "assets/js/main.js", "assets/js/walkmap.js", "assets/js/pwa.js", "assets/js/search.js",
                  "assets/vendor/leaflet/leaflet.js", "assets/vendor/leaflet/leaflet.css",
                  "assets/icons/traumeri-192.png", "assets/icons/casaverde-192.png",
                  "assets/icons/veedu-192.png", "assets/icons/casa-192.png", "assets/img/veedu-logo.svg"]
@@ -389,7 +398,7 @@ def bust_cache(html):
     """Add ?v=<hash> to our CSS and JS links, so browsers fetch them again after a change
     instead of using a copy GitHub Pages told them to keep for 10 minutes."""
     import hashlib
-    for path in ("assets/css/style.css", "assets/js/main.js", "assets/js/pwa.js", "assets/js/walkmap.js"):
+    for path in ("assets/css/style.css", "assets/js/main.js", "assets/js/pwa.js", "assets/js/walkmap.js", "assets/js/search.js"):
         with open(os.path.join(ROOT, path), "rb") as f:
             v = hashlib.sha256(f.read()).hexdigest()[:8]
         html = html.replace(path + '"', f'{path}?v={v}"')
@@ -408,6 +417,66 @@ def write_service_worker():
     with open(os.path.join(ROOT, "sw.js"), "w") as f:
         f.write(sw)
     print("wrote sw.js")
+
+# Guide sections with place cards: (label, content key, card id prefix).
+CARD_SECTIONS = [("Dining", "DINING", "dining"), ("Hikes", "HIKES", "hikes"), ("Spiritual Sites", "SPIRITUAL", "spiritual"),
+                 ("Points of Interest", "POI", "poi"), ("Scenic Drives", "DRIVES", "drives"), ("Shopping", "SHOPPING", "shopping")]
+
+def search_index(p):
+    """Everything the search box can find on a home's page. t: title, c: category, k: extra
+    words to match, x: text (matched, and shown as a snippet), h: element id to jump to,
+    b: walking-map place id, s: shown as a suggestion before the guest types."""
+    E = []
+    def add(t, c, x="", h=None, k="", s=0, b=None):
+        E.append({k2: v for k2, v in dict(t=t, c=c, x=plain(x), h=h, k=k, s=s, b=b).items() if v not in (None, "", 0)})
+    net, pw = val(p, "WIFI_NETWORK"), val(p, "WIFI_PASSWORD")
+    if net:
+        add("WiFi password", "Essentials", f"Network {net} · Password {pw}", "essentials", "wifi wi-fi internet network password", 1)
+    add("Check-in and check-out times", "Essentials", f"Check-in from {p['checkin']} · Check-out by {p['checkout']}",
+        "essentials", "time arrive arrival leave departure early late", 1)
+    add("Door code and smart lock", "Essentials", p["entry"] + " " + " ".join(p.get("lock_steps", [])),
+        "entry", "door code lock keypad key entry get in red x", 1)
+    add("Parking", "Essentials", p["parking_note"], "parking", "car park parking spot space vehicle driveway", 1)
+    if p.get("checkout_steps"):
+        add("Check-out steps", "Essentials", " ".join(p["checkout_steps"]), "checkout", "checkout leaving departure dishes towels beds", 1)
+    add("Sleeping arrangements", "Essentials", p["rooms_note"], "entry", "beds bed bedroom sleep sleeper sofa guests")
+    add("Amenities", "Essentials", ", ".join(p["amenities"]), "amenities", "features included provided")
+    if p.get("walk_map"):
+        add("Walking map", "Essentials", p["walk_map"]["text"], "walk-map", "walk walkable nearby map distance", 1)
+    add("Email the host", "Essentials", f"Questions about your stay? Email {c.CONTACT_EMAIL}", "mailto:" + c.CONTACT_EMAIL,
+        "contact help message host problem issue")
+    for h in p.get("howtos", []):
+        add(h["h"], "How-To", " ".join([h.get("intro", "")] + h.get("steps", []) + [h.get("alert", ""), h.get("p", "")]),
+            "howto-" + slugify(h["h"]), "how to use instructions", 1 if "Hot Tub" in h["h"] else 0)
+    for r in val(p, "PROPERTY_RULES"):
+        add(r["h"], "House Rules", r["p"], "rule-" + slugify(r["h"]), "rule policy")
+    for t in val(p, "GUEST_TIPS"):
+        add(t["h"], "Guest Tips", t["p"], "tip-" + slugify(t["h"]), "tip")
+    for label, key, prefix in CARD_SECTIONS:
+        for it in val(p, key):
+            add(it["name"], label, " ".join([it["tag"], it["time"], it["desc"]] + it["tags"]), f"{prefix}-{slugify(it['name'])}")
+    m = p.get("walk_map")
+    if m:
+        for pl in load_walk_places(m["kml"], m["home"], m.get("notes")):
+            add(pl["name"], f"Walking map · ~{pl['mins']} min", " ".join(filter(None, [pl["kind"], pl["cat"], pl["note"]])),
+                k="walk walkable", b=pl["id"])
+    return E
+
+def search_overlay(p):
+    data = json.dumps(search_index(p), ensure_ascii=False).replace("</", "<\\/")
+    return f'''<div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="Search this guide">
+    <div class="search-panel">
+      <div class="search-field">
+        {c.ICONS['search']}
+        <input type="search" placeholder="Search WiFi, hot tub, tacos, trails…" autocomplete="off" enterkeyhint="search" aria-label="Search this guide">
+        <button class="search-close" type="button">Cancel</button>
+      </div>
+      <div class="search-label">Popular</div>
+      <div class="search-results" role="listbox"></div>
+      <p class="search-empty" hidden>No matches. Try another word, or <a href="mailto:{c.CONTACT_EMAIL}">email your host</a>.</p>
+    </div>
+  </div>
+  <script>window.GUIDE_SEARCH = {data};</script>'''
 
 def page_head(title, desc, theme=None, extra=""):
     return f'''<!DOCTYPE html>
@@ -445,7 +514,9 @@ def build_property_page(p):
         section("Browse &amp; Buy", "Sedona", "Shopping", "Art villages, crystal shops, and Native American trading posts.", val(p, "SHOPPING_INTRO"), val(p, "SHOPPING_TIP"), val(p, "SHOPPING"), "shopping", "shopping"),
         guest_tips_section(p),
         footer(p, "../"),
+        search_overlay(p),
         '<script src="../assets/js/main.js"></script>',
+        '<script src="../assets/js/search.js"></script>',
         '<script src="../assets/js/pwa.js"></script>',
         ('<script src="../assets/vendor/leaflet/leaflet.js"></script>\n<script src="../assets/js/walkmap.js"></script>'
          if p.get("walk_map") else ""),
