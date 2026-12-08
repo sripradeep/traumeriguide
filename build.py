@@ -124,6 +124,17 @@ def property_home_section(p):
     wifi_net, wifi_pw = val(p, "WIFI_NETWORK"), val(p, "WIFI_PASSWORD")
     wifi = (f'''<div class="row"><b>WiFi Network:</b> <code>{wifi_net}</code></div>
         <div class="row"><b>WiFi Password:</b> <code>{wifi_pw}</code></div>''' if wifi_net else "")
+    lock = ""
+    if p.get("lock_steps"):
+        note = f'<p class="steps-note">{p["lock_note"]}</p>' if p.get("lock_note") else ""
+        lock = f'\n        <ol class="steps">{"".join(f"<li>{s}</li>" for s in p["lock_steps"])}</ol>{note}'
+    checkout = ""
+    if p.get("checkout_steps"):
+        checkout = f'''
+      <div class="checkout-box" id="checkout">
+        <h4>{c.ICONS['check']}Check-out by {p['checkout']}</h4>
+        <ol class="steps">{"".join(f"<li>{s}</li>" for s in p["checkout_steps"])}</ol>
+      </div>'''
     return f'''<section id="stay" class="section">
     <div class="wrap">
       <div class="section-head">
@@ -138,9 +149,9 @@ def property_home_section(p):
       <div class="info-card" id="entry">
         {wifi}
         <div class="row"><b>Check-in:</b> {p['checkin']} &nbsp;·&nbsp; <b>Check-out:</b> {p['checkout']}</div>
-        <div class="row"><b>Entry:</b> {p['entry']}</div>
+        <div class="row"><b>Entry:</b> {p['entry']}</div>{lock}
         <div class="row"><b>Sleeping arrangements:</b> {p['rooms_note']}</div>
-      </div>
+      </div>{checkout}
       <div class="amenities-box" style="margin-bottom:24px;">
         <h4>Amenities Highlights</h4>
         <ul class="amenities-list">{amenities}</ul>
@@ -148,13 +159,29 @@ def property_home_section(p):
       <div class="parking-box" id="parking" style="margin-bottom:32px;">
         <div class="parking-spot">{p['parking_spot']}</div>
         <p><b>Parking:</b> {p['parking_note']}</p>
-      </div>{walk_map_box(p)}
+      </div>{walk_map_box(p)}{howtos_box(p)}
       <div class="section-head" style="margin-bottom:24px;">
         <h3 style="font-size:1.3rem;">House Rules</h3>
       </div>
       <div class="rules-grid">{rules}</div>
     </div>
   </section>'''
+
+def howtos_box(p):
+    """'How do I...' cards for the house: hot tub, coffee maker, A/C, TV, ..."""
+    if not p.get("howtos"):
+        return ""
+    cards = []
+    for h in p["howtos"]:
+        steps = f'<ol class="steps">{"".join(f"<li>{s}</li>" for s in h["steps"])}</ol>' if h.get("steps") else ""
+        note = f'<p>{h["p"]}</p>' if h.get("p") else ""
+        cards.append(f'<div class="howto-card"><h4><span class="ico">{c.ICONS[h["icon"]]}</span>{h["h"]}</h4>{steps}{note}</div>')
+    return f'''
+      <div class="section-head" id="howto" style="margin-bottom:24px;">
+        <h3 style="font-size:1.3rem;">Around the House</h3>
+        <p>Quick how-tos for the things guests ask about most.</p>
+      </div>
+      <div class="howto-grid" style="margin-bottom:40px;">{"".join(cards)}</div>'''
 
 # Pin colours for the walking map, by KML folder (category) name.
 WALK_COLORS = {
@@ -275,6 +302,7 @@ def quick_card(p):
         action(maps, "directions", "Directions", ext=True),
         action("#entry", "key", "Entry"),
         action("#parking", "car", "Parking"),
+        action("#howto", "spa", "How-Tos") if p.get("howtos") else "",
         action(f"mailto:{c.CONTACT_EMAIL}", "mail", "Email Host"),
     ])
     return f'''<section class="quick" aria-label="House essentials">
