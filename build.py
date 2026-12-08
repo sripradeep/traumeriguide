@@ -38,7 +38,9 @@ def nav(active_root, rel="", p=None):
 def brand_html(p=None, rel=""):
     b = val(p, "BRAND")
     href = b.get("href") or f"{rel}index.html"
-    return f'<a class="brand" href="{href}"><span class="brand-mark">{b["mark"]}</span>{b["name"]}</a>'
+    mark = (f'<img class="brand-logo" src="{rel}{b["logo"]}" alt="">' if b.get("logo")
+            else f'<span class="brand-mark">{b["mark"]}</span>')
+    return f'<a class="brand" href="{href}">{mark}{b["name"]}</a>'
 
 def card_grid(items, img_dir):
     cards = []
@@ -95,11 +97,16 @@ def guest_tips_section(p=None):
     </div>
   </section>'''
 
-def footer(p=None):
+def footer(p=None, rel=""):
     b = val(p, "BRAND")
+    host = (f'''
+      <a class="host" href="{rel}index.html"><img src="{rel}{c.VEEDU_LOGO}" alt="Veedu Stays" width="64" height="64"><span>Hosted by Veedu Stays</span></a>'''
+            if p is not c.LANDING else "")
+    mark = (f'<img class="brand-logo" src="{rel}{b["logo"]}" alt="">' if b.get("logo")
+            else f'<span class="brand-mark">{b["mark"]}</span>')
     return f'''<footer>
     <div class="wrap">
-      <div class="brand"><span class="brand-mark">{b["mark"]}</span>{b["name"]}</div>
+      <div class="brand">{mark}{b["name"]}</div>{host}
       <p>{val(p, "ADDRESS")}</p>
       <p>Questions about your stay? Email <a href="mailto:{c.CONTACT_EMAIL}">{c.CONTACT_EMAIL}</a></p>
       <p class="legal">An independently published guest guide for {val(p, "GUIDE_FOR")}. Not affiliated with Airbnb. Hours, prices, and details for third-party businesses are approximate and may change — please confirm directly before visiting. Updated June 2026.</p>
@@ -176,6 +183,10 @@ def howtos_box(p):
         steps = f'<ol class="steps">{"".join(f"<li>{s}</li>" for s in h["steps"])}</ol>' if h.get("steps") else ""
         note = f'<p>{h["p"]}</p>' if h.get("p") else ""
         intro = f'<p>{h["intro"]}</p>' if h.get("intro") else ""
+        if h.get("photos"):
+            intro += '<div class="howto-photos">' + "".join(
+                f'<figure><img src="../{src}" alt="{cap}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
+                for src, cap in h["photos"]) + '</div>'
         alert = f'<div class="howto-alert">{h["alert"]}</div>' if h.get("alert") else ""
         wide = " wide" if h.get("wide") else ""
         cards.append(f'<div class="howto-card{wide}"><h4><span class="ico">{c.ICONS[h["icon"]]}</span>{h["h"]}</h4>{intro}{steps}{alert}{note}</div>')
@@ -333,12 +344,13 @@ def quick_card(p):
   </section>'''
 
 # Home-screen app settings by page theme: (icon file stem, theme colour, background colour).
-APP_THEMES = {None: ("traumeri", "#BD5B3A", "#FBF5EC"), "verde": ("casaverde", "#1E7A52", "#F7F9F6")}
+APP_THEMES = {None: ("traumeri", "#BD5B3A", "#FBF5EC"), "verde": ("casaverde", "#1E7A52", "#F7F9F6"),
+              "landing": ("veedu", "#D72D18", "#FBF5EC")}
 
 def app_head(p, rel):
     """Manifest, icons, and theme colour so the guide can be saved to a phone's home screen.
     p is a property, or None for the landing page (icons only, no manifest)."""
-    stem, color, _ = APP_THEMES[p.get("theme") if p else None]
+    stem, color, _ = APP_THEMES[p.get("theme") if p else "landing"]
     manifest = f'\n<link rel="manifest" href="manifest.webmanifest">' if p else ""
     title = p["short_name"] if p else val(c.LANDING, "BRAND")["name"]
     return f'''<meta name="theme-color" content="{color}">{manifest}
@@ -369,7 +381,8 @@ def write_manifest(p):
 OFFLINE_FILES = ["index.html", "casita/index.html", "casa/index.html", "casaverde/index.html",
                  "assets/css/style.css", "assets/js/main.js", "assets/js/walkmap.js", "assets/js/pwa.js",
                  "assets/vendor/leaflet/leaflet.js", "assets/vendor/leaflet/leaflet.css",
-                 "assets/icons/traumeri-192.png", "assets/icons/casaverde-192.png"]
+                 "assets/icons/traumeri-192.png", "assets/icons/casaverde-192.png",
+                 "assets/icons/veedu-192.png", "assets/img/veedu-logo.svg"]
 
 def write_service_worker():
     """sw.js at the site root, versioned by a hash of the offline files so phones pick up changes."""
@@ -420,7 +433,7 @@ def build_property_page(p):
         section("Behind The Wheel", "Scenic", "Drives", "Big views without leaving the car — from a quick loop to a half-day out-and-back.", val(p, "DRIVES_INTRO"), val(p, "DRIVES_TIP"), val(p, "DRIVES"), "drives", "drives", alt=True),
         section("Browse &amp; Buy", "Sedona", "Shopping", "Art villages, crystal shops, and Native American trading posts.", val(p, "SHOPPING_INTRO"), val(p, "SHOPPING_TIP"), val(p, "SHOPPING"), "shopping", "shopping"),
         guest_tips_section(p),
-        footer(p),
+        footer(p, "../"),
         '<script src="../assets/js/main.js"></script>',
         '<script src="../assets/js/pwa.js"></script>',
         ('<script src="../assets/vendor/leaflet/leaflet.js"></script>\n<script src="../assets/js/walkmap.js"></script>'

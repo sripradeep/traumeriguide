@@ -454,3 +454,16 @@ footer .legal{font-size:.78rem;color:#8B7B62;margin-top:18px;}
 @media(max-width:700px){.howto-card.wide{grid-column:auto;}}
 .howto-alert{margin-top:14px;padding:12px 14px;border-radius:10px;background:#FFF4DC;border:1px solid #F0D49A;color:#6B4A00;font-size:.88rem;line-height:1.5;}
 .howto-alert b{color:#5A3D00;}
+
+/* Veedu Stays logo: landing header mark, and "Hosted by" in every footer */
+.brand-logo{width:38px;height:38px;border-radius:9px;flex-shrink:0;}
+@media(max-width:760px){.nav .brand-logo{width:30px;height:30px;border-radius:7px;}}
+footer .brand-logo{width:44px;height:44px;}
+footer .host{display:inline-flex;align-items:center;gap:12px;margin:4px 0 16px;color:#E9DCC9;font-size:.85rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;}
+footer .host img{width:52px;height:52px;border-radius:10px;}
+footer .host:hover{color:#fff;}
+.howto-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 4px;}
+.howto-photos figure{margin:0;}
+.howto-photos img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:10px;}
+.howto-photos figcaption{font-size:.78rem;color:var(--muted);text-align:center;margin-top:4px;}
+@media(max-width:700px){.howto-photos{grid-template-columns:1fr 1fr;}.howto-photos figure:last-child{display:none;}}
