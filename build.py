@@ -93,7 +93,7 @@ def section(kicker, heading, accent_word, lede, intro, tip, items, img_dir, anch
   </section>'''
 
 def guest_tips_section(p=None):
-    cards = "".join(f'<div class="rule-card" id="tip-{slugify(t["h"])}"><h4>{t["h"]}</h4><p>{t["p"]}</p></div>' for t in val(p, "GUEST_TIPS"))
+    cards = "".join(f'<div class="rule-card" id="tip-{slugify(t["h"])}">{card_link("tip-" + slugify(t["h"]))}<h4>{t["h"]}</h4><p>{t["p"]}</p></div>' for t in val(p, "GUEST_TIPS"))
     return f'''<section id="tips" class="section alt">
     <div class="wrap">
       <div class="section-head">
@@ -127,7 +127,7 @@ def footer(p=None, rel=""):
 def property_home_section(p):
     stats = "".join(f'<div class="stat-box"><div class="label">{l}</div><div class="value">{v}</div></div>' for l, v in p["stats"])
     amenities = "".join(f"<li>{a}</li>" for a in p["amenities"])
-    rules = "".join(f'<div class="rule-card" id="rule-{slugify(r["h"])}"><h4>{r["h"]}</h4><p>{r["p"]}</p></div>' for r in val(p, "PROPERTY_RULES"))
+    rules = "".join(f'<div class="rule-card" id="rule-{slugify(r["h"])}">{card_link("rule-" + slugify(r["h"]))}<h4>{r["h"]}</h4><p>{r["p"]}</p></div>' for r in val(p, "PROPERTY_RULES"))
     if p.get("photos"):
         photos = "".join(ph(url, label, label) for url, label in p["photos"])
     else:
@@ -184,6 +184,11 @@ def property_home_section(p):
     </div>
   </section>'''
 
+def card_link(cid):
+    """Small button that copies a direct link to this card (guide URL + #id)."""
+    return (f'<button class="card-link" type="button" data-link="{cid}" aria-label="Copy a link to this card" '
+            f'title="Copy link">{c.ICONS["link"]}</button>')
+
 def howtos_box(p):
     """'How do I...' cards for the house: hot tub, coffee maker, A/C, TV, ..."""
     if not p.get("howtos"):
@@ -199,7 +204,8 @@ def howtos_box(p):
                 for src, cap in h["photos"]) + '</div>'
         alert = f'<div class="howto-alert">{h["alert"]}</div>' if h.get("alert") else ""
         wide = " wide" if h.get("wide") else ""
-        cards.append(f'<div class="howto-card{wide}" id="howto-{slugify(h["h"])}"><h4><span class="ico">{c.ICONS[h["icon"]]}</span>{h["h"]}</h4>{intro}{steps}{alert}{note}</div>')
+        cid = "howto-" + slugify(h["h"])
+        cards.append(f'<div class="howto-card{wide}" id="{cid}">{card_link(cid)}<h4><span class="ico">{c.ICONS[h["icon"]]}</span>{h["h"]}</h4>{intro}{steps}{alert}{note}</div>')
     return f'''
       <div class="section-head" id="howto" style="margin-bottom:24px;">
         <h3 style="font-size:1.3rem;">Around the House</h3>

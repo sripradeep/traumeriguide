@@ -561,3 +561,15 @@ html.search-open{overflow:hidden;}
   .qc-actions{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);row-gap:14px;}
   .qc-actions a{white-space:nowrap;}
 }
+
+/* ---- Copy-a-link button on how-to, rule and tip cards ---- */
+.howto-card,.rule-card{position:relative;}
+.howto-card h4,.rule-card h4{padding-right:34px;}
+.card-link{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:1px solid transparent;background:none;
+  color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.55;transition:.15s;}
+.card-link svg{width:15px;height:15px;}
+.card-link:hover,.card-link:focus-visible{opacity:1;border-color:var(--border);background:var(--tag-bg);color:var(--accent-dark);}
+.card-link.done{opacity:1;color:var(--accent);border-color:var(--accent);}
+.card-link[data-tip]::after{content:attr(data-tip);position:absolute;right:0;top:calc(100% + 6px);white-space:nowrap;background:var(--ink);
+  color:#fff;font-size:.72rem;font-weight:600;padding:4px 8px;border-radius:6px;}
+.howto-card[id],.rule-card[id]{scroll-margin-top:90px;}

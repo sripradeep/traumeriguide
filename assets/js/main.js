@@ -49,6 +49,45 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  // Direct links to a card: the link button copies "guide URL#card-id" so a host
+  // can text a guest straight to, say, the hot tub card.
+  function jumpTo(id, smooth) {
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - navHeight() - 12;
+    window.scrollTo({ top: top, behavior: smooth ? 'smooth' : 'auto' });
+    el.classList.remove('search-flash'); void el.offsetWidth; el.classList.add('search-flash');
+  }
+  function copyText(text, ok) {
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'absolute'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand('copy')) ok(); } catch (err) {}
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('[data-link]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = location.href.split('#')[0] + '#' + btn.getAttribute('data-link');
+      copyText(url, function () {
+        btn.classList.add('done');
+        btn.setAttribute('data-tip', 'Link copied');
+        setTimeout(function () { btn.classList.remove('done'); btn.removeAttribute('data-tip'); }, 1800);
+      });
+    });
+  });
+  // Opening a guide with #card-id: land just below the sticky header and highlight the card.
+  if (location.hash.length > 1) {
+    var hashId = decodeURIComponent(location.hash.slice(1));
+    setTimeout(function () { jumpTo(hashId, false); }, 60);
+    window.addEventListener('load', function () { jumpTo(hashId, false); });
+  }
+  window.addEventListener('hashchange', function () { jumpTo(decodeURIComponent(location.hash.slice(1)), true); });
+
   // Highlight the menu item for the section on screen, and keep it in view
   // in the swipeable phone menu.
   var links = Array.prototype.slice.call(document.querySelectorAll('.navlinks a[href^="#"]'));
