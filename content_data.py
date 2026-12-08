@@ -315,3 +315,17 @@ CASAVERDE = {
         ],
     },
 }
+
+
+# --------------------------------------------------------- LANDING PAGE ----
+# The homes listed on index.html, in order, plus the landing page's own copy.
+LANDING = {
+    "properties": [CASITA, CASA, CASAVERDE],
+    "guide_names": "Traumeri Casita, Traumeri Casa, and Casa Verde",
+    "lede": ("Three private red-rock homes in West Sedona, each with its own hot tub, and a full local guide "
+             "to the trails, restaurants, vortexes, and views nearby."),
+    "overrides": {
+        "ADDRESS": "West Sedona · Sedona, Arizona",
+        "GUIDE_FOR": "Traumeri Casita, Traumeri Casa &amp; Casa Verde",
+    },
+}

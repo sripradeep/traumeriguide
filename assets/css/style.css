@@ -229,17 +229,17 @@ footer .legal{font-size:.78rem;color:#8B7B62;margin-top:18px;}
 
 /* ---------- LANDING PAGE ---------- */
 .landing-hero{min-height:80vh;}
-.property-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:var(--maxw);margin:0 auto;padding:0 28px 90px;}
-@media(max-width:760px){.property-grid{grid-template-columns:1fr;}}
+.property-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:var(--maxw);margin:0 auto;padding:0 28px 90px;}
+@media(max-width:980px){.property-grid{grid-template-columns:1fr;max-width:620px;}}
 .property-card{
   background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;
   box-shadow:var(--shadow);display:flex;flex-direction:column;
 }
 .property-card .ph{aspect-ratio:16/10;border-radius:0;}
-.property-card .pc-body{padding:26px 28px 30px;}
+.property-card .pc-body{padding:26px 28px 30px;flex:1;display:flex;flex-direction:column;}
 .property-card h3{font-size:1.5rem;margin-bottom:6px;}
 .property-card .pc-meta{color:var(--muted);font-size:.88rem;margin-bottom:14px;}
-.property-card p.desc{color:var(--muted);margin-bottom:20px;}
+.property-card p.desc{color:var(--muted);margin:0 0 20px;flex:1;}
 .property-card .btn{width:100%;justify-content:center;}
 
 @media(max-width:600px){

@@ -203,7 +203,8 @@ def build_property_page(p):
 def build_landing():
     def pcard(p):
         cover = p["photos"][0][0] if p.get("photos") else f"assets/img/{p['slug']}/exterior.jpg"
-        return f'''<div class="property-card">
+        theme = f" theme-{p['theme']}" if p.get("theme") else ""
+        return f'''<div class="property-card{theme}">
         <div class="ph" style="border-radius:0;">
           <div class="ph-fallback">{c.ICONS['camera']}<div>{p['name']}</div></div>
           <img src="{cover}" alt="{p['name']}" loading="lazy">
@@ -222,9 +223,9 @@ def build_landing():
   </header>'''
     hero = f'''<section class="hero landing-hero">
     <div class="hero-inner">
-      <div class="hero-badge">{c.ADDRESS}</div>
+      <div class="hero-badge">{val(c.LANDING, "ADDRESS")}</div>
       <h1>Welcome To <span class="italic-accent">Sedona</span></h1>
-      <p class="lede">Two private red-rock retreats, one shared compound, and a full local guide to the trails, restaurants, vortexes, and views right outside your door.</p>
+      <p class="lede">{c.LANDING["lede"]}</p>
       <a class="btn ghost" href="#properties">{c.ICONS['arrow']}Choose Your Guide</a>
     </div>
   </section>'''
@@ -239,13 +240,13 @@ def build_landing():
             <div class="divider"></div>
           </div>
         </div>
-        <div class="property-grid">{pcard(c.CASITA)}{pcard(c.CASA)}</div>
+        <div class="property-grid">{"".join(pcard(p) for p in c.LANDING["properties"])}</div>
       </section>''',
-        footer(),
+        footer(c.LANDING),
         '<script src="assets/js/main.js"></script>',
         "</body></html>",
     ])
-    html = page_head("Traumeri Sedona | Guest Guide", "Guest guide hub for Traumeri Casita and Traumeri Casa in Sedona, Arizona.").replace('href="../assets', 'href="assets') + "\n" + body
+    html = page_head("Traumeri Sedona | Guest Guide", f"Guest guide hub for {c.LANDING['guide_names']} in Sedona, Arizona.").replace('href="../assets', 'href="assets') + "\n" + body
     with open(os.path.join(ROOT, "index.html"), "w") as f:
              f.write(html)
     print("wrote index.html", len(html), "bytes")
