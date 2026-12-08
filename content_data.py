@@ -285,11 +285,13 @@ CASAVERDE = {
         "High-speed WiFi","Free driveway parking (4 cars)","Pet friendly (up to 2, pet fee applies)"],
     "walk_map": {
         "title": "Walkable from Casa Verde",
-        "text": ("Shops, cafés, and restaurants you can walk to from the house. Tap a pin for details, "
-                 "or open the map in Google Maps for walking directions."),
-        # Google My Maps map (must be shared as "Anyone with the link can view").
-        "embed": "https://www.google.com/maps/d/embed?mid=1fW80Qcv3b-EEiaNU9ZtgbcnCn68YTi4&ehbc=2E312F",
-        "url": "https://www.google.com/maps/d/viewer?mid=1fW80Qcv3b-EEiaNU9ZtgbcnCn68YTi4",
+        "text": ("Restaurants, coffee, groceries, parks, and trailheads within a short walk of the house. "
+                 "Tap a pin or a name for details and walking directions."),
+        # Places come from a KML file, e.g. exported from Google My Maps
+        # (Export to KML/KMZ > "Export to a .KML file"). Replace the file to update the map.
+        "kml": "assets/maps/casaverde-walking.kml",
+        "home": {"name": "Casa Verde", "address": "50 View Dr, Sedona, AZ 86336",
+                 "lat": 34.8621673, "lng": -111.7892974},  # from OwnerRez
     },
     "rooms_note": ("Primary bedroom with a King bed, a second bedroom with a Queen bed, a bunk room with a Twin XL over a "
         "Queen bunk bed, plus a Queen sleeper sofa in the living room."),
