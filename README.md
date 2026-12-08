@@ -30,6 +30,20 @@ Don't hand-edit the HTML files — they're generated. Instead:
    and `casa/index.html`.
 3. Commit and push (see below).
 
+## Updating the Casa Verde walking map
+
+The "Walkable from Casa Verde" map is built from `assets/maps/casaverde-walking.kml`
+(an OpenStreetMap map, no Google account shown). To change the places:
+
+1. Edit the places in Google My Maps (or any tool that exports KML). Each folder
+   becomes a filter on the page; each place needs coordinates.
+2. Export it: ⋮ → **Export to KML/KMZ** → tick **Export to a .KML file**.
+3. Replace `assets/maps/casaverde-walking.kml` with the new file, run
+   `python3 build.py`, and commit.
+
+The popup shows each place's category, `Est. Walk`, and `Notes` from the KML
+description. The house pin's position is set in `content_data.py` (`walk_map` → `home`).
+
 ## Adding photos
 
 See `assets/img/IMAGES.md` for the exact filenames the pages expect. The

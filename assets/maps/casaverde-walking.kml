@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>50 View Dr Sedona - Walkable Guide (50 Locations)</name>
+    <description>Walkable restaurants, food trucks, coffee shops, bars, groceries, shopping, wellness spas, parks, trailheads, and points of interest near 50 View Dr, Sedona, AZ 86336.</description>
+    <Style id="style_home"><IconStyle><scale>1.2</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/homegardenbusiness.png</href></Icon></IconStyle></Style>
+    <Style id="style_restaurants"><IconStyle><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/dining.png</href></Icon></IconStyle></Style>
+    <Style id="style_foodtrucks"><IconStyle><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/snack_bar.png</href></Icon></IconStyle></Style>
+    <Style id="style_bars"><IconStyle><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/bars.png</href></Icon></IconStyle></Style>
+    <Style id="style_coffee"><IconStyle><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/coffee.png</href></Icon></IconStyle></Style>
+    <Style id="style_shopping"><IconStyle><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/shopping.png</href></Icon></IconStyle></Style>
+    <Style id="style_groceries"><IconStyle><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/grocery.png</href></Icon></IconStyle></Style>
+    <Style id="style_wellness"><IconStyle><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/lodging.png</href></Icon></IconStyle></Style>
+    <Style id="style_hikes"><IconStyle><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/hiker.png</href></Icon></IconStyle></Style>
+    <Style id="style_poi"><IconStyle><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/arts.png</href></Icon></IconStyle></Style>
+
+    <Folder>
+      <name>Home / Property (1)</name>
+      <Placemark>
+        <name>50 View Drive (Property)</name>
+        <styleUrl>#style_home</styleUrl>
+        <address>50 View Dr, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Home / Property — Starting Point<br/><b>Est. Walk:</b> 0 min<br/><b>Address:</b> 50 View Dr, Sedona, AZ 86336<br/><b>Hours:</b> N/A<br/><b>Notes:</b> Home base in the heart of West Sedona, just south of W State Route 89A.]]></description>
+        <Point><coordinates>-111.78980,34.86180,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>Restaurants (12)</name>
+      <Placemark>
+        <name>Tortas de Fuego West Sedona</name>
+        <styleUrl>#style_restaurants</styleUrl>
+        <address>1630 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Restaurants — Mexican<br/><b>Est. Walk:</b> 4-5 min<br/><b>Address:</b> 1630 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Daily 8:00 AM - 9:00 PM<br/><b>Notes:</b> Traditional Mexican fare; tacos, tostadas, tortas, and breakfast through dinner.]]></description>
+        <Point><coordinates>-111.78860,34.86370,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Hiro's Sushi &amp; Japanese Kitchen</name>
+        <styleUrl>#style_restaurants</styleUrl>
+        <address>1730 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Restaurants — Japanese / Sushi<br/><b>Est. Walk:</b> 3-4 min<br/><b>Address:</b> 1730 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Tue-Thu 11:30 AM - 1:30 PM, 5:00 - 8:00 PM; Fri-Sat 11:30 AM - 1:30 PM, 5:00 - 8:30 PM; Sun-Mon Closed<br/><b>Notes:</b> Relaxed local favorite for traditional and signature sushi rolls, Japanese entrees, beer, and sake.]]></description>
+        <Point><coordinates>-111.79040,34.86372,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Picazzo's Healthy Italian Kitchen</name>
+        <styleUrl>#style_restaurants</styleUrl>
+        <address>1855 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Restaurants — Italian / Gluten-Free<br/><b>Est. Walk:</b> 3-5 min<br/><b>Address:</b> 1855 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Sun-Thu 11:00 AM - 8:00 PM; Fri-Sat 11:00 AM - 9:00 PM<br/><b>Notes:</b> Almost entirely gluten-free menu of pizzas, pastas, and salads, with strong vegan options.]]></description>
+        <Point><coordinates>-111.79240,34.86320,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Mradaa Cuisine Of India</name>
+        <styleUrl>#style_restaurants</styleUrl>
+        <address>1910 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Restaurants — Indian<br/><b>Est. Walk:</b> 4-5 min<br/><b>Address:</b> 1910 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Sun-Thu 12:00 PM - 9:00 PM; Fri-Sat 12:00 PM - 9:30 PM<br/><b>Notes:</b> Traditional Indian dishes in an easygoing setting with colorful murals and a bar.]]></description>
+        <Point><coordinates>-111.79330,34.86382,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>ChocolaTree Organic Eatery</name>
+        <styleUrl>#style_restaurants</styleUrl>
+        <address>1595 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Restaurants — Organic / Vegetarian<br/><b>Est. Walk:</b> 5-6 min<br/><b>Address:</b> 1595 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Mon, Thu-Sun 8:00 AM - 8:00 PM; Tue-Wed 8:00 AM - 4:00 PM<br/><b>Notes:</b> Beloved Sedona oasis for 100% organic, gluten-free, vegetarian fare, artisanal chocolate, and a garden patio.]]></description>
+        <Point><coordinates>-111.78800,34.86312,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Coffee Pot Restaurant</name>
+        <styleUrl>#style_restaurants</styleUrl>
+        <address>2050 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Restaurants — Breakfast / Diner<br/><b>Est. Walk:</b> 6-8 min<br/><b>Address:</b> 2050 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Daily 6:00 AM - 2:00 PM<br/><b>Notes:</b> Classic Sedona breakfast and lunch institution famous for 101 omelet varieties.]]></description>
+        <Point><coordinates>-111.79590,34.86412,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Fresh &amp; Natural Thai Kitchen</name>
+        <styleUrl>#style_restaurants</styleUrl>
+        <address>1439 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Restaurants — Thai<br/><b>Est. Walk:</b> 7-9 min<br/><b>Address:</b> 1439 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Mon-Tue, Thu-Sun 11:00 AM - 3:00 PM, 4:30 - 8:30 PM; Wed Closed<br/><b>Notes:</b> Casual neighborhood Thai spot offering curries, stir-fries, and noodle dishes near Whole Foods.]]></description>
+        <Point><coordinates>-111.78530,34.86310,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Stagecoach Smokehouse</name>
+        <styleUrl>#style_restaurants</styleUrl>
+        <address>1405 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Restaurants — BBQ / American<br/><b>Est. Walk:</b> 8-10 min<br/><b>Address:</b> 1405 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Daily 11:00 AM - 9:00 PM<br/><b>Notes:</b> Rustic barbecue, smoked meats, burgers, cocktails, and patio seating.]]></description>
+        <Point><coordinates>-111.78470,34.86310,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Pisa Lisa</name>
+        <styleUrl>#style_restaurants</styleUrl>
+        <address>2245 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Restaurants — Wood-Fired Pizza<br/><b>Est. Walk:</b> 10-12 min<br/><b>Address:</b> 2245 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Sun-Thu 11:30 AM - 9:00 PM; Fri-Sat 11:30 AM - 10:00 PM<br/><b>Notes:</b> Chef-driven modern pizzeria with wood-fired pies, salads, gelato, bar, and patio.]]></description>
+        <Point><coordinates>-111.79920,34.86390,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Rascal Modern American Diner &amp; Bar</name>
+        <styleUrl>#style_restaurants</styleUrl>
+        <address>2250 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Restaurants — Modern American<br/><b>Est. Walk:</b> 10-12 min<br/><b>Address:</b> 2250 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Daily 7:00 AM - 10:00 PM<br/><b>Notes:</b> Stylish diner and craft cocktail bar inside The Wilde Resort &amp; Spa serving breakfast, lunch, and dinner.]]></description>
+        <Point><coordinates>-111.79930,34.86460,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>The Golden Goose</name>
+        <styleUrl>#style_restaurants</styleUrl>
+        <address>2545 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Restaurants — American / Steakhouse<br/><b>Est. Walk:</b> 15-18 min<br/><b>Address:</b> 2545 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Mon-Thu 8:00 AM - 7:30 PM; Fri 8:00 AM - 8:00 PM; Sat 7:00 AM - 8:00 PM; Sun 7:00 AM - 7:30 PM<br/><b>Notes:</b> Cozy cafe for steaks, burgers, and pasta in a white-tablecloth dining room or dog-friendly patio.]]></description>
+        <Point><coordinates>-111.80430,34.86420,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Thai Spices Natural Restaurant</name>
+        <styleUrl>#style_restaurants</styleUrl>
+        <address>2611 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Restaurants — Macrobiotic Thai<br/><b>Est. Walk:</b> 18-20 min<br/><b>Address:</b> 2611 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Mon-Sat 11:30 AM - 3:00 PM, 5:00 - 8:30 PM; Sun Closed<br/><b>Notes:</b> Serene West Sedona staple serving macrobiotic Thai cuisine with ample vegetarian options and porch seating.]]></description>
+        <Point><coordinates>-111.80560,34.86420,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>Food Trucks &amp; Casual (2)</name>
+      <Placemark>
+        <name>Tres Amigos - Sedona</name>
+        <styleUrl>#style_foodtrucks</styleUrl>
+        <address>1655 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Food Trucks &amp; Casual — Mexican / Food Truck Style<br/><b>Est. Walk:</b> 3-4 min<br/><b>Address:</b> 1655 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Daily 10:00 AM - 9:00 PM<br/><b>Notes:</b> Food-truck-style authentic Mexican eatery with indoor seating; lot also hosts seasonal West Sedona arts &amp; crafts shows.]]></description>
+        <Point><coordinates>-111.78900,34.86312,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Sedona Organic Taco Company</name>
+        <styleUrl>#style_foodtrucks</styleUrl>
+        <address>1710 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Food Trucks &amp; Casual — Organic Tacos / Food Truck<br/><b>Est. Walk:</b> 3-4 min<br/><b>Address:</b> 1710 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Daily 11:00 AM - 8:00 PM<br/><b>Notes:</b> Popular West Sedona taco spot serving organic tacos with gluten-free and vegan options.]]></description>
+        <Point><coordinates>-111.79000,34.86372,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>Bars &amp; Wine (2)</name>
+      <Placemark>
+        <name>Sundowner</name>
+        <styleUrl>#style_bars</styleUrl>
+        <address>37 Navajo Dr, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Bars &amp; Wine — Neighborhood Bar &amp; Grill<br/><b>Est. Walk:</b> 8-10 min<br/><b>Address:</b> 37 Navajo Dr, Sedona, AZ 86336<br/><b>Hours:</b> Mon-Fri 10:30 AM - 10:00 PM; Sat 11:00 AM - 10:00 PM; Sun Closed<br/><b>Notes:</b> Casual local hangout just off 89A with a patio, drinks, burgers, and late-evening hours for Sedona.]]></description>
+        <Point><coordinates>-111.78720,34.86240,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Vino di Sedona</name>
+        <styleUrl>#style_bars</styleUrl>
+        <address>2575 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Bars &amp; Wine — Wine &amp; Craft Beer Bar<br/><b>Est. Walk:</b> 16-18 min<br/><b>Address:</b> 2575 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Sun-Mon 3:00 - 9:00 PM; Tue-Wed 11:00 AM - 9:00 PM; Thu-Sat 11:00 AM - 10:00 PM<br/><b>Notes:</b> Stylish wine and craft-beer bar with pub snacks, retail bottle shop, and frequent live music.]]></description>
+        <Point><coordinates>-111.80490,34.86420,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>Coffee &amp; Treats (8)</name>
+      <Placemark>
+        <name>Starbucks Coffee Company (89A)</name>
+        <styleUrl>#style_coffee</styleUrl>
+        <address>1885 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Coffee &amp; Treats — Coffee Shop<br/><b>Est. Walk:</b> 3-5 min<br/><b>Address:</b> 1885 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Daily 4:00 AM - 8:00 PM<br/><b>Notes:</b> Closest pre-sunrise coffee stop for early hikers.]]></description>
+        <Point><coordinates>-111.79290,34.86322,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Rocky RD Ice Cream Co</name>
+        <styleUrl>#style_coffee</styleUrl>
+        <address>2055 W State Rte 89A #A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Coffee &amp; Treats — Ice Cream<br/><b>Est. Walk:</b> 6-7 min<br/><b>Address:</b> 2055 W State Rte 89A #A, Sedona, AZ 86336<br/><b>Hours:</b> Mon-Tue, Thu-Sun 12:00 PM - 9:00 PM; Wed Closed<br/><b>Notes:</b> Beloved local ice cream shop right on 89A—great post-dinner walk.]]></description>
+        <Point><coordinates>-111.79600,34.86342,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Sedona Coffee House</name>
+        <styleUrl>#style_coffee</styleUrl>
+        <address>2081 W State Rte 89A Ste 7, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Coffee &amp; Treats — Coffee Shop<br/><b>Est. Walk:</b> 7-8 min<br/><b>Address:</b> 2081 W State Rte 89A Ste 7, Sedona, AZ 86336<br/><b>Hours:</b> Daily 7:00 AM - 3:00 PM<br/><b>Notes:</b> Local specialty coffeehouse tucked into Harkins Plaza.]]></description>
+        <Point><coordinates>-111.79635,34.86368,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>WFM Coffee &amp; Juice Bar</name>
+        <styleUrl>#style_coffee</styleUrl>
+        <address>1420 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Coffee &amp; Treats — Coffee &amp; Juice<br/><b>Est. Walk:</b> 8-10 min<br/><b>Address:</b> 1420 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Daily 7:00 AM - 12:00 PM<br/><b>Notes:</b> Fresh juices, smoothies, and espresso inside Whole Foods Market.]]></description>
+        <Point><coordinates>-111.78493,34.86359,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Rose Vortex Cafe - Coffee / Smoothies / Juices</name>
+        <styleUrl>#style_coffee</styleUrl>
+        <address>162 Coffee Pot Dr #162-C, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Coffee &amp; Treats — Coffee &amp; Smoothies<br/><b>Est. Walk:</b> 8-10 min<br/><b>Address:</b> 162 Coffee Pot Dr #162-C, Sedona, AZ 86336<br/><b>Hours:</b> Daily 7:00 AM - 5:00 PM<br/><b>Notes:</b> Bright local cafe in the Coffee Pot plaza for specialty lattes, smoothies, and fresh juices.]]></description>
+        <Point><coordinates>-111.79550,34.86592,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Blackhawk Coffee</name>
+        <styleUrl>#style_coffee</styleUrl>
+        <address>1225 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Coffee &amp; Treats — Coffee Shop<br/><b>Est. Walk:</b> 12-14 min<br/><b>Address:</b> 1225 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Sun-Mon 8:00 AM - 12:00 PM; Tue-Sat 8:00 AM - 3:00 PM<br/><b>Notes:</b> Small, highly rated local coffee roaster and cafe heading east along 89A.]]></description>
+        <Point><coordinates>-111.78170,34.86340,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Starbucks Coffee Company (Safeway Plaza)</name>
+        <styleUrl>#style_coffee</styleUrl>
+        <address>2300 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Coffee &amp; Treats — Coffee Shop<br/><b>Est. Walk:</b> 12-15 min<br/><b>Address:</b> 2300 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Daily 6:00 AM - 8:00 PM<br/><b>Notes:</b> Coffee counter located inside the West Sedona Safeway.]]></description>
+        <Point><coordinates>-111.80035,34.86482,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Sedonuts Donut &amp; Coffee Shop of Sedona</name>
+        <styleUrl>#style_coffee</styleUrl>
+        <address>2370 W State Rte 89A #6, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Coffee &amp; Treats — Donuts &amp; Coffee<br/><b>Est. Walk:</b> 14-16 min<br/><b>Address:</b> 2370 W State Rte 89A #6, Sedona, AZ 86336<br/><b>Hours:</b> Daily 6:00 AM - 12:00 PM<br/><b>Notes:</b> Popular morning stop for fresh housemade donuts and coffee.]]></description>
+        <Point><coordinates>-111.80130,34.86410,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>Shopping &amp; Gear (5)</name>
+      <Placemark>
+        <name>The Dragon's Den Sedona</name>
+        <styleUrl>#style_shopping</styleUrl>
+        <address>1710 W State Rte 89A Unit 1, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Shopping &amp; Gear — Crystal &amp; Metaphysical Shop<br/><b>Est. Walk:</b> 3-4 min<br/><b>Address:</b> 1710 W State Rte 89A Unit 1, Sedona, AZ 86336<br/><b>Hours:</b> Daily 8:30 AM - 5:00 PM<br/><b>Notes:</b> Top-rated crystal store, metaphysical gift shop, and boutique clothing right on 89A.]]></description>
+        <Point><coordinates>-111.78995,34.86372,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Thunder Mountain Bikes</name>
+        <styleUrl>#style_shopping</styleUrl>
+        <address>1695 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Shopping &amp; Gear — Bike Rentals &amp; Gear<br/><b>Est. Walk:</b> 3-4 min<br/><b>Address:</b> 1695 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Daily 9:00 AM - 6:00 PM<br/><b>Notes:</b> Premier Sedona mountain bike shop for high-end demo rentals, trail advice, and gear.]]></description>
+        <Point><coordinates>-111.78970,34.86312,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Sedona Artist Market</name>
+        <styleUrl>#style_shopping</styleUrl>
+        <address>2081 W State Rte 89A #11, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Shopping &amp; Gear — Art Gallery<br/><b>Est. Walk:</b> 7-8 min<br/><b>Address:</b> 2081 W State Rte 89A #11, Sedona, AZ 86336<br/><b>Hours:</b> Daily 10:00 AM - 5:00 PM<br/><b>Notes:</b> Indoor multi-vendor gallery in Harkins Plaza showcasing regional paintings, jewelry, ceramics, and textiles.]]></description>
+        <Point><coordinates>-111.79645,34.86368,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Sedona Village Shopping Center</name>
+        <styleUrl>#style_shopping</styleUrl>
+        <address>140 Coffee Pot Dr, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Shopping &amp; Gear — Shopping Plaza<br/><b>Est. Walk:</b> 8-10 min<br/><b>Address:</b> 140 Coffee Pot Dr, Sedona, AZ 86336<br/><b>Hours:</b> Varies by store<br/><b>Notes:</b> Neighborhood retail plaza anchoring everyday errands, dining, and groceries.]]></description>
+        <Point><coordinates>-111.79530,34.86540,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Cathedral Rock E-Bikes Rentals and Tours</name>
+        <styleUrl>#style_shopping</styleUrl>
+        <address>1195 W State Rte 89A CD, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Shopping &amp; Gear — E-Bike Rentals &amp; Tours<br/><b>Est. Walk:</b> 13-15 min<br/><b>Address:</b> 1195 W State Rte 89A CD, Sedona, AZ 86336<br/><b>Hours:</b> Mon-Sat 9:00 AM - 4:00 PM; Sun 10:00 AM - 3:00 PM<br/><b>Notes:</b> Guided e-bike tours and self-guided rentals for exploring West Sedona and Red Rock Loop.]]></description>
+        <Point><coordinates>-111.78120,34.86340,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>Groceries &amp; Essentials (7)</name>
+      <Placemark>
+        <name>Natural Grocers</name>
+        <styleUrl>#style_groceries</styleUrl>
+        <address>1915 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Groceries &amp; Essentials — Organic Grocery<br/><b>Est. Walk:</b> 4-5 min<br/><b>Address:</b> 1915 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Mon-Sat 8:30 AM - 8:35 PM; Sun 9:00 AM - 7:35 PM<br/><b>Notes:</b> Organic produce, supplements, and natural household staples.]]></description>
+        <Point><coordinates>-111.79340,34.86322,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Walgreens</name>
+        <styleUrl>#style_groceries</styleUrl>
+        <address>1995 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Groceries &amp; Essentials — Pharmacy &amp; Convenience<br/><b>Est. Walk:</b> 5-6 min<br/><b>Address:</b> 1995 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Daily 7:00 AM - 11:00 PM<br/><b>Notes:</b> Closest late-night pharmacy, toiletries, snacks, and travel essentials.]]></description>
+        <Point><coordinates>-111.79480,34.86330,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Whole Foods Market</name>
+        <styleUrl>#style_groceries</styleUrl>
+        <address>1420 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Groceries &amp; Essentials — Organic Supermarket<br/><b>Est. Walk:</b> 8-10 min<br/><b>Address:</b> 1420 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Daily 7:00 AM - 9:00 PM<br/><b>Notes:</b> Full organic grocery store with hot bar, salad bar, wine, and grab-and-go meals.]]></description>
+        <Point><coordinates>-111.78493,34.86359,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Bashas'</name>
+        <styleUrl>#style_groceries</styleUrl>
+        <address>160 Coffee Pot Dr, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Groceries &amp; Essentials — Supermarket<br/><b>Est. Walk:</b> 8-10 min<br/><b>Address:</b> 160 Coffee Pot Dr, Sedona, AZ 86336<br/><b>Hours:</b> Daily 6:00 AM - 9:00 PM<br/><b>Notes:</b> Full-service neighborhood supermarket inside Sedona Village Shopping Center.]]></description>
+        <Point><coordinates>-111.79533,34.86583,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Bashas' Pharmacy</name>
+        <styleUrl>#style_groceries</styleUrl>
+        <address>160 Coffee Pot Dr, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Groceries &amp; Essentials — Pharmacy<br/><b>Est. Walk:</b> 8-10 min<br/><b>Address:</b> 160 Coffee Pot Dr, Sedona, AZ 86336<br/><b>Hours:</b> Mon-Fri 9:00 AM - 1:30 PM, 2:00 - 5:30 PM; Sat-Sun Closed<br/><b>Notes:</b> In-store pharmacy inside Bashas'.]]></description>
+        <Point><coordinates>-111.79538,34.86583,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Safeway</name>
+        <styleUrl>#style_groceries</styleUrl>
+        <address>2300 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Groceries &amp; Essentials — Supermarket<br/><b>Est. Walk:</b> 12-15 min<br/><b>Address:</b> 2300 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Daily 6:00 AM - 10:00 PM<br/><b>Notes:</b> Large full-service grocery store with deli, bakery, and late evening hours.]]></description>
+        <Point><coordinates>-111.80030,34.86482,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>CVS</name>
+        <styleUrl>#style_groceries</styleUrl>
+        <address>20 Airport Rd, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Groceries &amp; Essentials — Pharmacy &amp; Convenience<br/><b>Est. Walk:</b> 15-18 min<br/><b>Address:</b> 20 Airport Rd, Sedona, AZ 86336<br/><b>Hours:</b> Daily 8:00 AM - 10:00 PM<br/><b>Notes:</b> Drugstore and convenience stop at the corner of 89A and Airport Rd.]]></description>
+        <Point><coordinates>-111.78020,34.86370,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>Wellness &amp; Spas (2)</name>
+      <Placemark>
+        <name>Spa of Sedona</name>
+        <styleUrl>#style_wellness</styleUrl>
+        <address>1835 W State Rte 89A #4, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Wellness &amp; Spas — Day Spa &amp; Massage<br/><b>Est. Walk:</b> 2-3 min<br/><b>Address:</b> 1835 W State Rte 89A #4, Sedona, AZ 86336<br/><b>Hours:</b> Daily 9:00 AM - 6:00 PM<br/><b>Notes:</b> Full-service day spa right around the corner for post-hike massages and facials.]]></description>
+        <Point><coordinates>-111.79210,34.86320,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Good Medicine Massage &amp; Wellness</name>
+        <styleUrl>#style_wellness</styleUrl>
+        <address>1165 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Wellness &amp; Spas — Massage &amp; Wellness<br/><b>Est. Walk:</b> 14-16 min<br/><b>Address:</b> 1165 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Daily 9:00 AM - 6:00 PM<br/><b>Notes:</b> 5-star rated massage therapy and holistic wellness studio east along 89A.]]></description>
+        <Point><coordinates>-111.78080,34.86340,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>Hikes &amp; Parks (8)</name>
+      <Placemark>
+        <name>Northview Park / Northview Road</name>
+        <styleUrl>#style_hikes</styleUrl>
+        <address>Northview Rd, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Hikes &amp; Parks — Neighborhood Park<br/><b>Est. Walk:</b> 2-4 min<br/><b>Address:</b> Northview Rd, Sedona, AZ 86336<br/><b>Hours:</b> Daylight hours<br/><b>Notes:</b> Quiet green space directly behind View Drive for easy morning or sunset strolls.]]></description>
+        <Point><coordinates>-111.78900,34.86140,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Posse Grounds Park</name>
+        <styleUrl>#style_hikes</styleUrl>
+        <address>525 Posse Ground Rd, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Hikes &amp; Parks — Community Park &amp; Trail Hub<br/><b>Est. Walk:</b> 15-20 min<br/><b>Address:</b> 525 Posse Ground Rd, Sedona, AZ 86336<br/><b>Hours:</b> Daily 6:00 AM - 10:00 PM<br/><b>Notes:</b> 79-acre park with sports courts, dog park, bike skills park, and direct access to West Sedona trails.]]></description>
+        <Point><coordinates>-111.78760,34.87210,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Sunset Park</name>
+        <styleUrl>#style_hikes</styleUrl>
+        <address>655 Sunset Dr, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Hikes &amp; Parks — Family Park<br/><b>Est. Walk:</b> 15-18 min<br/><b>Address:</b> 655 Sunset Dr, Sedona, AZ 86336<br/><b>Hours:</b> Daily 7:00 AM - 7:30 PM<br/><b>Notes:</b> Community park with a seasonal splash pad, shaded playground, sports courts, and red rock views.]]></description>
+        <Point><coordinates>-111.79730,34.85520,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Adobe Jack Trail</name>
+        <styleUrl>#style_hikes</styleUrl>
+        <address>Adobe Jack Trailhead, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Hikes &amp; Parks — Hiking &amp; Biking Trail<br/><b>Est. Walk:</b> 18-20 min<br/><b>Address:</b> Adobe Jack Trailhead, Sedona, AZ 86336<br/><b>Hours:</b> Open 24 hours<br/><b>Notes:</b> Reachable on foot via Posse Grounds / Soldier Pass corridor; connects to Ant Hills and Grand Central.]]></description>
+        <Point><coordinates>-111.77570,34.86550,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Sugarloaf Trailhead</name>
+        <styleUrl>#style_hikes</styleUrl>
+        <address>2305 Edgewood Dr, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Hikes &amp; Parks — Summit Hike<br/><b>Est. Walk:</b> 20-25 min<br/><b>Address:</b> 2305 Edgewood Dr, Sedona, AZ 86336<br/><b>Hours:</b> Mon-Sat 6:00 AM - 8:00 PM; Sun 6:00 AM - 5:00 PM<br/><b>Notes:</b> Leads up Sugarloaf Mountain for 360-degree views of Coffee Pot Rock and Thunder Mountain.]]></description>
+        <Point><coordinates>-111.80050,34.87270,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Teacup Trailhead</name>
+        <styleUrl>#style_hikes</styleUrl>
+        <address>2050 Buena Vista Dr, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Hikes &amp; Parks — Scenic Trailhead<br/><b>Est. Walk:</b> 20-25 min<br/><b>Address:</b> 2050 Buena Vista Dr, Sedona, AZ 86336<br/><b>Hours:</b> Open 24 hours<br/><b>Notes:</b> Quiet neighborhood trailhead north across 89A linking into the Coffee Pot and Sugarloaf trail network.]]></description>
+        <Point><coordinates>-111.79580,34.87440,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Thunder Mountain Trailhead</name>
+        <styleUrl>#style_hikes</styleUrl>
+        <address>Thunder Mountain Rd, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Hikes &amp; Parks — Hiking &amp; Biking Trailhead<br/><b>Est. Walk:</b> 22-25 min<br/><b>Address:</b> Thunder Mountain Rd, Sedona, AZ 86336<br/><b>Hours:</b> Open 24 hours<br/><b>Notes:</b> Starting point for easy-to-moderate red rock trails at the base of Thunder Mountain.]]></description>
+        <Point><coordinates>-111.81240,34.87390,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Andante Trailhead</name>
+        <styleUrl>#style_hikes</styleUrl>
+        <address>2655 Skyview Way, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Hikes &amp; Parks — Trailhead<br/><b>Est. Walk:</b> 24-26 min<br/><b>Address:</b> 2655 Skyview Way, Sedona, AZ 86336<br/><b>Hours:</b> Open 24 hours<br/><b>Notes:</b> Peaceful trailhead next to Amitabha Stupa connecting into the Chimney Rock and Thunder Mountain loops.]]></description>
+        <Point><coordinates>-111.80650,34.87750,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>Points of Interest (3)</name>
+      <Placemark>
+        <name>Harkins Theatres Sedona</name>
+        <styleUrl>#style_poi</styleUrl>
+        <address>2081 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Points of Interest — Movie Theater<br/><b>Est. Walk:</b> 7-8 min<br/><b>Address:</b> 2081 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Varies by showtime<br/><b>Notes:</b> West Sedona's main multiplex for first-run blockbusters and select indie films.]]></description>
+        <Point><coordinates>-111.79640,34.86368,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Sedona Film Festival Theatres (Mary D. Fisher Theatre)</name>
+        <styleUrl>#style_poi</styleUrl>
+        <address>2030 W State Rte 89A, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Points of Interest — Independent Cinema<br/><b>Est. Walk:</b> 7-8 min<br/><b>Address:</b> 2030 W State Rte 89A, Sedona, AZ 86336<br/><b>Hours:</b> Varies by showtime<br/><b>Notes:</b> Intimate cultural cinema hosting independent films, live broadcasts, and festival screenings.]]></description>
+        <Point><coordinates>-111.79550,34.86410,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Amitabha Stupa and Peace Park</name>
+        <styleUrl>#style_poi</styleUrl>
+        <address>2650 Pueblo Dr, Sedona, AZ 86336</address>
+        <description><![CDATA[<b>Category:</b> Points of Interest — Spiritual Landmark &amp; Park<br/><b>Est. Walk:</b> 24-26 min<br/><b>Address:</b> 2650 Pueblo Dr, Sedona, AZ 86336<br/><b>Hours:</b> Daily daylight hours<br/><b>Notes:</b> 14-acre serene spiritual oasis featuring a 36-foot Buddhist stupa, prayer wheels, and shaded trails.]]></description>
+        <Point><coordinates>-111.80828,34.87557,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

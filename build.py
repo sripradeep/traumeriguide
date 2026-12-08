@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-import os, sys
+import os, sys, re, json, html
+import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(__file__))
 import content_data as c
 
@@ -155,26 +156,86 @@ def property_home_section(p):
     </div>
   </section>'''
 
+# Pin colours for the walking map, by KML folder (category) name.
+WALK_COLORS = {
+    "Restaurants": "#D9502F", "Food Trucks & Casual": "#E8912D", "Bars & Wine": "#8E44AD",
+    "Coffee & Treats": "#8B5E34", "Shopping & Gear": "#2E7FD1", "Groceries & Essentials": "#159AA8",
+    "Wellness & Spas": "#C2367A", "Hikes & Parks": "#4E8A1F", "Points of Interest": "#475569",
+}
+
+def load_walk_places(kml_path):
+    """Read places from a KML file (e.g. a Google My Maps export).
+    Each <Folder> is a category; Home/Property folders are skipped (the house pin comes from walk_map["home"])."""
+    ns = {"k": "http://www.opengis.net/kml/2.2"}
+    root = ET.parse(os.path.join(ROOT, kml_path)).getroot()
+    places = []
+    for folder in root.iter("{%s}Folder" % ns["k"]):
+        cat = re.sub(r"\s*\(\d+\)\s*$", "", folder.findtext("k:name", "", ns)).strip()
+        if cat.lower().startswith("home"):
+            continue
+        for pm in folder.findall("k:Placemark", ns):
+            coords = (pm.findtext(".//k:coordinates", "", ns) or "").strip()
+            if not coords:
+                continue
+            lng, lat = [float(x) for x in coords.split(",")[:2]]
+            fields = {k.strip(): html.unescape(v).strip() for k, v in
+                      re.findall(r"<b>(.*?):</b>\s*(.*?)(?:<br\s*/?>|$)", pm.findtext("k:description", "", ns) or "")}
+            walk = fields.get("Est. Walk", "")
+            mins = re.match(r"(\d+)", walk)
+            places.append({
+                "name": pm.findtext("k:name", "", ns).strip(),
+                "cat": cat,
+                "kind": fields.get("Category", "").split("—")[-1].strip(),
+                "walk": walk,
+                "mins": int(mins.group(1)) if mins else 99,
+                "note": fields.get("Notes", ""),
+                "address": (pm.findtext("k:address", "", ns) or fields.get("Address", "")).strip(),
+                "lat": lat, "lng": lng,
+            })
+    places.sort(key=lambda x: (x["mins"], x["name"]))
+    for i, pl in enumerate(places):
+        pl["id"] = i
+    return places
+
 def walk_map_box(p):
-    """Optional card with a map of places within walking distance: an embedded
-    Google My Maps map if walk_map has "embed", plus a button to open it in Google Maps."""
+    """Optional card with an interactive OpenStreetMap (Leaflet) map of the places
+    in walk_map["kml"], with category filters and a list sorted by walking time."""
     m = p.get("walk_map")
     if not m:
         return ""
-    frame = f'''
-        <div class="walk-map-frame">
-          <iframe src="{m['embed'].replace('&', '&amp;')}" title="{m['title']} map" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>''' if m.get("embed") else ""
+    places = load_walk_places(m["kml"])
+    cats = [k for k in WALK_COLORS if any(pl["cat"] == k for pl in places)]
+    cats += sorted({pl["cat"] for pl in places} - set(cats))
+    color = lambda cat: WALK_COLORS.get(cat, "#64748B")
+    esc = html.escape
+    chips = [f'<button type="button" class="wm-chip active" data-cat="">All <span>{len(places)}</span></button>']
+    chips += [f'<button type="button" class="wm-chip" data-cat="{esc(k)}"><i style="background:{color(k)}"></i>{esc(k)} '
+              f'<span>{sum(pl["cat"] == k for pl in places)}</span></button>' for k in cats]
+    items = "".join(
+        f'''<li data-cat="{esc(pl['cat'])}"><button type="button" data-id="{pl['id']}">
+            <i style="background:{color(pl['cat'])}"></i>
+            <span class="wm-name">{esc(pl['name'])}<small>{esc(pl['kind'] or pl['cat'])}</small></span>
+            <span class="wm-walk">{esc(pl['walk'].replace(' min', '').replace('-', '–'))}<small>min walk</small></span>
+          </button></li>''' for pl in places)
+    data = {"home": m["home"], "colors": {k: color(k) for k in cats},
+            "places": [{k: pl[k] for k in ("id", "name", "cat", "kind", "walk", "note", "address", "lat", "lng")} for pl in places]}
     return f'''
-      <div class="walk-map{' has-embed' if frame else ''}" id="walk-map">
+      <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
+      <div class="walk-map has-map" id="walk-map">
         <div class="walk-map-head">
           <div class="walk-map-ico">{c.ICONS['pin']}</div>
           <div class="walk-map-text">
             <h4>{m['title']}</h4>
             <p>{m['text']}</p>
           </div>
-        </div>{frame}
-        <a class="btn" href="{m['url']}" target="_blank" rel="noopener">{c.ICONS['directions']}Open in Google Maps</a>
+        </div>
+        <div class="wm-chips" role="group" aria-label="Show places by type">{"".join(chips)}</div>
+        <div class="wm-map-wrap">
+          <div class="wm-map" id="wm-map" role="region" aria-label="Map of places within walking distance"></div>
+          <div class="wm-hint">Tap the map to move around</div>
+        </div>
+        <ul class="wm-list">{items}</ul>
+        <script>window.WALK_MAP = {json.dumps(data, ensure_ascii=False).replace("</", "<\\/")};</script>
       </div>'''
 
 def quick_card(p):
@@ -235,7 +296,7 @@ def build_property_page(p):
       <a class="btn" href="#stay">{c.ICONS['arrow']}Explore Your Guide</a>
     </div>
   </section>'''
-    body = "\n".join([
+    body = "\n".join(filter(None, [
         nav(active_root=True, rel="../", p=p),
         hero,
         quick_card(p),
@@ -249,8 +310,10 @@ def build_property_page(p):
         guest_tips_section(p),
         footer(p),
         '<script src="../assets/js/main.js"></script>',
+        ('<script src="../assets/vendor/leaflet/leaflet.js"></script>\n<script src="../assets/js/walkmap.js"></script>'
+         if p.get("walk_map") else ""),
         "</body></html>",
-    ])
+    ]))
     html = page_head(f"{p['name']} Guest Guide | Sedona, AZ", f"Guest guide for {p['name']} in Sedona, Arizona — house info, dining, hikes, spiritual sites, points of interest, scenic drives, and shopping.", p.get("theme")) + "\n" + body
     out_dir = os.path.join(ROOT, p["slug"])
     os.makedirs(out_dir, exist_ok=True)
