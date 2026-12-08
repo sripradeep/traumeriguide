@@ -28,7 +28,7 @@ def nav(active_root, rel="", p=None):
     <div class="wrap">
       {brand_html(p, rel)}
       <nav class="navlinks">
-        <a class="home-link" href="{home_href}">Your Stay</a>
+        <a class="home-link active" href="{home_href}">Your Stay</a>
         {links}
       </nav>
     </div>
@@ -100,7 +100,7 @@ def footer(p=None):
     <div class="wrap">
       <div class="brand"><span class="brand-mark">{b["mark"]}</span>{b["name"]}</div>
       <p>{val(p, "ADDRESS")}</p>
-      <p>Questions about your stay? Email <a href="mailto:veedu.stays@gmail.com">veedu.stays@gmail.com</a></p>
+      <p>Questions about your stay? Email <a href="mailto:{c.CONTACT_EMAIL}">{c.CONTACT_EMAIL}</a></p>
       <p class="legal">An independently published guest guide for {val(p, "GUIDE_FOR")}. Not affiliated with Airbnb. Hours, prices, and details for third-party businesses are approximate and may change — please confirm directly before visiting. Updated June 2026.</p>
       <p class="legal">Local-guide photos courtesy of Wikimedia Commons contributors, used under their respective free licenses.</p>
     </div>
@@ -134,7 +134,7 @@ def property_home_section(p):
       <div class="photo-grid">{photos}</div>
       <p style="max-width:760px;margin:0 auto 32px;color:var(--ink);">{p['overview']}</p>
       <div class="stat-grid">{stats}</div>
-      <div class="info-card">
+      <div class="info-card" id="entry">
         {wifi}
         <div class="row"><b>Check-in:</b> {p['checkin']} &nbsp;·&nbsp; <b>Check-out:</b> {p['checkout']}</div>
         <div class="row"><b>Entry:</b> {p['entry']}</div>
@@ -144,7 +144,7 @@ def property_home_section(p):
         <h4>Amenities Highlights</h4>
         <ul class="amenities-list">{amenities}</ul>
       </div>
-      <div class="parking-box" style="margin-bottom:32px;">
+      <div class="parking-box" id="parking" style="margin-bottom:32px;">
         <div class="parking-spot">{p['parking_spot']}</div>
         <p><b>Parking:</b> {p['parking_note']}</p>
       </div>
@@ -152,6 +152,41 @@ def property_home_section(p):
         <h3 style="font-size:1.3rem;">House Rules</h3>
       </div>
       <div class="rules-grid">{rules}</div>
+    </div>
+  </section>'''
+
+def quick_card(p):
+    """Stay essentials right under the hero: times, WiFi, and one-tap actions."""
+    from urllib.parse import quote
+    addr = val(p, "ADDRESS").replace(" · ", ", ")
+    maps = "https://www.google.com/maps/search/?api=1&query=" + quote(addr)
+    wifi_net, wifi_pw = val(p, "WIFI_NETWORK"), val(p, "WIFI_PASSWORD")
+    wifi = f'''<div class="qc-wifi">
+        <div class="ico">{c.ICONS['wifi']}</div>
+        <div class="qc-wifi-text"><div class="qc-label">WiFi · {wifi_net}</div><code>{wifi_pw}</code></div>
+        <button class="qc-copy" type="button" data-copy="{wifi_pw}">Copy</button>
+      </div>''' if wifi_net else ""
+    def action(href, icon, label, ext=False):
+        target = ' target="_blank" rel="noopener"' if ext else ""
+        return f'<a href="{href}"{target}><span class="ico">{c.ICONS[icon]}</span>{label}</a>'
+    actions = "".join([
+        action(maps, "directions", "Directions", ext=True),
+        action("#entry", "key", "Entry"),
+        action("#parking", "car", "Parking"),
+        action(f"mailto:{c.CONTACT_EMAIL}", "mail", "Email Host"),
+    ])
+    return f'''<section class="quick" aria-label="House essentials">
+    <div class="wrap">
+      <div class="quick-card">
+        <div class="qc-title">{c.ICONS['home']}House Essentials</div>
+        <div class="qc-times">
+          <div><div class="qc-label">Check-in from</div><div class="qc-value">{p['checkin']}</div></div>
+          <div class="qc-sep"></div>
+          <div><div class="qc-label">Check-out by</div><div class="qc-value">{p['checkout']}</div></div>
+        </div>
+        {wifi}
+        <div class="qc-actions">{actions}</div>
+      </div>
     </div>
   </section>'''
 
@@ -181,6 +216,7 @@ def build_property_page(p):
     body = "\n".join([
         nav(active_root=True, rel="../", p=p),
         hero,
+        quick_card(p),
         property_home_section(p),
         section("Eat &amp; Drink", "Local", "Dining", "Where to eat, from walkable cafes to the best reservation in town.", val(p, "DINING_INTRO"), val(p, "DINING_TIP"), val(p, "DINING"), "dining", "dining", alt=True),
         section("On Foot", "Sedona", "Hikes", "Red rock trails for every energy level, all within a short drive.", val(p, "HIKES_INTRO"), val(p, "HIKES_TIP"), val(p, "HIKES"), "hikes", "hikes"),
@@ -203,7 +239,8 @@ def build_property_page(p):
 def build_landing():
     def pcard(p):
         cover = p["photos"][0][0] if p.get("photos") else f"assets/img/{p['slug']}/exterior.jpg"
-        return f'''<div class="property-card">
+        theme = f" theme-{p['theme']}" if p.get("theme") else ""
+        return f'''<div class="property-card{theme}">
         <div class="ph" style="border-radius:0;">
           <div class="ph-fallback">{c.ICONS['camera']}<div>{p['name']}</div></div>
           <img src="{cover}" alt="{p['name']}" loading="lazy">
@@ -217,14 +254,14 @@ def build_landing():
       </div>'''
     nav_html = f'''<header class="nav">
     <div class="wrap">
-      <a class="brand" href="index.html"><span class="brand-mark">T</span>Traumeri Sedona</a>
+      {brand_html(c.LANDING)}
     </div>
   </header>'''
     hero = f'''<section class="hero landing-hero">
     <div class="hero-inner">
-      <div class="hero-badge">{c.ADDRESS}</div>
+      <div class="hero-badge">{val(c.LANDING, "ADDRESS")}</div>
       <h1>Welcome To <span class="italic-accent">Sedona</span></h1>
-      <p class="lede">Two private red-rock retreats, one shared compound, and a full local guide to the trails, restaurants, vortexes, and views right outside your door.</p>
+      <p class="lede">{c.LANDING["lede"]}</p>
       <a class="btn ghost" href="#properties">{c.ICONS['arrow']}Choose Your Guide</a>
     </div>
   </section>'''
@@ -239,13 +276,13 @@ def build_landing():
             <div class="divider"></div>
           </div>
         </div>
-        <div class="property-grid">{pcard(c.CASITA)}{pcard(c.CASA)}</div>
+        <div class="property-grid">{"".join(pcard(p) for p in c.LANDING["properties"])}</div>
       </section>''',
-        footer(),
+        footer(c.LANDING),
         '<script src="assets/js/main.js"></script>',
         "</body></html>",
     ])
-    html = page_head("Traumeri Sedona | Guest Guide", "Guest guide hub for Traumeri Casita and Traumeri Casa in Sedona, Arizona.").replace('href="../assets', 'href="assets') + "\n" + body
+    html = page_head(f"{val(c.LANDING, 'BRAND')['name']} | Guest Guide", f"Guest guide hub for {c.LANDING['guide_names']} in Sedona, Arizona.").replace('href="../assets', 'href="assets') + "\n" + body
     with open(os.path.join(ROOT, "index.html"), "w") as f:
              f.write(html)
     print("wrote index.html", len(html), "bytes")
