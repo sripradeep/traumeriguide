@@ -215,12 +215,37 @@ SMARTLOCK_STEPS = [
 ]
 SMARTLOCK_NOTE = "See a red X? Tap the Home button to reset and try again."
 
-HOWTO_HOT_TUB = {"h": "Hot Tub", "icon": "spa", "steps": [
+HOWTO_HOT_TUB = {"h": "Hot Tub Basics", "icon": "spa", "steps": [
     "Unclip the cover and fold it back off the tub.",
     "Rinse off before you get in, and keep glass, food, soap, and pets out of the water.",
-    "The temperature is preset — please don't change the settings or add any chemicals.",
+    "We look after the water, so please don't add any chemicals or change the heater settings.",
     "Put the cover back on and clip it closed after every soak. It keeps the water hot and clean, and keeps critters out.",
 ], "p": "Keep soaks to about 15 minutes, supervise children at all times, and skip the tub if you've been drinking. It's professionally cleaned every Tuesday."}
+
+# Hot tub control panels. "alert" renders as a highlighted warning.
+# Casita: the panel with the display in the middle and red/blue arrows.
+HOWTO_HOT_TUB_CASITA = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
+    "intro": "The control panel is on the edge of the tub, with the display in the middle.", "steps": [
+    "<b>Jets:</b> the two buttons with wavy lines each turn a set of jets on and off.",
+    "<b>Bubbles:</b> the button with dots turns the air bubbles on and off.",
+    "<b>Light:</b> the light-bulb button.",
+    "<b>Temperature:</b> the red arrow makes it warmer and the blue arrow makes it cooler. It's already set to a comfortable temperature, so most guests never need to change it.",
+], "alert": ("<b>Please leave the four buttons along the top of the panel alone.</b> They change the tub's settings and "
+             "heating mode, and the wrong setting can leave the water cold."),
+   "p": ("Water not as warm as you'd like? Message us and we'll check it. If a setting was changed, it can take several "
+         "hours to heat back up, so keep the cover on while it warms.")}
+
+# Casa: the Dr. Wellness panel with Pump, Light, Cool, and Warm.
+HOWTO_HOT_TUB_CASA = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
+    "intro": "The Dr. Wellness panel on the edge of the tub has four buttons. The number on the display is the water temperature.", "steps": [
+    "<b>Pump:</b> turns the jets on. Press it again to change the jet speed or turn them off.",
+    "<b>Light:</b> turns the tub light on and off.",
+    "<b>Warm</b> and <b>Cool:</b> raise or lower the temperature. It's already set to a comfortable temperature, so most guests never need to change it.",
+], "alert": ("<b>Please press one button at a time, and don't hold buttons down.</b> Holding a button or pressing two together "
+             "switches the heater to Economy or Sleep mode. In those modes the tub only heats for short stretches, and the water "
+             "slowly goes cold."),
+   "p": ("Water not hot? If the display shows letters instead of a temperature, or the temperature keeps dropping, message us "
+         "and we'll switch it back. It can then take several hours to heat back up, so keep the cover on while it warms.")}
 
 # Casita: Keurig K-Mini Plus (single serve).
 HOWTO_COFFEE_KMINI = {"h": "Coffee Maker", "icon": "coffee", "steps": [
@@ -311,7 +336,7 @@ CASITA = {
     "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
     "checkout_steps": ["Leave beds and towels right where they are.", "Leave any used dishes in the sink.",
                        "Turn off the lights.", "Lock all doors and windows."],
-    "howtos": [HOWTO_HOT_TUB, HOWTO_COFFEE_KMINI, HOWTO_SPLIT_AC, HOWTO_TV, HOWTO_UMBRELLAS],
+    "howtos": [HOWTO_HOT_TUB, HOWTO_HOT_TUB_CASITA, HOWTO_COFFEE_KMINI, HOWTO_SPLIT_AC, HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/322dcd9c-a460-4a1b-92de-258159199cc4.jpeg?im_w=1440", "Traumeri Casita exterior"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/d818c5af-fb22-44e9-b802-e8aae62e1bfb.jpeg?im_w=1440", "Living room"),
@@ -345,7 +370,7 @@ CASA = {
     "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
     "checkout_steps": ["Leave beds and towels right where they are.", "Pop any used dishes in the dishwasher.",
                        "Turn off the lights and fans.", "Lock all doors and windows."],
-    "howtos": [HOWTO_HOT_TUB, HOWTO_COFFEE_KDUO, HOWTO_THERMOSTAT, HOWTO_TV, HOWTO_UMBRELLAS],
+    "howtos": [HOWTO_HOT_TUB, HOWTO_HOT_TUB_CASA, HOWTO_COFFEE_KDUO, HOWTO_THERMOSTAT, HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/43e0a778-5d90-4fd0-9310-42700ad99d88.jpeg?im_w=1440", "Traumeri Casa exterior"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/8ea11539-f9f7-4f28-8037-215eea4c2a53.jpeg?im_w=1440", "Living room"),

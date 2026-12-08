@@ -450,3 +450,7 @@ footer .legal{font-size:.78rem;color:#8B7B62;margin-top:18px;}
 .qc-save-help p{margin:6px 0 0 30px;}
 .qc-save-help b{color:var(--ink);}
 .qc-save-help svg.inline{width:16px;height:16px;vertical-align:-3px;}
+.howto-card.wide{grid-column:span 2;}
+@media(max-width:700px){.howto-card.wide{grid-column:auto;}}
+.howto-alert{margin-top:14px;padding:12px 14px;border-radius:10px;background:#FFF4DC;border:1px solid #F0D49A;color:#6B4A00;font-size:.88rem;line-height:1.5;}
+.howto-alert b{color:#5A3D00;}
