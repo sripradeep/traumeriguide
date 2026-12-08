@@ -175,7 +175,8 @@ def howtos_box(p):
     for h in p["howtos"]:
         steps = f'<ol class="steps">{"".join(f"<li>{s}</li>" for s in h["steps"])}</ol>' if h.get("steps") else ""
         note = f'<p>{h["p"]}</p>' if h.get("p") else ""
-        cards.append(f'<div class="howto-card"><h4><span class="ico">{c.ICONS[h["icon"]]}</span>{h["h"]}</h4>{steps}{note}</div>')
+        intro = f'<p>{h["intro"]}</p>' if h.get("intro") else ""
+        cards.append(f'<div class="howto-card"><h4><span class="ico">{c.ICONS[h["icon"]]}</span>{h["h"]}</h4>{intro}{steps}{note}</div>')
     return f'''
       <div class="section-head" id="howto" style="margin-bottom:24px;">
         <h3 style="font-size:1.3rem;">Around the House</h3>
