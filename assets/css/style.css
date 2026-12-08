@@ -555,3 +555,9 @@ html.search-open{overflow:hidden;}
 /* the spot a search result jumps to glows briefly */
 .search-flash{animation:searchFlash 2.2s ease-out;}
 @keyframes searchFlash{0%,35%{box-shadow:0 0 0 4px var(--accent);}100%{box-shadow:0 0 0 4px transparent;}}
+
+/* Phones: six essentials buttons sit in a 3 × 2 grid so labels stay on one line */
+@media(max-width:760px){
+  .qc-actions{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);row-gap:14px;}
+  .qc-actions a{white-space:nowrap;}
+}

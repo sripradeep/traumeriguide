@@ -327,6 +327,7 @@ def quick_card(p):
         action("#entry", "key", "Entry"),
         action("#parking", "car", "Parking"),
         action("#howto", "spa", "How-Tos") if p.get("howtos") else "",
+        action(f"sms:{c.CONTACT_TEL}", "message", "Text Host"),
         action(f"mailto:{c.CONTACT_EMAIL}", "mail", "Email Host"),
     ])
     return f'''<section class="quick" id="essentials" aria-label="House essentials">
