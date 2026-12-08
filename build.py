@@ -176,7 +176,9 @@ def howtos_box(p):
         steps = f'<ol class="steps">{"".join(f"<li>{s}</li>" for s in h["steps"])}</ol>' if h.get("steps") else ""
         note = f'<p>{h["p"]}</p>' if h.get("p") else ""
         intro = f'<p>{h["intro"]}</p>' if h.get("intro") else ""
-        cards.append(f'<div class="howto-card"><h4><span class="ico">{c.ICONS[h["icon"]]}</span>{h["h"]}</h4>{intro}{steps}{note}</div>')
+        alert = f'<div class="howto-alert">{h["alert"]}</div>' if h.get("alert") else ""
+        wide = " wide" if h.get("wide") else ""
+        cards.append(f'<div class="howto-card{wide}"><h4><span class="ico">{c.ICONS[h["icon"]]}</span>{h["h"]}</h4>{intro}{steps}{alert}{note}</div>')
     return f'''
       <div class="section-head" id="howto" style="margin-bottom:24px;">
         <h3 style="font-size:1.3rem;">Around the House</h3>
@@ -317,11 +319,73 @@ def quick_card(p):
         </div>
         {wifi}
         <div class="qc-actions">{actions}</div>
+        <div class="qc-save" hidden>
+          <button class="qc-save-btn" type="button">{c.ICONS['download']}Save this guide to your home screen</button>
+          <button class="qc-save-close" type="button" aria-label="Hide this tip">&times;</button>
+          <div class="qc-save-help" hidden>
+            <p class="ios">Tap <b>Share</b> {c.ICONS['share']} in your browser, then <b>Add to Home Screen</b>.</p>
+            <p class="android">Open your browser menu <b>&#8942;</b>, then tap <b>Add to Home screen</b> or <b>Install app</b>.</p>
+            <p>The guide then opens like an app and works without signal on the trail.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>'''
 
-def page_head(title, desc, theme=None):
+# Home-screen app settings by page theme: (icon file stem, theme colour, background colour).
+APP_THEMES = {None: ("traumeri", "#BD5B3A", "#FBF5EC"), "verde": ("casaverde", "#1E7A52", "#F7F9F6")}
+
+def app_head(p, rel):
+    """Manifest, icons, and theme colour so the guide can be saved to a phone's home screen.
+    p is a property, or None for the landing page (icons only, no manifest)."""
+    stem, color, _ = APP_THEMES[p.get("theme") if p else None]
+    manifest = f'\n<link rel="manifest" href="manifest.webmanifest">' if p else ""
+    title = p["short_name"] if p else val(c.LANDING, "BRAND")["name"]
+    return f'''<meta name="theme-color" content="{color}">{manifest}
+<link rel="icon" type="image/png" sizes="192x192" href="{rel}assets/icons/{stem}-192.png">
+<link rel="apple-touch-icon" href="{rel}assets/icons/{stem}-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{title}">'''
+
+def write_manifest(p):
+    stem, color, bg = APP_THEMES[p.get("theme")]
+    manifest = {
+        "name": f"{p['name']} Guest Guide",
+        "short_name": p["short_name"],
+        "description": p["tagline"],
+        "start_url": "./",
+        "scope": "./",
+        "display": "standalone",
+        "theme_color": color,
+        "background_color": bg,
+        "icons": [{"src": f"../assets/icons/{stem}-{s}.png", "sizes": f"{s}x{s}", "type": "image/png",
+                   "purpose": "any maskable"} for s in (192, 512)],
+    }
+    with open(os.path.join(ROOT, p["slug"], "manifest.webmanifest"), "w") as f:
+        json.dump(manifest, f, indent=2)
+
+# Files every page needs, saved for offline use when the service worker installs.
+OFFLINE_FILES = ["index.html", "casita/index.html", "casa/index.html", "casaverde/index.html",
+                 "assets/css/style.css", "assets/js/main.js", "assets/js/walkmap.js", "assets/js/pwa.js",
+                 "assets/vendor/leaflet/leaflet.js", "assets/vendor/leaflet/leaflet.css",
+                 "assets/icons/traumeri-192.png", "assets/icons/casaverde-192.png"]
+
+def write_service_worker():
+    """sw.js at the site root, versioned by a hash of the offline files so phones pick up changes."""
+    import hashlib
+    h = hashlib.sha256()
+    for path in OFFLINE_FILES:
+        with open(os.path.join(ROOT, path), "rb") as f:
+            h.update(f.read())
+    with open(os.path.join(ROOT, "assets", "js", "sw.template.js")) as f:
+        sw = f.read()
+    sw = sw.replace("__VERSION__", h.hexdigest()[:12]).replace("__FILES__", json.dumps(OFFLINE_FILES))
+    with open(os.path.join(ROOT, "sw.js"), "w") as f:
+        f.write(sw)
+    print("wrote sw.js")
+
+def page_head(title, desc, theme=None, extra=""):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -331,7 +395,7 @@ def page_head(title, desc, theme=None):
 <meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/style.css">{extra}
 </head>
 <body{f' class="theme-{theme}"' if theme else ''}>'''
 
@@ -358,15 +422,17 @@ def build_property_page(p):
         guest_tips_section(p),
         footer(p),
         '<script src="../assets/js/main.js"></script>',
+        '<script src="../assets/js/pwa.js"></script>',
         ('<script src="../assets/vendor/leaflet/leaflet.js"></script>\n<script src="../assets/js/walkmap.js"></script>'
          if p.get("walk_map") else ""),
         "</body></html>",
     ]))
-    html = page_head(f"{p['name']} Guest Guide | Sedona, AZ", f"Guest guide for {p['name']} in Sedona, Arizona — house info, dining, hikes, spiritual sites, points of interest, scenic drives, and shopping.", p.get("theme")) + "\n" + body
+    html = page_head(f"{p['name']} Guest Guide | Sedona, AZ", f"Guest guide for {p['name']} in Sedona, Arizona — house info, dining, hikes, spiritual sites, points of interest, scenic drives, and shopping.", p.get("theme"), app_head(p, "../")) + "\n" + body
     out_dir = os.path.join(ROOT, p["slug"])
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w") as f:
         f.write(html)
+    write_manifest(p)
     print("wrote", p["slug"] + "/index.html", len(html), "bytes")
 
 def build_landing():
@@ -413,9 +479,10 @@ def build_landing():
       </section>''',
         footer(c.LANDING),
         '<script src="assets/js/main.js"></script>',
+        '<script src="assets/js/pwa.js"></script>',
         "</body></html>",
     ])
-    html = page_head(f"{val(c.LANDING, 'BRAND')['name']} | Guest Guide", f"Guest guide hub for {c.LANDING['guide_names']} in Sedona, Arizona.").replace('href="../assets', 'href="assets') + "\n" + body
+    html = page_head(f"{val(c.LANDING, 'BRAND')['name']} | Guest Guide", f"Guest guide hub for {c.LANDING['guide_names']} in Sedona, Arizona.", extra=app_head(None, "")).replace('href="../assets', 'href="assets') + "\n" + body
     with open(os.path.join(ROOT, "index.html"), "w") as f:
              f.write(html)
     print("wrote index.html", len(html), "bytes")
@@ -425,3 +492,4 @@ if __name__ == "__main__":
     build_property_page(c.CASITA)
     build_property_page(c.CASA)
     build_property_page(c.CASAVERDE)
+    write_service_worker()
