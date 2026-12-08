@@ -437,3 +437,16 @@ footer .legal{font-size:.78rem;color:#8B7B62;margin-top:18px;}
 .theme-verde footer p{color:#A5BDAE;}
 .theme-verde footer a{color:#8FDDB2;}
 .theme-verde footer .legal{color:#6C8778;}
+
+/* "Save this guide to your home screen" tip: phones only (shown by pwa.js) */
+.qc-save{display:none;}
+@media(max-width:760px){
+  .qc-save:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
+}
+.qc-save-btn{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;font:inherit;font-size:.88rem;font-weight:600;color:var(--accent-dark);text-align:left;cursor:pointer;}
+.qc-save-btn svg{width:20px;height:20px;flex-shrink:0;}
+.qc-save-close{background:none;border:0;font-size:1.4rem;line-height:1;color:var(--muted);padding:4px 6px;cursor:pointer;}
+.qc-save-help{flex-basis:100%;font-size:.86rem;color:var(--muted);}
+.qc-save-help p{margin:6px 0 0 30px;}
+.qc-save-help b{color:var(--ink);}
+.qc-save-help svg.inline{width:16px;height:16px;vertical-align:-3px;}

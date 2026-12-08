@@ -1,0 +1,24 @@
+{
+  "name": "Traumeri Casa Guest Guide",
+  "short_name": "Casa",
+  "description": "A spacious 2-bedroom home with two patios, a hot tub, and a fireplace \u2014 sleeps up to 6.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#BD5B3A",
+  "background_color": "#FBF5EC",
+  "icons": [
+    {
+      "src": "../assets/icons/traumeri-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../assets/icons/traumeri-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

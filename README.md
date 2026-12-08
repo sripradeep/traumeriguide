@@ -50,6 +50,15 @@ Walk times and distances are calculated by `build.py` from each pin's position
 (straight-line distance + 30% for streets, at ~3 mph); the KML's `Est. Walk` is
 ignored. Places over 25 minutes are tagged "Longer walk" (see `LONG_WALK_MIN`). The house pin's position is set in `content_data.py` (`walk_map` → `home`).
 
+## Offline use and the home-screen app
+
+Each home's guide can be saved to a phone's home screen and keeps working without signal.
+
+- `build.py` writes each home's `manifest.webmanifest` (name under the icon: `short_name` in `content_data.py`) and `sw.js`, the offline service worker at the site root.
+- To change how offline saving works, edit `assets/js/sw.template.js`, not `sw.js`. The build stamps a new version into `sw.js` whenever the pages, CSS, or JS change, so phones pick up the update.
+- Icons are in `assets/icons/` (`traumeri-*` for Casita and Casa, `casaverde-*` for Casa Verde).
+- The "Save this guide to your home screen" tip (`assets/js/pwa.js`) shows on phones only. Guests can close it, and it stays hidden after that.
+
 ## Adding photos
 
 See `assets/img/IMAGES.md` for the exact filenames the pages expect. The

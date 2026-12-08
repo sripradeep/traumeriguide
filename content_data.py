@@ -2,6 +2,8 @@
 """Structured content for the Traumeri Sedona guest guides."""
 
 ICONS = {
+    "download": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg>',
+    "share": '<svg class="inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>',
     "spa": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 14h18v3a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M8 10c0-1.5 1-1.5 1-3s-1-1.5-1-3M12 10c0-1.5 1-1.5 1-3s-1-1.5-1-3M16 10c0-1.5 1-1.5 1-3s-1-1.5-1-3"/></svg>',
     "coffee": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>',
     "snow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>',
@@ -287,6 +289,7 @@ TRAUMERI_WALK_MAP = {
 
 CASITA = {
     "slug": "casita",
+    "short_name": "Casita",  # name under the home-screen icon
     "name": "Traumeri Casita",
     "walk_map": dict(TRAUMERI_WALK_MAP, home=dict(TRAUMERI_WALK_MAP["home"], name="Traumeri Casita")),
     "title_word": "Hideaway",
@@ -320,6 +323,7 @@ CASITA = {
 
 CASA = {
     "slug": "casa",
+    "short_name": "Casa",  # name under the home-screen icon
     "name": "Traumeri Casa",
     "walk_map": dict(TRAUMERI_WALK_MAP, home=dict(TRAUMERI_WALK_MAP["home"], name="Traumeri Casa")),
     "title_word": "Retreat",
@@ -357,6 +361,7 @@ CASA = {
 # the shared values above for this page only; everything else is shared.
 CASAVERDE = {
     "slug": "casaverde",
+    "short_name": "Casa Verde",  # name under the home-screen icon
     "theme": "verde",  # modern green palette, see .theme-verde in style.css
     "name": "Casa Verde @West Sedona",
     "title_word": "Getaway",
