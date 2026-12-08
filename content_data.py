@@ -2,6 +2,12 @@
 """Structured content for the Traumeri Sedona guest guides."""
 
 ICONS = {
+    "spa": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 14h18v3a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M8 10c0-1.5 1-1.5 1-3s-1-1.5-1-3M12 10c0-1.5 1-1.5 1-3s-1-1.5-1-3M16 10c0-1.5 1-1.5 1-3s-1-1.5-1-3"/></svg>',
+    "coffee": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>',
+    "snow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>',
+    "tv": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+    "sun": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>',
     "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-7.2-7-12a7 7 0 1 1 14 0c0 4.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
     "clock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
     "star": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8L5.7 21l1.7-7-5.4-4.7 7.1-.6z"/></svg>',
@@ -190,9 +196,55 @@ GUEST_TIPS = [
 PROPERTY_RULES = [
     {"h":"Quiet Hours","p":"This is a friendly residential compound — please keep noise to a minimum between 9 PM and 8 AM out of respect for neighbors and the other Traumeri home onsite."},
     {"h":"Smoke-Free Home","p":"Both casitas are entirely smoke-free, indoors and out, including vaping. A cleaning fee applies for any violation."},
+    {"h":"No Parties","p":"Parties and events are not permitted. Please keep visitors to the registered guests on your booking."},
+    {"h":"Your Home, Your Spaces","p":"The lot holds two separate homes and there are no shared facilities. Traumeri Casita has its own fenced backyard, outdoor dining area, and bistro seating; Traumeri Casa has the paver patio with the dining area and fireplace in the middle of the property. Please use only the outdoor areas and amenities of the home you booked."},
+    {"h":"Extra Vehicles","p":"Please park only in your assigned space and keep the open area between the spots clear so everyone can get in and out. If you're bringing more cars than your home has spots, please plan on parking off the property nearby."},
     {"h":"Pets","p":"Pets are welcome with prior approval and as noted on your booking — please keep pets supervised at all times and clean up after them."},
     {"h":"Breakages","p":"Accidents happen — if something breaks, just let your host know. Minor issues are rarely charged; for anything larger, the cost will always be agreed with you first."},
 ]
+
+# ------------------------------------------------------------ HOW-TOS ----
+# Short "how do I..." cards for the house. Each property picks the ones it has
+# in its "howtos" list; "steps" renders as a numbered list, "p" as a note.
+SMARTLOCK_STEPS = [
+    "<b>Wake it up:</b> tap the home button logo at the bottom left of the keypad.",
+    "<b>Enter your code:</b> just type it — no need to press the checkmark, it unlocks automatically.",
+    "<b>Listen:</b> you'll hear the motor whir as the green light flashes.",
+]
+SMARTLOCK_NOTE = "See a red X? Tap the Home button to reset and try again."
+
+HOWTO_HOT_TUB = {"h": "Hot Tub", "icon": "spa", "steps": [
+    "Unclip the cover and fold it back off the tub.",
+    "Rinse off before you get in, and keep glass, food, soap, and pets out of the water.",
+    "The temperature is preset — please don't change the settings or add any chemicals.",
+    "Put the cover back on and clip it closed after every soak. It keeps the water hot and clean, and keeps critters out.",
+], "p": "Keep soaks to about 15 minutes, supervise children at all times, and skip the tub if you've been drinking. It's professionally cleaned every Tuesday."}
+
+HOWTO_COFFEE = {"h": "Coffee Maker", "icon": "coffee", "steps": [
+    "Fill the water reservoir with fresh water.",
+    "Add coffee — you'll find a starter supply in the coffee nook.",
+    "Brew, then switch the machine off and empty the used grounds when you're done.",
+]}
+
+HOWTO_SPLIT_AC = {"h": "Split A/C &amp; Heat", "icon": "snow", "steps": [
+    "Use the remote for the wall-mounted unit and press <b>Power</b>.",
+    "Press <b>Mode</b> to pick Cool (snowflake) or Heat (sun), then set the temperature with the arrows.",
+    "Keep doors and windows closed while it runs, and turn it off when you head out for the day.",
+]}
+
+HOWTO_THERMOSTAT = {"h": "A/C &amp; Heat", "icon": "snow", "steps": [
+    "Use the wall thermostat to choose <b>Cool</b> or <b>Heat</b>.",
+    "Set the temperature with the up and down arrows.",
+    "Keep doors and windows closed while it runs, and please keep settings moderate.",
+]}
+
+HOWTO_TV = {"h": "TV &amp; Streaming", "icon": "tv", "p": (
+    "You're welcome to use the smart TV — the remote is on the coffee table or TV console. "
+    "If you sign in to any streaming apps, please sign out before you leave.")}
+
+HOWTO_UMBRELLAS = {"h": "Patio Umbrellas", "icon": "sun", "p": (
+    "Enjoy the shaded seating outside — but please close the umbrellas whenever it gets windy and when "
+    "you're done for the day. Sedona gusts come up fast and can tip them over.")}
 
 # ----------------------------------------------------------- PROPERTIES ----
 ADDRESS = "1580 W State Route 89A, Lot 6 · Sedona, AZ 86336"
@@ -228,17 +280,21 @@ CASITA = {
     "overview": ("Traumeri Casita is the smaller of two independent homes on a quiet, gated Sedona "
         "compound — a stylish 1-bedroom retreat built for couples, small families, or solo travelers who want "
         "to be walking distance from West Sedona's restaurants, coffee shops, and trailheads without giving up "
-        "privacy. The queen bedroom (with a twin bunk above) and a comfortable sleeper sofa sleep up to 3 guests, "
+        "privacy. The queen bedroom and a comfortable sleeper sofa sleep up to 3 guests, "
         "and a private side patio holds a hot tub for five beneath open red-rock-and-mountain views."),
     "stats": [("Bedrooms","1"), ("Bathrooms","1"), ("Max Guests","3"),
               ("To Uptown Sedona","~10 min"), ("To Tlaquepaque","~8 min"), ("To Devil's Bridge","~12 min")],
     "checkin": "4:00 PM", "checkout": "11:00 AM",
-    "entry": "Self check-in via smartlock — code sent ~24 hrs before arrival",
+    "entry": "Self check-in with a smart lock — your door code is sent about 24 hours before arrival. Enter through the patio.",
     "parking_spot": "3", "parking_note": "1 dedicated spot — Space #3. Please keep the open area between spots clear for the other home's guests.",
-    "amenities": ["Private hot tub (seats 5)","Queen bed + twin bunk (upper bunk not for sleeping)",
+    "amenities": ["Private hot tub (seats 5)","Queen bed + sleeper sofa",
         "Sleeper sofa & smart TV","Kitchenette with coffee nook","Front patio seating","Side patio dining area",
         "In-unit washer/dryer","High-speed WiFi","Free parking (1 spot)","Pet friendly (with approval)"],
-    "rooms_note": "1 queen bed (with a twin bunk above — upper bunk not recommended for sleeping) plus a sleeper sofa in the living room.",
+    "rooms_note": "1 queen bed plus a sleeper sofa in the living room.",
+    "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
+    "checkout_steps": ["Leave beds and towels right where they are.", "Leave any used dishes in the sink.",
+                       "Turn off the lights.", "Lock all doors and windows."],
+    "howtos": [HOWTO_HOT_TUB, HOWTO_COFFEE, HOWTO_SPLIT_AC, HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/322dcd9c-a460-4a1b-92de-258159199cc4.jpeg?im_w=1440", "Traumeri Casita exterior"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/d818c5af-fb22-44e9-b802-e8aae62e1bfb.jpeg?im_w=1440", "Living room"),
@@ -262,12 +318,16 @@ CASA = {
     "stats": [("Bedrooms","2"), ("Bathrooms","2"), ("Max Guests","6"),
               ("To Uptown Sedona","~10 min"), ("To Tlaquepaque","~8 min"), ("To Devil's Bridge","~12 min")],
     "checkin": "4:00 PM", "checkout": "11:00 AM",
-    "entry": "Self check-in via smartlock — code sent ~24 hrs before arrival",
+    "entry": "Self check-in with a smart lock — your door code is sent about 24 hours before arrival. Enter through the patio.",
     "parking_spot": "1–2", "parking_note": "2 dedicated spots — Spaces #1 and #2. Please keep the open area between spots clear for the other home's guests.",
     "amenities": ["Private hot tub","Fireplace on the paved patio","BBQ grill","King bed + queen bed + sleeper sofa",
         "Fully remodeled kitchen with coffee nook","Dining seats up to 6","Front patio seating","In-unit washer/dryer",
         "High-speed WiFi","Free parking (2 spots)","Pet friendly (with approval)"],
     "rooms_note": "1 king bedroom, 1 queen bedroom, plus a sleeper sofa in the living room — comfortably sleeps up to 6.",
+    "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
+    "checkout_steps": ["Leave beds and towels right where they are.", "Pop any used dishes in the dishwasher.",
+                       "Turn off the lights and fans.", "Lock all doors and windows."],
+    "howtos": [HOWTO_HOT_TUB, HOWTO_COFFEE, HOWTO_THERMOSTAT, HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/43e0a778-5d90-4fd0-9310-42700ad99d88.jpeg?im_w=1440", "Traumeri Casa exterior"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/8ea11539-f9f7-4f28-8037-215eea4c2a53.jpeg?im_w=1440", "Living room"),
@@ -294,8 +354,21 @@ CASAVERDE = {
     "stats": [("Bedrooms","3"), ("Bathrooms","3"), ("Max Guests","8"),
               ("To Uptown Sedona","~10 min"), ("To Tlaquepaque","~8 min"), ("To Devil's Bridge","~12 min")],
     "checkin": "4:00 PM", "checkout": "11:00 AM",
-    "entry": ("Self check-in with a Yale smart lock — your door code is sent before arrival. Tap the Yale logo "
-        "to wake the keypad, enter your code, then press the checkmark (✓)."),
+    "entry": "Self check-in with a Yale smart lock — your door code is sent before arrival.",
+    "lock_steps": [
+        "<b>Wake it up:</b> tap the Yale logo at the top of the keypad.",
+        "<b>Enter your code:</b> type your door code, then press the checkmark (✓).",
+        "<b>Unlock:</b> you'll hear the motor engage and the keypad light will flash as the door unlocks.",
+    ],
+    "checkout_steps": ["Leave beds and towels right where they are.", "Leave any used dishes in the sink.",
+                       "Turn off the lights.", "Lock all doors and windows."],
+    "howtos": [HOWTO_HOT_TUB,
+               dict(HOWTO_COFFEE, steps=[
+                   "The dual coffee maker brews either side: a K-Cup pod on one side, or a pot of drip coffee on the other.",
+                   "Fill that side's water reservoir with fresh water, add a pod or grounds, and brew.",
+                   "Switch it off and toss used pods or grounds when you're done.",
+               ]),
+               HOWTO_THERMOSTAT, HOWTO_TV],
     "parking_spot": "4", "parking_note": ("The driveway fits up to 4 standard-sized cars in a 2×2 layout (two side by side, "
         "with room for two more directly behind them). When you arrive, pull right into the driveway."),
     "amenities": ["8-person hot tub","Outdoor grill & outdoor dining","Fire pit","Fenced private yard with lawn & play area",
@@ -347,7 +420,6 @@ CASAVERDE = {
             {"h":"Quiet Hours","p":"Casa Verde is in a residential neighborhood — please keep noise to a minimum between 9 PM and 8 AM. The home has a noise monitor and exterior security cameras only; there are no cameras inside."},
             {"h":"Smoke-Free Home","p":"Casa Verde is entirely smoke-free, including vaping."},
             {"h":"Pets","p":"Up to 2 pets are welcome with a pet fee. Please keep pets off the beds and out of the hot tub, and clean up after them in the yard."},
-            {"h":"Check-Out","p":"By 11:00 AM: leave beds and towels where they are, leave used dishes in the sink, turn off the lights, and lock all doors and windows."},
             {"h":"Breakages","p":"Accidents happen — if something breaks, just let your host know. Minor issues are rarely charged; for anything larger, the cost will always be agreed with you first."},
         ],
     },
