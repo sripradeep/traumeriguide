@@ -180,7 +180,7 @@ def walk_estimate(home, lat, lng):
     mins = max(1, round(mins)) if mins < 10 else int(5 * round(mins / 5))  # 1-min steps up to 10, then 5s
     return meters / 1609.344, mins
 
-def load_walk_places(kml_path, home):
+def load_walk_places(kml_path, home, notes=None):
     """Read places from a KML file (e.g. a Google My Maps export).
     Each <Folder> is a category; Home/Property folders are skipped (the house pin comes from walk_map["home"])."""
     ns = {"k": "http://www.opengis.net/kml/2.2"}
@@ -206,7 +206,7 @@ def load_walk_places(kml_path, home):
                 "dist": miles,
                 "mins": mins,
                 "long": mins > LONG_WALK_MIN,
-                "note": fields.get("Notes", ""),
+                "note": (notes or {}).get(pm.findtext("k:name", "", ns).strip(), fields.get("Notes", "")),
                 "address": (pm.findtext("k:address", "", ns) or fields.get("Address", "")).strip(),
                 "lat": lat, "lng": lng,
             })
@@ -221,7 +221,7 @@ def walk_map_box(p):
     m = p.get("walk_map")
     if not m:
         return ""
-    places = load_walk_places(m["kml"], m["home"])
+    places = load_walk_places(m["kml"], m["home"], m.get("notes"))
     cats = [k for k in WALK_COLORS if any(pl["cat"] == k for pl in places)]
     cats += sorted({pl["cat"] for pl in places} - set(cats))
     color = lambda cat: WALK_COLORS.get(cat, "#64748B")
