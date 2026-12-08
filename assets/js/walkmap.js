@@ -43,7 +43,7 @@
     cat.textContent = p.kind || p.cat;
     var h = document.createElement('h5'); h.textContent = p.name;
     var walk = document.createElement('div'); walk.className = 'wm-pop-walk';
-    walk.textContent = p.walk.replace('-', '–') + ' walk';
+    walk.textContent = '~' + p.mins + ' min walk · ' + p.miles.toFixed(1) + ' mi' + (p.long ? ' · Longer walk' : '');
     var note = document.createElement('p'); note.textContent = p.note;
     var a = document.createElement('a');
     a.href = directions(p); a.target = '_blank'; a.rel = 'noopener';

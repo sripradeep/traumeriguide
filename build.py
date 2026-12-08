@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import os, sys, re, json, html
+import os, sys, re, json, html, math
 import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(__file__))
 import content_data as c
@@ -163,7 +163,24 @@ WALK_COLORS = {
     "Wellness & Spas": "#C2367A", "Hikes & Parks": "#4E8A1F", "Points of Interest": "#475569",
 }
 
-def load_walk_places(kml_path):
+# Walk-time estimate: straight-line distance from the house, plus WALK_DETOUR for
+# following streets, at WALK_M_PER_MIN (80 m/min is an easy ~3 mph). Places over
+# LONG_WALK_MIN minutes are tagged "Longer walk".
+WALK_DETOUR = 1.3
+WALK_M_PER_MIN = 80
+LONG_WALK_MIN = 25
+
+def walk_estimate(home, lat, lng):
+    """(miles, minutes) for an approximate walk from home to lat/lng."""
+    p1, p2 = math.radians(home["lat"]), math.radians(lat)
+    dp, dl = p2 - p1, math.radians(lng - home["lng"])
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    meters = 2 * 6371000 * math.asin(math.sqrt(a)) * WALK_DETOUR
+    mins = meters / WALK_M_PER_MIN
+    mins = max(1, round(mins)) if mins < 10 else int(5 * round(mins / 5))  # 1-min steps up to 10, then 5s
+    return meters / 1609.344, mins
+
+def load_walk_places(kml_path, home):
     """Read places from a KML file (e.g. a Google My Maps export).
     Each <Folder> is a category; Home/Property folders are skipped (the house pin comes from walk_map["home"])."""
     ns = {"k": "http://www.opengis.net/kml/2.2"}
@@ -180,19 +197,20 @@ def load_walk_places(kml_path):
             lng, lat = [float(x) for x in coords.split(",")[:2]]
             fields = {k.strip(): html.unescape(v).strip() for k, v in
                       re.findall(r"<b>(.*?):</b>\s*(.*?)(?:<br\s*/?>|$)", pm.findtext("k:description", "", ns) or "")}
-            walk = fields.get("Est. Walk", "")
-            mins = re.match(r"(\d+)", walk)
+            miles, mins = walk_estimate(home, lat, lng)
             places.append({
                 "name": pm.findtext("k:name", "", ns).strip(),
                 "cat": cat,
                 "kind": fields.get("Category", "").split("—")[-1].strip(),
-                "walk": walk,
-                "mins": int(mins.group(1)) if mins else 99,
+                "miles": round(miles, 1),
+                "dist": miles,
+                "mins": mins,
+                "long": mins > LONG_WALK_MIN,
                 "note": fields.get("Notes", ""),
                 "address": (pm.findtext("k:address", "", ns) or fields.get("Address", "")).strip(),
                 "lat": lat, "lng": lng,
             })
-    places.sort(key=lambda x: (x["mins"], x["name"]))
+    places.sort(key=lambda x: x["dist"])
     for i, pl in enumerate(places):
         pl["id"] = i
     return places
@@ -203,7 +221,7 @@ def walk_map_box(p):
     m = p.get("walk_map")
     if not m:
         return ""
-    places = load_walk_places(m["kml"])
+    places = load_walk_places(m["kml"], m["home"])
     cats = [k for k in WALK_COLORS if any(pl["cat"] == k for pl in places)]
     cats += sorted({pl["cat"] for pl in places} - set(cats))
     color = lambda cat: WALK_COLORS.get(cat, "#64748B")
@@ -214,11 +232,11 @@ def walk_map_box(p):
     items = "".join(
         f'''<li data-cat="{esc(pl['cat'])}"><button type="button" data-id="{pl['id']}">
             <i style="background:{color(pl['cat'])}"></i>
-            <span class="wm-name">{esc(pl['name'])}<small>{esc(pl['kind'] or pl['cat'])}</small></span>
-            <span class="wm-walk">{esc(pl['walk'].replace(' min', '').replace('-', '–'))}<small>min walk</small></span>
+            <span class="wm-name">{esc(pl['name'])}<small>{esc(pl['kind'] or pl['cat'])}{'<em class="wm-long">Longer walk</em>' if pl['long'] else ''}</small></span>
+            <span class="wm-walk">~{pl['mins']} min<small>{pl['miles']:.1f} mi</small></span>
           </button></li>''' for pl in places)
     data = {"home": m["home"], "colors": {k: color(k) for k in cats},
-            "places": [{k: pl[k] for k in ("id", "name", "cat", "kind", "walk", "note", "address", "lat", "lng")} for pl in places]}
+            "places": [{k: pl[k] for k in ("id", "name", "cat", "kind", "miles", "mins", "long", "note", "address", "lat", "lng")} for pl in places]}
     return f'''
       <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
       <div class="walk-map has-map" id="walk-map">
@@ -235,6 +253,7 @@ def walk_map_box(p):
           <div class="wm-hint">Tap the map to move around</div>
         </div>
         <ul class="wm-list">{items}</ul>
+        <p class="wm-note">Walk times are estimates: straight-line distance plus about 30% for streets, at an easy 3&nbsp;mph. Your route may be longer, and some trails climb.</p>
         <script>window.WALK_MAP = {json.dumps(data, ensure_ascii=False).replace("</", "<\\/")};</script>
       </div>'''
 

@@ -41,8 +41,10 @@ The "Walkable from Casa Verde" map is built from `assets/maps/casaverde-walking.
 3. Replace `assets/maps/casaverde-walking.kml` with the new file, run
    `python3 build.py`, and commit.
 
-The popup shows each place's category, `Est. Walk`, and `Notes` from the KML
-description. The house pin's position is set in `content_data.py` (`walk_map` → `home`).
+The popup shows each place's category and `Notes` from the KML description.
+Walk times and distances are calculated by `build.py` from each pin's position
+(straight-line distance + 30% for streets, at ~3 mph); the KML's `Est. Walk` is
+ignored. Places over 25 minutes are tagged "Longer walk" (see `LONG_WALK_MIN`). The house pin's position is set in `content_data.py` (`walk_map` → `home`).
 
 ## Adding photos
 
