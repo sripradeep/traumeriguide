@@ -183,6 +183,10 @@ def howtos_box(p):
         steps = f'<ol class="steps">{"".join(f"<li>{s}</li>" for s in h["steps"])}</ol>' if h.get("steps") else ""
         note = f'<p>{h["p"]}</p>' if h.get("p") else ""
         intro = f'<p>{h["intro"]}</p>' if h.get("intro") else ""
+        if h.get("photos"):
+            intro += '<div class="howto-photos">' + "".join(
+                f'<figure><img src="../{src}" alt="{cap}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
+                for src, cap in h["photos"]) + '</div>'
         alert = f'<div class="howto-alert">{h["alert"]}</div>' if h.get("alert") else ""
         wide = " wide" if h.get("wide") else ""
         cards.append(f'<div class="howto-card{wide}"><h4><span class="ico">{c.ICONS[h["icon"]]}</span>{h["h"]}</h4>{intro}{steps}{alert}{note}</div>')

@@ -291,7 +291,11 @@ HOWTO_INDUCTION = {"h": "Induction Cooktop", "icon": "flame",
 # Casita and Casa: Lon sectional that turns into a queen bed. It's two L-shaped
 # sections; one is turned around and pushed up against the other.
 HOWTO_SLEEPER = {"h": "Queen Sleeper Sofa", "icon": "bed", "wide": True,
-    "intro": "The living room sectional turns into a queen bed. It's made of two sections that fit together side by side.", "steps": [
+    "intro": "The living room sectional turns into a queen bed. It's made of two sections that fit together side by side.",
+    "photos": [("assets/img/howto/sleeper-sofa.jpg", "As a sofa"),
+               ("assets/img/howto/sleeper-bed.jpg", "As a queen bed"),
+               ("assets/img/howto/sleeper-bed-front.jpg", "As a queen bed, from the front")],
+    "steps": [
     "Take the back cushions off and set them aside.",
     "Gently pull the two sections apart. Lift them slightly as you move them rather than dragging, to protect the floor and the legs. It's easiest with two people.",
     "Turn one section around so its seat lines up alongside the other one.",

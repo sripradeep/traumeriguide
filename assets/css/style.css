@@ -462,3 +462,8 @@ footer .brand-logo{width:44px;height:44px;}
 footer .host{display:inline-flex;align-items:center;gap:12px;margin:4px 0 16px;color:#E9DCC9;font-size:.85rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;}
 footer .host img{width:52px;height:52px;border-radius:10px;}
 footer .host:hover{color:#fff;}
+.howto-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 4px;}
+.howto-photos figure{margin:0;}
+.howto-photos img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:10px;}
+.howto-photos figcaption{font-size:.78rem;color:var(--muted);text-align:center;margin-top:4px;}
+@media(max-width:700px){.howto-photos{grid-template-columns:1fr 1fr;}.howto-photos figure:last-child{display:none;}}
