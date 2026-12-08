@@ -508,7 +508,21 @@ footer .host:hover{color:#fff;}
 .nav-search:hover{border-color:var(--accent);color:var(--ink);}
 .nav .brand{order:1;}
 .navlinks{order:2;}
-@media(max-width:1180px) and (min-width:761px){.nav-search span{display:none;}.nav-search{width:38px;padding:0;justify-content:center;}}
+/* The header may run wider than the page so the whole menu fits on one line next to Search. */
+.nav .wrap{max-width:1400px;}
+/* Tablets and small laptops: brand and Search on top, the full menu on its own row underneath. */
+@media(max-width:1279px) and (min-width:761px){
+  .nav .wrap{flex-wrap:wrap;row-gap:8px;padding:12px 28px 10px;}
+  .nav-search{order:2;margin-left:auto;}
+  .navlinks{order:3;width:100%;margin:0 -10px;}
+}
+@media(max-width:899px) and (min-width:761px){
+  .nav .wrap{padding-left:18px;padding-right:18px;}
+  .navlinks a{padding:8px 10px;font-size:.82rem;}
+}
+@media(max-width:799px) and (min-width:761px){
+  .navlinks{-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);}
+}
 @media(max-width:760px){
   .nav-search{order:2;margin-right:18px;margin-left:auto;height:34px;padding:0 12px 0 10px;min-width:124px;font-size:.84rem;}
   .navlinks{order:3;}
