@@ -147,13 +147,28 @@ def property_home_section(p):
       <div class="parking-box" id="parking" style="margin-bottom:32px;">
         <div class="parking-spot">{p['parking_spot']}</div>
         <p><b>Parking:</b> {p['parking_note']}</p>
-      </div>
+      </div>{walk_map_box(p)}
       <div class="section-head" style="margin-bottom:24px;">
         <h3 style="font-size:1.3rem;">House Rules</h3>
       </div>
       <div class="rules-grid">{rules}</div>
     </div>
   </section>'''
+
+def walk_map_box(p):
+    """Optional card linking to a Google Maps list of places within walking distance."""
+    m = p.get("walk_map")
+    if not m:
+        return ""
+    return f'''
+      <div class="walk-map" id="walk-map">
+        <div class="walk-map-ico">{c.ICONS['pin']}</div>
+        <div class="walk-map-text">
+          <h4>{m['title']}</h4>
+          <p>{m['text']}</p>
+        </div>
+        <a class="btn" href="{m['url']}" target="_blank" rel="noopener">{c.ICONS['directions']}Open the Map</a>
+      </div>'''
 
 def quick_card(p):
     """Stay essentials right under the hero: times, WiFi, and one-tap actions."""

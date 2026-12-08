@@ -247,6 +247,24 @@ footer .legal{font-size:.78rem;color:#8B7B62;margin-top:18px;}
   .stat-grid{grid-template-columns:repeat(2,1fr);}
 }
 
+/* ---------- WALKING MAP CARD ---------- */
+.walk-map{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px 26px;margin:-12px 0 32px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+}
+.walk-map-ico{width:52px;height:52px;border-radius:50%;background:var(--tag-bg);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.walk-map-ico svg{width:24px;height:24px;}
+.walk-map-text{flex:1;min-width:220px;}
+.walk-map-text h4{font-size:1.1rem;margin-bottom:4px;}
+.walk-map-text p{margin:0;color:var(--muted);font-size:.93rem;}
+@media(max-width:600px){
+  .walk-map{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:20px;align-items:start;}
+  .walk-map-ico{width:40px;height:40px;}
+  .walk-map-ico svg{width:20px;height:20px;}
+  .walk-map-text{min-width:0;}
+  .walk-map .btn{grid-column:1/-1;width:100%;justify-content:center;}
+}
+
 /* ---------- QUICK CARD (stay essentials under the hero) ---------- */
 .quick{position:relative;z-index:3;margin-top:-64px;}
 .quick + .section{padding-top:56px;}

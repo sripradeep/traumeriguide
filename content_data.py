@@ -283,6 +283,12 @@ CASAVERDE = {
         "3 full bathrooms (two with electric bidets)","Full kitchen with dual coffee maker (K-Cup + drip) — no dishwasher",
         "Washer & dryer","Central A/C & heating","Smart TV & board games","Pack 'n Play & kids' dinnerware",
         "High-speed WiFi","Free driveway parking (4 cars)","Pet friendly (up to 2, pet fee applies)"],
+    "walk_map": {
+        "title": "Walkable from Casa Verde",
+        "text": ("Our Google Maps list of the shops, cafés, and restaurants you can walk to from the house. "
+                 "Open it on your phone to get walking directions to any of them."),
+        "url": "https://maps.app.goo.gl/7eWiXZwW82FBzfvj7",
+    },
     "rooms_note": ("Primary bedroom with a King bed, a second bedroom with a Queen bed, a bunk room with a Twin XL over a "
         "Queen bunk bed, plus a Queen sleeper sofa in the living room."),
     "photos": [
