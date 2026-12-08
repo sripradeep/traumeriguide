@@ -6,7 +6,7 @@
 // - Pages, CSS, JS, icons: network first (guests see updates), saved copy when offline.
 // - Photos and fonts: saved copy first, so whatever a guest has already seen
 //   works offline. Map tiles always come from the network.
-var VERSION = '79fcf43ddab4';
+var VERSION = '0949a34a73f7';
 var CORE = 'guide-core-' + VERSION;
 var EXTRA = 'guide-extra';
 var FILES = ["index.html", "casita/index.html", "casa/index.html", "casaverde/index.html", "assets/css/style.css", "assets/js/main.js", "assets/js/walkmap.js", "assets/js/pwa.js", "assets/js/search.js", "assets/vendor/leaflet/leaflet.js", "assets/vendor/leaflet/leaflet.css", "assets/icons/traumeri-192.png", "assets/icons/casaverde-192.png", "assets/icons/veedu-192.png", "assets/icons/casa-192.png", "assets/img/veedu-logo.svg"];
