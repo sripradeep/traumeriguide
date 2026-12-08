@@ -2,6 +2,7 @@
 """Structured content for the Traumeri Sedona guest guides."""
 
 ICONS = {
+    "bed": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 13h18v6M21 13v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="10" r="2"/></svg>',
     "flame": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.6 0-3.6-2.5-5.7-4-8.4-.5 2-1.6 3-2.7 3.4C12.6 7 11 4.2 8.5 2.5 8.8 6 5 8.6 5 15.4 5 19.3 8 22 12 22z"/></svg>',
     "drop": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5s7 7.6 7 12.5a7 7 0 0 1-14 0c0-4.9 7-12.5 7-12.5z"/></svg>',
     "download": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg>',
@@ -287,6 +288,17 @@ HOWTO_INDUCTION = {"h": "Induction Cooktop", "icon": "flame",
     "Turn the zone off when you're done. The glass stays hot for a while after cooking, so give it a few minutes before wiping it.",
 ], "p": "Buttons not responding? The controls may be locked. Press and hold <b>Lock</b> for about 3 seconds to unlock them. A soft hum while cooking is normal for induction."}
 
+# Casita and Casa: Lon sectional that turns into a queen bed. It's two L-shaped
+# sections; one is turned around and pushed up against the other.
+HOWTO_SLEEPER = {"h": "Queen Sleeper Sofa", "icon": "bed", "wide": True,
+    "intro": "The living room sectional turns into a queen bed. It's made of two sections that fit together side by side.", "steps": [
+    "Take the back cushions off and set them aside.",
+    "Gently pull the two sections apart. Lift them slightly as you move them rather than dragging, to protect the floor and the legs. It's easiest with two people.",
+    "Turn one section around so its seat lines up alongside the other one.",
+    "Push the two seats together so they meet evenly, with no gap in the middle. The low back and arm form the headboard.",
+    "Add the back cushions at the head, then sheets, pillows, and a blanket.",
+], "p": "To turn it back into a sofa, take off the bedding and reverse the steps."}
+
 # Casita: Keurig K-Mini Plus (single serve).
 HOWTO_COFFEE_KMINI = {"h": "Coffee Maker", "icon": "coffee", "steps": [
     "Fill the water reservoir with just the amount you want to brew, 6 to 12 oz. The K-Mini brews all the water in the tank.",
@@ -362,21 +374,21 @@ CASITA = {
     "overview": ("Traumeri Casita is the smaller of two independent homes on a quiet, gated Sedona "
         "compound — a stylish 1-bedroom retreat built for couples, small families, or solo travelers who want "
         "to be walking distance from West Sedona's restaurants, coffee shops, and trailheads without giving up "
-        "privacy. The queen bedroom and a comfortable sleeper sofa sleep up to 3 guests, "
+        "privacy. The queen bedroom and a sectional that turns into a queen bed sleep up to 3 guests, "
         "and a private side patio holds a hot tub for five beneath open red-rock-and-mountain views."),
     "stats": [("Bedrooms","1"), ("Bathrooms","1"), ("Max Guests","3"),
               ("To Uptown Sedona","~10 min"), ("To Tlaquepaque","~8 min"), ("To Devil's Bridge","~12 min")],
     "checkin": "4:00 PM", "checkout": "11:00 AM",
     "entry": "Self check-in with a smart lock — your door code is sent about 24 hours before arrival. Enter through the patio.",
     "parking_spot": "3", "parking_note": "1 dedicated spot — Space #3. Please keep the open area between spots clear for the other home's guests.",
-    "amenities": ["Private hot tub (seats 5)","Queen bed + sleeper sofa",
+    "amenities": ["Private hot tub (seats 5)","Queen bed + queen sleeper sofa",
         "Sleeper sofa & smart TV","Kitchenette with coffee nook","Front patio seating","Side patio dining area",
         "In-unit washer/dryer","High-speed WiFi","Free parking (1 spot)","Pet friendly (with approval)"],
-    "rooms_note": "1 queen bed plus a sleeper sofa in the living room.",
+    "rooms_note": "1 queen bed plus a sectional in the living room that turns into a queen bed (see Around the House).",
     "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
     "checkout_steps": ["Leave beds and towels right where they are.", "Leave any used dishes in the sink.",
                        "Turn off the lights.", "Lock all doors and windows."],
-    "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASITA, HOWTO_COFFEE_KMINI, HOWTO_SPLIT_AC, HOWTO_TV, HOWTO_UMBRELLAS],
+    "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASITA, HOWTO_SLEEPER, HOWTO_COFFEE_KMINI, HOWTO_SPLIT_AC, HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/322dcd9c-a460-4a1b-92de-258159199cc4.jpeg?im_w=1440", "Traumeri Casita exterior"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/d818c5af-fb22-44e9-b802-e8aae62e1bfb.jpeg?im_w=1440", "Living room"),
@@ -403,14 +415,14 @@ CASA = {
     "checkin": "4:00 PM", "checkout": "11:00 AM",
     "entry": "Self check-in with a smart lock — your door code is sent about 24 hours before arrival. Enter through the patio.",
     "parking_spot": "1–2", "parking_note": "2 dedicated spots — Spaces #1 and #2. Please keep the open area between spots clear for the other home's guests.",
-    "amenities": ["Private hot tub on the back patio","Fire pit on the paved patio","BBQ grill","King bed + queen bed + sleeper sofa",
+    "amenities": ["Private hot tub on the back patio","Fire pit on the paved patio","BBQ grill","King bed + queen bed + queen sleeper sofa",
         "Fully remodeled kitchen with coffee nook","Dining seats up to 6","Front patio seating","In-unit washer/dryer",
         "High-speed WiFi","Free parking (2 spots)","Pet friendly (with approval)"],
-    "rooms_note": "1 king bedroom, 1 queen bedroom, plus a sleeper sofa in the living room — comfortably sleeps up to 6.",
+    "rooms_note": "1 king bedroom, 1 queen bedroom, plus a sectional in the living room that turns into a queen bed (see Around the House) — comfortably sleeps up to 6.",
     "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
     "checkout_steps": ["Leave beds and towels right where they are.", "Pop any used dishes in the dishwasher.",
                        "Turn off the lights and fans.", "Lock all doors and windows."],
-    "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASA, HOWTO_INDUCTION, HOWTO_SMART_SINK, HOWTO_COFFEE_KDUO,
+    "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASA, HOWTO_SLEEPER, HOWTO_INDUCTION, HOWTO_SMART_SINK, HOWTO_COFFEE_KDUO,
                HOWTO_THERMOSTAT, HOWTO_GRILL, HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/43e0a778-5d90-4fd0-9310-42700ad99d88.jpeg?im_w=1440", "Traumeri Casa exterior"),
