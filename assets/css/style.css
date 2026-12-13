@@ -578,3 +578,14 @@ html.search-open{overflow:hidden;}
 .howto-fix{margin-top:14px;padding:14px 16px 6px;border-radius:12px;background:var(--tag-bg);}
 .howto-fix h5{font-size:.92rem;color:var(--accent-dark);margin:0 0 4px;}
 .howto-fix .steps{margin-top:6px;}
+
+/* ---- Retractable header: hides on scroll down, returns on scroll up ---- */
+.nav{transition:transform .28s ease, box-shadow .2s ease;will-change:transform;}
+.nav.nav-hidden{transform:translateY(-100%);}
+@media (prefers-reduced-motion:reduce){.nav{transition:none;}}
+
+/* ---- Landing page header: guide links + Text Us ---- */
+.landing-nav .nav-text{text-decoration:none;}
+.landing-nav .navlinks{order:2;}
+@media(max-width:1279px) and (min-width:761px){.landing-nav .wrap{flex-wrap:nowrap;}.landing-nav .navlinks{order:2;width:auto;margin:0 0 0 auto;}.landing-nav .nav-search{order:3;margin-left:8px;}}
+@media(max-width:760px){.landing-nav .nav-search{min-width:0;}}

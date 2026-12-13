@@ -88,6 +88,25 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   window.addEventListener('hashchange', function () { jumpTo(decodeURIComponent(location.hash.slice(1)), true); });
 
+  // Retractable header: slides away while scrolling down, comes back on any scroll up.
+  if (nav) {
+    var lastY = window.pageYOffset, ticking = false;
+    var onScroll = function () {
+      var y = window.pageYOffset, dy = y - lastY;
+      if (document.documentElement.classList.contains('search-open')) { lastY = y; return; }
+      if (y <= navHeight() + 40) nav.classList.remove('nav-hidden');      // near the top: always show
+      else if (dy > 6) nav.classList.add('nav-hidden');                   // scrolling down
+      else if (dy < -6) nav.classList.remove('nav-hidden');               // scrolling up
+      if (Math.abs(dy) > 6) lastY = y;
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    // Keyboard users tabbing into the header should always see it.
+    nav.addEventListener('focusin', function () { nav.classList.remove('nav-hidden'); });
+  }
+
   // Highlight the menu item for the section on screen, and keep it in view
   // in the swipeable phone menu.
   var links = Array.prototype.slice.call(document.querySelectorAll('.navlinks a[href^="#"]'));

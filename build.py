@@ -560,9 +560,15 @@ def build_landing():
           <a class="btn" href="{p['slug']}/index.html">{c.ICONS['arrow']}View Guide</a>
         </div>
       </div>'''
-    nav_html = f'''<header class="nav">
+    guide_links = "".join(f'<a href="{p["slug"]}/index.html">{p.get("short_name", p["name"])}</a>' for p in c.LANDING["properties"])
+    nav_html = f'''<header class="nav landing-nav">
     <div class="wrap">
       {brand_html(c.LANDING)}
+      <a class="nav-search nav-text" href="sms:{c.CONTACT_TEL}" aria-label="Text Veedu Stays">{c.ICONS['message']}<span>Text Us</span></a>
+      <nav class="navlinks" aria-label="Home guides">
+        <a class="home-link active" href="#properties">Our Homes</a>
+        {guide_links}
+      </nav>
     </div>
   </header>'''
     hero = f'''<section class="hero landing-hero">
