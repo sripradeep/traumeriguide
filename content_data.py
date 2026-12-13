@@ -246,10 +246,16 @@ HOWTO_HOT_TUB_CASITA = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
     "<b>Bubbles:</b> the button with dots turns the air bubbles on and off.",
     "<b>Light:</b> the light-bulb button.",
     "<b>Temperature:</b> the red arrow makes it warmer and the blue arrow makes it cooler. It's already set to a comfortable temperature, so most guests never need to change it.",
+    "<b>Upside-down numbers?</b> The button with an eye flips the display so you can read it from inside the tub.",
 ], "alert": ("<b>Please leave the four buttons along the top of the panel alone.</b> They change the tub's settings and "
-             "heating mode, and the wrong setting can leave the water cold."),
-   "p": ("Water not as warm as you'd like? Message us and we'll check it. If a setting was changed, it can take several "
-         "hours to heat back up, so keep the cover on while it warms.")}
+             "heating mode, and the wrong setting can leave the water cold. The one exception is the fix below."),
+   "fix": ("Water not hot? Switch it back to Standard mode", [
+       "Look at the right side of the screen. If the word <b>STANDARD</b> is missing, the tub is in Economy mode and only heats "
+       "for a few hours a day.",
+       "Press the <b>Mode</b> button once &mdash; it's the third button in the top row. <b>STANDARD</b> appears on the screen.",
+       "Put the cover back on. It can take several hours to heat back up.",
+   ]),
+   "p": "Still not warming after a few hours? Text us and we'll take a look."}
 
 # Casa: the Dr. Wellness panel with Pump, Light, Cool, and Warm.
 HOWTO_HOT_TUB_CASA = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
@@ -398,15 +404,21 @@ HOWTO_SPLIT_AC = {"h": "Split A/C &amp; Heat", "icon": "snow", "steps": [
 ], "p": "Keep doors and windows closed while it runs, and turn it off with OFF/ON when you head out for the day."}
 
 # Casa Verde: Google Nest Thermostat (touch bar on the right edge).
-HOWTO_NEST = {"h": "Nest Thermostat", "icon": "snow", "wide": True,
-    "intro": "Casa Verde has a Google Nest Thermostat. The screen wakes up when you walk up to it.", "steps": [
-    "<b>Change the temperature:</b> slide your finger up the touch bar on the right edge to make it warmer, or down to make it cooler.",
-    "<b>Switch between heating and cooling:</b> tap the touch bar to open the menu, slide to <b>Mode</b>, tap, then choose "
-    "<b>Heat</b>, <b>Cool</b>, or <b>Heat &bull; Cool</b> (keeps the home between two temperatures) and tap to select.",
-    "<b>Leaf on the screen?</b> That's Eco mode, which saves energy and lets the home drift warmer or cooler. Tap the touch bar "
-    "and choose Heat or Cool to get back to your temperature.",
-], "p": ("Please keep doors and windows closed while it's running, and keep settings moderate &mdash; the system works best with "
-         "small changes. If a setting won't change, the thermostat may be locked to a range; text us and we'll adjust it.")}
+HOWTO_NEST = {"h": "Nest Thermostats", "icon": "snow", "wide": True,
+    "intro": ("Casa Verde has two Google Nest thermostats: a newer flat one with a touch bar on its right edge, and an older "
+              "round one with a dial. The screen wakes up when you walk up to it."), "steps": [
+    "<b>Newer (touch bar):</b> slide your finger up the touch bar to make it warmer, or down to make it cooler. To switch "
+    "between heating and cooling, tap the touch bar, choose <b>Mode</b>, then pick <b>Heat</b>, <b>Cool</b>, or "
+    "<b>Heat &bull; Cool</b>.",
+    "<b>Older (round dial):</b> turn the outer ring to the right for warmer or to the left for cooler. To switch between "
+    "heating and cooling, press the ring to open the menu, turn to <b>Mode</b>, press, then turn to <b>Heat</b>, "
+    "<b>Cool</b>, or <b>Heat &bull; Cool</b> and press to select.",
+    "<b>Leaf on the screen?</b> That's Eco mode, which saves energy and lets the home drift warmer or cooler. On the newer "
+    "one, tap the touch bar and choose Heat or Cool. On the older one, press the ring, turn to <b>Eco</b>, and choose "
+    "<b>Stop Eco</b>.",
+], "p": ("<b>Heat &bull; Cool</b> keeps the home between two temperatures. Please keep doors and windows closed while it's "
+         "running, and keep settings moderate. If a setting won't change, the thermostat may be locked to a range; text us "
+         "and we'll adjust it.")}
 
 HOWTO_THERMOSTAT = {"h": "A/C &amp; Heat", "icon": "snow", "steps": [
     "Use the wall thermostat to choose <b>Cool</b> or <b>Heat</b>.",
