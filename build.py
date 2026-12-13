@@ -203,6 +203,10 @@ def howtos_box(p):
                 f'<figure><img src="../{src}" alt="{cap}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
                 for src, cap in h["photos"]) + '</div>'
         alert = f'<div class="howto-alert">{h["alert"]}</div>' if h.get("alert") else ""
+        if h.get("fix"):
+            title, fix_steps = h["fix"]
+            alert += (f'<div class="howto-fix"><h5>{title}</h5>'
+                      f'<ol class="steps">{"".join(f"<li>{x}</li>" for x in fix_steps)}</ol></div>')
         wide = " wide" if h.get("wide") else ""
         cid = "howto-" + slugify(h["h"])
         cards.append(f'<div class="howto-card{wide}" id="{cid}">{card_link(cid)}<h4><span class="ico">{c.ICONS[h["icon"]]}</span>{h["h"]}</h4>{intro}{steps}{alert}{note}</div>')
@@ -455,7 +459,8 @@ def search_index(p):
     add("Email the host", "Essentials", f"Questions about your stay? Email {c.CONTACT_EMAIL}", "mailto:" + c.CONTACT_EMAIL,
         "contact help message host problem issue")
     for h in p.get("howtos", []):
-        add(h["h"], "How-To", " ".join([h.get("intro", "")] + h.get("steps", []) + [h.get("alert", ""), h.get("p", "")]),
+        add(h["h"], "How-To", " ".join([h.get("intro", "")] + h.get("steps", []) + [h.get("alert", ""), h.get("p", "")]
+                     + ([h["fix"][0]] + h["fix"][1] if h.get("fix") else [])),
             "howto-" + slugify(h["h"]), "how to use instructions", 1 if "Hot Tub" in h["h"] else 0)
     for r in val(p, "PROPERTY_RULES"):
         add(r["h"], "House Rules", r["p"], "rule-" + slugify(r["h"]), "rule policy")

@@ -246,10 +246,16 @@ HOWTO_HOT_TUB_CASITA = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
     "<b>Bubbles:</b> the button with dots turns the air bubbles on and off.",
     "<b>Light:</b> the light-bulb button.",
     "<b>Temperature:</b> the red arrow makes it warmer and the blue arrow makes it cooler. It's already set to a comfortable temperature, so most guests never need to change it.",
+    "<b>Upside-down numbers?</b> The button with an eye flips the display so you can read it from inside the tub.",
 ], "alert": ("<b>Please leave the four buttons along the top of the panel alone.</b> They change the tub's settings and "
-             "heating mode, and the wrong setting can leave the water cold."),
-   "p": ("Water not as warm as you'd like? Message us and we'll check it. If a setting was changed, it can take several "
-         "hours to heat back up, so keep the cover on while it warms.")}
+             "heating mode, and the wrong setting can leave the water cold. The one exception is the fix below."),
+   "fix": ("Water not hot? Switch it back to Standard mode", [
+       "Look at the right side of the screen. If the word <b>STANDARD</b> is missing, the tub is in Economy mode and only heats "
+       "for a few hours a day.",
+       "Press the <b>Mode</b> button once &mdash; it's the third button in the top row. <b>STANDARD</b> appears on the screen.",
+       "Put the cover back on. It can take several hours to heat back up.",
+   ]),
+   "p": "Still not warming after a few hours? Text us and we'll take a look."}
 
 # Casa: the Dr. Wellness panel with Pump, Light, Cool, and Warm.
 HOWTO_HOT_TUB_CASA = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
@@ -260,8 +266,14 @@ HOWTO_HOT_TUB_CASA = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
 ], "alert": ("<b>Please press one button at a time, and don't hold buttons down.</b> Holding a button or pressing two together "
              "switches the heater to Economy or Sleep mode. In those modes the tub only heats for short stretches, and the water "
              "slowly goes cold."),
-   "p": ("Water not hot? If the display shows letters instead of a temperature, or the temperature keeps dropping, message us "
-         "and we'll switch it back. It can then take several hours to heat back up, so keep the cover on while it warms.")}
+   "fix": ("Water not hot? Switch it back to Standard mode", [
+       "Look at the display. If it shows <b>EC</b> (Economy) or <b>SL</b> (Sleep), on its own or taking turns with the temperature, "
+       "the heater is in a saving mode.",
+       "Press <b>Cool</b>, then right away press <b>Light</b>. The display shows the current mode.",
+       "Repeat <b>Cool</b> then <b>Light</b> until the display shows <b>ST</b> (Standard). Stop there &mdash; it keeps the last mode shown.",
+       "Put the cover back on. It can take several hours to heat back up.",
+   ]),
+   "p": "Still not warming after a few hours? Text us and we'll take a look."}
 
 # Casa Verde: Caldera Cantabria (Utopia series). General until we have a photo of its panel,
 # since the Utopia panel changed between model years.
@@ -272,8 +284,13 @@ HOWTO_HOT_TUB_CASAVERDE = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
     "<b>Temperature:</b> use the up and down arrows to make it warmer or cooler. It's already set to a comfortable temperature, so most guests never need to change it.",
 ], "alert": ("<b>Please stick to the jets, light, and temperature buttons.</b> The Options menu and settings change how the "
              "tub heats, and the wrong setting can leave the water cold."),
-   "p": ("Water not as warm as you'd like? Message us and we'll check it. If a setting was changed, it can take several "
-         "hours to heat back up, so keep the cover on while it warms.")}
+   "fix": ("Water not warm?", [
+       "Caldera tubs don't have Economy or Sleep modes. The setting that stops it heating is the <b>Summer Timer</b>, which "
+       "switches the heater off for 8 hours a day.",
+       "Open the panel's <b>Options</b> (or <b>Settings</b>) menu, find <b>Summer Timer</b>, and make sure it's <b>Off</b>.",
+       "Check the set temperature with the up arrow, then put the cover back on. It can take several hours to heat back up.",
+   ]),
+   "p": "Still not warming after a few hours? Text us and we'll take a look."}
 
 def howto_trash(where):
     return {"h": "Trash &amp; Recycling", "icon": "trash", "p": (
@@ -385,6 +402,23 @@ HOWTO_SPLIT_AC = {"h": "Split A/C &amp; Heat", "icon": "snow", "steps": [
     "Use <b>TOO WARM ▼</b> to lower the temperature and <b>TOO COOL ▲</b> to raise it.",
     "<b>FAN</b> changes the fan speed and <b>VANE</b> changes the airflow direction.",
 ], "p": "Keep doors and windows closed while it runs, and turn it off with OFF/ON when you head out for the day."}
+
+# Casa Verde: Google Nest Thermostat (touch bar on the right edge).
+HOWTO_NEST = {"h": "Nest Thermostats", "icon": "snow", "wide": True,
+    "intro": ("Casa Verde has two Google Nest thermostats: a newer flat one with a touch bar on its right edge, and an older "
+              "round one with a dial. The screen wakes up when you walk up to it."), "steps": [
+    "<b>Newer (touch bar):</b> slide your finger up the touch bar to make it warmer, or down to make it cooler. To switch "
+    "between heating and cooling, tap the touch bar, choose <b>Mode</b>, then pick <b>Heat</b>, <b>Cool</b>, or "
+    "<b>Heat &bull; Cool</b>.",
+    "<b>Older (round dial):</b> turn the outer ring to the right for warmer or to the left for cooler. To switch between "
+    "heating and cooling, press the ring to open the menu, turn to <b>Mode</b>, press, then turn to <b>Heat</b>, "
+    "<b>Cool</b>, or <b>Heat &bull; Cool</b> and press to select.",
+    "<b>Leaf on the screen?</b> That's Eco mode, which saves energy and lets the home drift warmer or cooler. On the newer "
+    "one, tap the touch bar and choose Heat or Cool. On the older one, press the ring, turn to <b>Eco</b>, and choose "
+    "<b>Stop Eco</b>.",
+], "p": ("<b>Heat &bull; Cool</b> keeps the home between two temperatures. Please keep doors and windows closed while it's "
+         "running, and keep settings moderate. If a setting won't change, the thermostat may be locked to a range; text us "
+         "and we'll adjust it.")}
 
 HOWTO_THERMOSTAT = {"h": "A/C &amp; Heat", "icon": "snow", "steps": [
     "Use the wall thermostat to choose <b>Cool</b> or <b>Heat</b>.",
@@ -522,7 +556,7 @@ CASAVERDE = {
     ],
     "checkout_steps": ["Leave beds and towels right where they are.", "Leave any used dishes in the sink.",
                        "Turn off the lights.", "Lock all doors and windows."],
-    "howtos": [HOWTO_HOT_TUB, HOWTO_HOT_TUB_CASAVERDE, HOWTO_GRILL_CASAVERDE, HOWTO_BIDET_KC2, HOWTO_COFFEE_KDUO, HOWTO_THERMOSTAT,
+    "howtos": [HOWTO_HOT_TUB, HOWTO_HOT_TUB_CASAVERDE, HOWTO_GRILL_CASAVERDE, HOWTO_BIDET_KC2, HOWTO_COFFEE_KDUO, HOWTO_NEST,
                howto_trash("at the end of the driveway"), HOWTO_TV],
     "parking_spot": "4", "parking_note": ("The driveway fits up to 4 standard-sized cars in a 2×2 layout (two side by side, "
         "with room for two more directly behind them). When you arrive, pull right into the driveway."),
