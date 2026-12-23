@@ -207,16 +207,33 @@ GUEST_TIPS = [
     {"h":"Emergency &amp; Medical","p":"In an emergency, call <b>911</b>. The nearest emergency room is the Sedona Emergency Department at Verde Valley Medical Center's Sedona campus, 3700 W State Route 89A in West Sedona (open 24/7, 928-204-4100). The main hospital is Verde Valley Medical Center, 269 S Candy Lane in Cottonwood. Sedona Fire &amp; Police (non-emergency): 928-282-3100. For anything about the home, text Veedu Stays at <a href=\"sms:+15619077476\">(561) 907-7476</a> (the quickest way to reach us) or email <a href=\"mailto:veedu.stays@gmail.com\">veedu.stays@gmail.com</a>."},
 ]
 
+# Standard wording shared by every guide (smoking, visitors, pets, stay policies).
+SMOKING_RULE = {"h":"Smoking","p":"No smoking or vaping inside the home or on the patios. Smoking is allowed elsewhere outside."}
+VISITORS_RULE = {"h":"Visitors &amp; Events","p":"Visitors are welcome as long as the total number of people stays within the maximum guest count. No events or parties."}
+PETS_TEXT = ("Pets are welcome with a pet fee. No approval is needed within the pet limit; if you'd like to bring more pets, "
+             "please reach out first. Pets may never be left alone in the home.")
+CAMERAS_TEXT = "Exterior cameras overlook the driveway, plus doorbell cameras."
+STAY_RULES = [
+    {"h":"Early Check-in &amp; Late Check-out","p":"Early check-in is free, subject to availability. Just ask. Late check-out usually isn't possible, but if the next night is free, you're welcome to book it."},
+    {"h":"Supplies","p":"We provide a starter supply of household essentials, toiletries, coffee and basic cooking staples. Pantry foods such as rice and pasta aren't provided."},
+    {"h":"Spare Bedding","p":"Spare bedding is in the closets or in nearby storage benches or coffee tables. All sofa beds are queen size."},
+    {"h":"Lost Items","p":"If you leave something behind, we'll gladly mail it back. Just send us a prepaid UPS label."},
+]
+BREAKAGES_RULE = {"h":"Breakages","p":"Accidents happen — if something breaks, just let your host know. Minor issues are rarely charged; for anything larger, the cost will always be agreed with you first."}
+
 PROPERTY_RULES = [
     {"h":"Quiet Hours","p":"This is a friendly residential compound — please keep noise to a minimum between 9 PM and 8 AM out of respect for neighbors and the other Traumeri home onsite."},
-    {"h":"Smoke-Free Home","p":"Both casitas are entirely smoke-free, indoors and out, including vaping. A cleaning fee applies for any violation."},
-    {"h":"No Parties","p":"Parties and events are not permitted. Please keep visitors to the registered guests on your booking."},
-    {"h":"Your Home, Your Spaces","p":"The lot holds two separate homes and there are no shared facilities. Traumeri Casita has its own fenced backyard, outdoor dining area, and bistro seating; Traumeri Casa has the back patio with its hot tub, and the paver patio in the middle of the property with the dining area, fire pit, and grill. Please use only the outdoor areas and amenities of the home you booked."},
+    SMOKING_RULE,
+    VISITORS_RULE,
+    {"h":"Your Home, Your Spaces","p":"The lot holds two separate homes and there are no shared facilities. Traumeri Casita has its own mostly fenced backyard, outdoor dining area, and bistro seating; Traumeri Casa has the back patio with its hot tub, and the paver patio in the middle of the property with the dining area, fire pit, and grill. Please use only the outdoor areas and amenities of the home you booked."},
     {"h":"Extra Vehicles","p":"Please park only in your assigned space and keep the open area between the spots clear so everyone can get in and out. If you're bringing more cars than your home has spots, please plan on parking off the property nearby."},
-    {"h":"Home Safety","p":"For your peace of mind, the home has smoke and carbon monoxide alarms, and a fire extinguisher and first aid kit in the kitchen area and bathroom vanity. There are security cameras at the property entrance and doors only — never inside. In an emergency, call 911."},
-    {"h":"Pets","p":"Pets are welcome with prior approval and as noted on your booking — please keep pets supervised at all times and clean up after them."},
-    {"h":"Breakages","p":"Accidents happen — if something breaks, just let your host know. Minor issues are rarely charged; for anything larger, the cost will always be agreed with you first."},
-]
+    {"h":"Home Safety","p":"For your peace of mind, the home has smoke and carbon monoxide alarms, and a fire extinguisher and first aid kit in the kitchen area and bathroom vanity. " + CAMERAS_TEXT + " In an emergency, call 911."},
+    {"h":"Pets","p":PETS_TEXT + " Please clean up after them."},
+] + STAY_RULES + [BREAKAGES_RULE]
+
+# Casita: the backyard fence has a gap near the hot tub.
+CASITA_RULES = [dict(r, p=r["p"] + " The backyard is mostly fenced, but there's a 15-foot gap near the hot tub, so please keep pets on a leash outside.")
+                if r["h"] == "Pets" else r for r in PROPERTY_RULES]
 
 # ------------------------------------------------------------ HOW-TOS ----
 # Short "how do I..." cards for the house. Each property picks the ones it has
@@ -228,6 +245,14 @@ SMARTLOCK_STEPS = [
 ]
 SMARTLOCK_NOTE = "See a red X? Tap the Home button to reset and try again."
 
+# Casa: Schlage Encode deadbolt.
+SCHLAGE_ENCODE_STEPS = [
+    "<b>Wake it up:</b> press the Schlage button (the logo at the bottom of the keypad).",
+    "<b>Enter your code:</b> the deadbolt unlocks on its own.",
+    "<b>Lock it when you leave:</b> press the Schlage button once.",
+]
+SCHLAGE_ENCODE_NOTE = "See a red X? Press the Schlage button and enter your code again."
+
 HOWTO_HOT_TUB = {"h": "Hot Tub Basics", "icon": "spa", "steps": [
     "Unclip the cover and fold it back off the tub.",
     "Rinse off before you get in, and keep glass, food, soap, and pets out of the water.",
@@ -235,8 +260,8 @@ HOWTO_HOT_TUB = {"h": "Hot Tub Basics", "icon": "spa", "steps": [
     "Put the cover back on and clip it closed after every soak. It keeps the water hot and clean, and keeps critters out.",
 ], "p": "Keep soaks to about 15 minutes, supervise children at all times, and skip the tub if you've been drinking."}
 
-# The Traumeri tubs are professionally cleaned on Tuesdays (OwnerRez listing).
-TRAUMERI_HOT_TUB = dict(HOWTO_HOT_TUB, p=HOWTO_HOT_TUB["p"] + " It's professionally cleaned every Tuesday.")
+# The Traumeri tubs are professionally cleaned on Tuesdays and Thursdays.
+TRAUMERI_HOT_TUB = dict(HOWTO_HOT_TUB, p=HOWTO_HOT_TUB["p"] + " It's professionally cleaned on Tuesdays and Thursdays.")
 
 # Hot tub control panels. "alert" renders as a highlighted warning.
 # Casita: the panel with the display in the middle and red/blue arrows.
@@ -293,10 +318,10 @@ HOWTO_HOT_TUB_CASAVERDE = {"h": "Hot Tub Controls", "icon": "spa", "wide": True,
    "p": "Still not warming after a few hours? Text us and we'll take a look."}
 
 def howto_trash(where):
-    return {"h": "Trash &amp; Recycling", "icon": "trash", "p": (
-        f"The trash and recycling bins are kept {where}. Please bag kitchen trash and drop it in the bins whenever "
-        "it fills up, and keep the lids closed &mdash; javelinas and other wildlife will go after an open bin. "
-        "Before you check out, take any remaining trash out to the bins.")}
+    """where: a sentence saying where the bins are."""
+    return {"h": "Trash", "icon": "trash", "p": (
+        f"{where} There's no recycling here, so everything goes in the trash bins. Please bag kitchen trash and drop it "
+        "in the bins whenever it fills up, and keep the lids closed &mdash; javelinas and other wildlife will go after an open bin.")}
 
 FIRE_RESTRICTIONS = (
     "<b>Fire restrictions:</b> when Sedona Fire District has Stage I or Stage II fire restrictions in place "
@@ -316,7 +341,8 @@ HOWTO_GRILL_CASITA = {"h": "Propane BBQ", "icon": "flame", "steps": PROPANE_STEP
 HOWTO_GRILL_CASA = {"h": "Propane Grill &amp; Fire Pit", "icon": "flame", "wide": True,
     "intro": "The propane grill and the propane fire pit are on the paved patio and are yours to use.",
     "steps": PROPANE_STEPS + [
-        "<b>Fire pit:</b> turn its control knob on to light it, and turn it fully off when you head inside.",
+        "<b>Fire pit:</b> grab the long lighter from the kitchen drawer, turn the fire pit's control knob on, and light it. "
+        "Turn the knob fully off when you head inside.",
     ],
     "p": PROPANE_NOTE + " Never leave the fire pit burning unattended, and keep it off when it's windy."}
 HOWTO_GRILL_CASAVERDE = {"h": "Propane BBQ &amp; Wood Fire Pit", "icon": "flame", "wide": True,
@@ -436,7 +462,8 @@ HOWTO_UMBRELLAS = {"h": "Patio Umbrellas", "icon": "sun", "p": (
 
 # ----------------------------------------------------------- PROPERTIES ----
 ADDRESS = "1580 W State Route 89A, Lot 6 · Sedona, AZ 86336"
-WIFI_NETWORK = "TraumeriWiFi"
+WIFI_NETWORK = "Traumeri_WiFi"
+WIFI_BACKUP = "Traumeri_HotSpot"  # backup network, same password
 WIFI_PASSWORD = "5edon@123"
 BRAND = {"name": "Traumeri Sedona", "mark": "T", "logo": VEEDU_LOGO}
 GUIDE_FOR = "Traumeri Casita &amp; Traumeri Casa"
@@ -477,13 +504,16 @@ CASITA = {
     "entry": "Self check-in with a smart lock — your door code is sent about 24 hours before arrival. Enter through the patio.",
     "parking_spot": "3", "parking_note": "1 dedicated spot — Space #3. Please keep the open area between spots clear for the other home's guests.",
     "amenities": ["Private hot tub (seats 5)","Queen bed + queen sleeper sofa",
-        "Sleeper sofa & smart TV","Kitchenette with coffee nook","Front patio seating","Side patio dining area",
-        "In-unit washer/dryer","High-speed WiFi","Free parking (1 spot)","Pet friendly (with approval)"],
+        "Sleeper sofa & smart TV","Kitchenette with a 2-burner electric cooktop and a microwave that doubles as an air fryer (no full-size oven)",
+        "Coffee nook","Front patio seating","Side patio dining area",
+        "In-unit washer/dryer","High-speed WiFi","Free parking (1 spot)","Pet friendly (pet fee applies)"],
     "rooms_note": "1 queen bed plus a sectional in the living room that turns into a queen bed (see Around the House).",
+    "lockbox": "Attached to the hot tub, on the side patio.",
     "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
-    "checkout_steps": ["Leave beds and towels right where they are.", "Leave any used dishes in the sink.",
+    "checkout_steps": ["Leave beds and used towels where they are.", "There's no dishwasher here, so leave used dishes in the sink.",
                        "Turn off the lights.", "Lock all doors and windows."],
-    "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASITA, HOWTO_SLEEPER, HOWTO_COFFEE_KMINI, HOWTO_SPLIT_AC, HOWTO_GRILL_CASITA, howto_trash("by the mailbox"),
+    "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASITA, HOWTO_SLEEPER, HOWTO_COFFEE_KMINI, HOWTO_SPLIT_AC, HOWTO_GRILL_CASITA,
+               howto_trash("There are two shared trash bins by the mailbox."),
                HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/322dcd9c-a460-4a1b-92de-258159199cc4.jpeg?im_w=1440", "Traumeri Casita exterior"),
@@ -492,6 +522,7 @@ CASITA = {
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/9addbf9e-3ebc-42ab-9ee9-43671a1622b1.jpeg?im_w=1440", "Bedroom"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MjA1MjUzMjkyOTA4MjM1NA==/original/f66d6687-8f8e-4cf8-9d88-aa1db793d1a6.jpeg?im_w=1440", "Kitchen"),
     ],
+    "overrides": {"PROPERTY_RULES": CASITA_RULES},
 }
 
 CASA = {
@@ -510,17 +541,18 @@ CASA = {
     "stats": [("Bedrooms","2"), ("Bathrooms","2"), ("Max Guests","6"),
               ("To Uptown Sedona","~10 min"), ("To Tlaquepaque","~8 min"), ("To Devil's Bridge","~12 min")],
     "checkin": "4:00 PM", "checkout": "11:00 AM",
-    "entry": "Self check-in with a smart lock — your door code is sent about 24 hours before arrival. Enter through the patio.",
+    "entry": "Self check-in with a Schlage Encode smart lock — your door code is sent about 24 hours before arrival. Enter through the patio.",
     "parking_spot": "1–2", "parking_note": "2 dedicated spots — Spaces #1 and #2. Please keep the open area between spots clear for the other home's guests.",
     "amenities": ["Private hot tub on the back patio","Fire pit on the paved patio","BBQ grill","King bed + queen bed + queen sleeper sofa",
         "Fully remodeled kitchen with coffee nook","Dining seats up to 6","Front patio seating","In-unit washer/dryer",
-        "High-speed WiFi","Free parking (2 spots)","Pet friendly (with approval)"],
+        "High-speed WiFi","Free parking (2 spots)","Pet friendly (pet fee applies)"],
     "rooms_note": "1 king bedroom, 1 queen bedroom, plus a sectional in the living room that turns into a queen bed (see Around the House) — comfortably sleeps up to 6.",
-    "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
-    "checkout_steps": ["Leave beds and towels right where they are.", "Pop any used dishes in the dishwasher.",
-                       "Turn off the lights and fans.", "Lock all doors and windows."],
+    "lockbox": "On the front patio, attached to the railing.",
+    "lock_steps": SCHLAGE_ENCODE_STEPS, "lock_note": SCHLAGE_ENCODE_NOTE,
+    "checkout_steps": ["Leave beds and used towels where they are.", "Put used dishes in the dishwasher.",
+                       "Turn off the lights.", "Lock all doors and windows."],
     "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASA, HOWTO_SLEEPER, HOWTO_INDUCTION, HOWTO_SMART_SINK, HOWTO_COFFEE_KDUO,
-               HOWTO_THERMOSTAT, HOWTO_GRILL_CASA, howto_trash("by the mailbox"), HOWTO_TV, HOWTO_UMBRELLAS],
+               HOWTO_THERMOSTAT, HOWTO_GRILL_CASA, howto_trash("There are two shared trash bins by the mailbox."), HOWTO_TV, HOWTO_UMBRELLAS],
     "photos": [
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/43e0a778-5d90-4fd0-9310-42700ad99d88.jpeg?im_w=1440", "Traumeri Casa exterior"),
         ("https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ3NjQwODgyNzUzODIzNzEzNQ==/original/8ea11539-f9f7-4f28-8037-215eea4c2a53.jpeg?im_w=1440", "Living room"),
@@ -549,20 +581,22 @@ CASAVERDE = {
               ("To Uptown Sedona","~10 min"), ("To Tlaquepaque","~8 min"), ("To Devil's Bridge","~12 min")],
     "checkin": "4:00 PM", "checkout": "11:00 AM",
     "entry": "Self check-in with a Yale smart lock — your door code is sent before arrival.",
+    "lockbox": "At the end of the driveway, on the wall next to the water heater.",
     "lock_steps": [
         "<b>Wake it up:</b> tap the Yale logo at the top of the keypad.",
         "<b>Enter your code:</b> type your door code, then press the checkmark (✓).",
         "<b>Unlock:</b> you'll hear the motor engage and the keypad light will flash as the door unlocks.",
     ],
-    "checkout_steps": ["Leave beds and towels right where they are.", "Leave any used dishes in the sink.",
+    "checkout_steps": ["Leave beds and used towels where they are.", "Put used dishes in the dishwasher.",
                        "Turn off the lights.", "Lock all doors and windows."],
     "howtos": [HOWTO_HOT_TUB, HOWTO_HOT_TUB_CASAVERDE, HOWTO_GRILL_CASAVERDE, HOWTO_BIDET_KC2, HOWTO_COFFEE_KDUO, HOWTO_NEST,
-               howto_trash("at the end of the driveway"), HOWTO_TV],
+               howto_trash("The trash bins are at the end of the driveway."), HOWTO_TV],
     "parking_spot": "4", "parking_note": ("The driveway fits up to 4 standard-sized cars in a 2×2 layout (two side by side, "
-        "with room for two more directly behind them). When you arrive, pull right into the driveway."),
+        "with room for two more directly behind them). When you arrive, pull right into the driveway. A larger vehicle or trailer "
+        "fits too, but it may leave room for fewer than 4 vehicles."),
     "amenities": ["8-person Caldera Cantabria hot tub","Outdoor grill & outdoor dining","Fire pit","Fenced private yard with lawn & play area",
         "Sun loungers","King, Queen, and Twin XL-over-Queen bunk + sleeper sofa",
-        "3 full bathrooms (two with electric bidets)","Full kitchen with Keurig K-Duo coffee maker — no dishwasher",
+        "3 full bathrooms (two with electric bidets)","Full kitchen with dishwasher and Keurig K-Duo coffee maker",
         "Washer & dryer","Central A/C & heating","Smart TV & board games","Pack 'n Play & kids' dinnerware",
         "High-speed WiFi","Free driveway parking (4 cars)","Pet friendly (up to 2, pet fee applies)"],
     "walk_map": {
@@ -606,12 +640,13 @@ CASAVERDE = {
             if t["h"] == "Quiet Hours" else t
             for t in GUEST_TIPS],
         "PROPERTY_RULES": [
-            {"h":"Quiet Hours","p":"Casa Verde is in a residential neighborhood — please keep noise to a minimum between 9 PM and 8 AM. The home has a noise monitor and exterior security cameras only; there are no cameras inside."},
-            {"h":"No Parties","p":"Parties and events are not permitted. Please keep visitors to the registered guests on your booking."},
-            {"h":"Smoke-Free Home","p":"Casa Verde is entirely smoke-free, including vaping."},
-            {"h":"Pets","p":"Up to 2 pets are welcome with a pet fee. Please keep pets off the beds and out of the hot tub, and clean up after them in the yard."},
-            {"h":"Breakages","p":"Accidents happen — if something breaks, just let your host know. Minor issues are rarely charged; for anything larger, the cost will always be agreed with you first."},
-        ],
+            {"h":"Quiet Hours","p":"Casa Verde is in a residential neighborhood — please keep noise to a minimum between 9 PM and 8 AM. The home has a noise monitor. " + CAMERAS_TEXT},
+            VISITORS_RULE,
+            SMOKING_RULE,
+            {"h":"Fireplace","p":"Please don't use the fireplace."},
+            {"h":"Pets","p":"Up to 2 pets are welcome with a pet fee. No approval is needed within that limit; if you'd like to bring more pets, please reach out first. Pets may never be left alone in the home. Please keep pets off the beds and out of the hot tub, and clean up after them in the yard."},
+        ] + STAY_RULES + [BREAKAGES_RULE],
+        "WIFI_BACKUP": None,
     },
 }
 

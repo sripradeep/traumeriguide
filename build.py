@@ -116,7 +116,7 @@ def footer(p=None, rel=""):
             else f'<span class="brand-mark">{b["mark"]}</span>')
     return f'''<footer>
     <div class="wrap">
-      <div class="brand">{mark}{b["name"]}</div>{host}
+      <div class="brand">{mark}{b["name"]}</div>{host}{'<p class="signoff">Enjoy your stay! &mdash; Veedu</p>' if host else ""}
       <p>{val(p, "ADDRESS")}</p>
       <p>Questions about your stay? Text us at <a href="sms:{c.CONTACT_TEL}">{c.CONTACT_PHONE}</a> (preferred) or email <a href="mailto:{c.CONTACT_EMAIL}">{c.CONTACT_EMAIL}</a></p>
       <p class="legal">An independently published guest guide for {val(p, "GUIDE_FOR")}. Not affiliated with Airbnb. Hours, prices, and details for third-party businesses are approximate and may change — please confirm directly before visiting. Updated June 2026.</p>
@@ -138,9 +138,13 @@ def property_home_section(p):
             ph(f"../assets/img/{p['slug']}/bedroom.jpg", "Add bedroom.jpg", f"{p['name']} bedroom"),
             ph(f"../assets/img/{p['slug']}/kitchen.jpg", "Add kitchen.jpg", f"{p['name']} kitchen"),
         ])
-    wifi_net, wifi_pw = val(p, "WIFI_NETWORK"), val(p, "WIFI_PASSWORD")
+    wifi_net, wifi_pw, wifi_backup = val(p, "WIFI_NETWORK"), val(p, "WIFI_PASSWORD"), val(p, "WIFI_BACKUP")
+    backup = (f'''
+        <div class="row"><b>Backup WiFi Network:</b> <code>{wifi_backup}</code> (same password)</div>''' if wifi_backup else "")
     wifi = (f'''<div class="row"><b>WiFi Network:</b> <code>{wifi_net}</code></div>
-        <div class="row"><b>WiFi Password:</b> <code>{wifi_pw}</code></div>''' if wifi_net else "")
+        <div class="row"><b>WiFi Password:</b> <code>{wifi_pw}</code></div>{backup}''' if wifi_net else "")
+    lockbox = f'''
+        <div class="row" id="lockbox"><b>Lockbox:</b> {p['lockbox']}</div>''' if p.get("lockbox") else ""
     lock = ""
     if p.get("lock_steps"):
         note = f'<p class="steps-note">{p["lock_note"]}</p>' if p.get("lock_note") else ""
@@ -166,7 +170,7 @@ def property_home_section(p):
       <div class="info-card" id="entry">
         {wifi}
         <div class="row"><b>Check-in:</b> {p['checkin']} &nbsp;·&nbsp; <b>Check-out:</b> {p['checkout']}</div>
-        <div class="row"><b>Entry:</b> {p['entry']}</div>{lock}
+        <div class="row"><b>Entry:</b> {p['entry']}</div>{lock}{lockbox}
         <div class="row"><b>Sleeping arrangements:</b> {p['rooms_note']}</div>
       </div>{checkout}
       <div class="amenities-box" id="amenities" style="margin-bottom:24px;">
@@ -323,10 +327,15 @@ def quick_card(p):
     from urllib.parse import quote
     addr = val(p, "ADDRESS").replace(" · ", ", ")
     maps = "https://www.google.com/maps/search/?api=1&query=" + quote(addr)
-    wifi_net, wifi_pw = val(p, "WIFI_NETWORK"), val(p, "WIFI_PASSWORD")
+    wifi_net, wifi_pw, wifi_backup = val(p, "WIFI_NETWORK"), val(p, "WIFI_PASSWORD"), val(p, "WIFI_BACKUP")
+    backup = f'<div class="qc-sub">Backup network: {wifi_backup} (same password)</div>' if wifi_backup else ""
+    lockbox = f'''<div class="qc-wifi qc-lockbox">
+        <div class="ico">{c.ICONS['key']}</div>
+        <div class="qc-wifi-text"><div class="qc-label">Lockbox</div><div class="qc-text">{p['lockbox']}</div></div>
+      </div>''' if p.get("lockbox") else ""
     wifi = f'''<div class="qc-wifi">
         <div class="ico">{c.ICONS['wifi']}</div>
-        <div class="qc-wifi-text"><div class="qc-label">WiFi · {wifi_net}</div><code>{wifi_pw}</code></div>
+        <div class="qc-wifi-text"><div class="qc-label">WiFi · {wifi_net}</div><code>{wifi_pw}</code>{backup}</div>
         <button class="qc-copy" type="button" data-copy="{wifi_pw}">Copy</button>
       </div>''' if wifi_net else ""
     def action(href, icon, label, ext=False):
@@ -350,6 +359,7 @@ def quick_card(p):
           <div><div class="qc-label">Check-out by</div><div class="qc-value">{p['checkout']}</div></div>
         </div>
         {wifi}
+        {lockbox}
         <div class="qc-actions">{actions}</div>
         <div class="qc-save" hidden>
           <button class="qc-save-btn" type="button">{c.ICONS['download']}Save this guide to your home screen</button>
@@ -440,13 +450,17 @@ def search_index(p):
     E = []
     def add(t, c, x="", h=None, k="", s=0, b=None):
         E.append({k2: v for k2, v in dict(t=t, c=c, x=plain(x), h=h, k=k, s=s, b=b).items() if v not in (None, "", 0)})
-    net, pw = val(p, "WIFI_NETWORK"), val(p, "WIFI_PASSWORD")
+    net, pw, backup = val(p, "WIFI_NETWORK"), val(p, "WIFI_PASSWORD"), val(p, "WIFI_BACKUP")
     if net:
-        add("WiFi password", "Essentials", f"Network {net} · Password {pw}", "essentials", "wifi wi-fi internet network password", 1)
+        add("WiFi password", "Essentials", f"Network {net} · Password {pw}"
+            + (f" · Backup network {backup} (same password)" if backup else ""),
+            "essentials", "wifi wi-fi internet network password backup hotspot", 1)
     add("Check-in and check-out times", "Essentials", f"Check-in from {p['checkin']} · Check-out by {p['checkout']}",
         "essentials", "time arrive arrival leave departure early late", 1)
     add("Door code and smart lock", "Essentials", p["entry"] + " " + " ".join(p.get("lock_steps", [])),
         "entry", "door code lock keypad key entry get in red x", 1)
+    if p.get("lockbox"):
+        add("Lockbox", "Essentials", "Lockbox: " + p["lockbox"], "lockbox", "lockbox lock box key spare backup", 1)
     add("Parking", "Essentials", p["parking_note"], "parking", "car park parking spot space vehicle driveway", 1)
     if p.get("checkout_steps"):
         add("Check-out steps", "Essentials", " ".join(p["checkout_steps"]), "checkout", "checkout leaving departure dishes towels beds", 1)
