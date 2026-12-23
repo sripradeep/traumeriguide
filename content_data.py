@@ -212,7 +212,7 @@ SMOKING_RULE = {"h":"Smoking","p":"No smoking or vaping inside the home or on th
 VISITORS_RULE = {"h":"Visitors &amp; Events","p":"Visitors are welcome as long as the total number of people stays within the maximum guest count. No events or parties."}
 PETS_TEXT = ("Pets are welcome with a pet fee. No approval is needed within the pet limit; if you'd like to bring more pets, "
              "please reach out first. Pets may never be left alone in the home.")
-CAMERAS_TEXT = "Exterior cameras overlook the driveway, plus doorbell cameras."
+CAMERAS_TEXT = "Exterior cameras overlook the driveway, plus doorbell cameras. There are no cameras inside the home."
 STAY_RULES = [
     {"h":"Early Check-in &amp; Late Check-out","p":"Early check-in is free, subject to availability. Just ask. Late check-out usually isn't possible, but if the next night is free, you're welcome to book it."},
     {"h":"Supplies","p":"We provide a starter supply of household essentials, toiletries, coffee and basic cooking staples. Pantry foods such as rice and pasta aren't provided."},
