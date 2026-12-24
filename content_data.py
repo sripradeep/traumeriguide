@@ -238,14 +238,7 @@ CASITA_RULES = [dict(r, p=r["p"] + " The backyard is mostly fenced, but there's 
 # ------------------------------------------------------------ HOW-TOS ----
 # Short "how do I..." cards for the house. Each property picks the ones it has
 # in its "howtos" list; "intro" renders above the numbered "steps", "p" below.
-SMARTLOCK_STEPS = [
-    "<b>Wake it up:</b> tap the home button logo at the bottom left of the keypad.",
-    "<b>Enter your code:</b> just type it — no need to press the checkmark, it unlocks automatically.",
-    "<b>Listen:</b> you'll hear the motor whir as the green light flashes.",
-]
-SMARTLOCK_NOTE = "See a red X? Tap the Home button to reset and try again."
-
-# Casa: Schlage Encode deadbolt.
+# Casa and Casita: Schlage Encode deadbolt.
 SCHLAGE_ENCODE_STEPS = [
     "<b>Wake it up:</b> press the Schlage button (the logo at the bottom of the keypad).",
     "<b>Enter your code:</b> the deadbolt unlocks on its own.",
@@ -501,7 +494,7 @@ CASITA = {
     "stats": [("Bedrooms","1"), ("Bathrooms","1"), ("Max Guests","3"),
               ("To Uptown Sedona","~10 min"), ("To Tlaquepaque","~8 min"), ("To Devil's Bridge","~12 min")],
     "checkin": "4:00 PM", "checkout": "11:00 AM",
-    "entry": "Self check-in with a smart lock — your door code is sent about 24 hours before arrival. Enter through the patio.",
+    "entry": "Self check-in with a Schlage Encode smart lock — your door code is sent about 24 hours before arrival. Enter through the patio.",
     "parking_spot": "3", "parking_note": "1 dedicated spot — Space #3. Please keep the open area between spots clear for the other home's guests.",
     "amenities": ["Private hot tub (seats 5)","Queen bed + queen sleeper sofa",
         "Sleeper sofa & smart TV","Kitchenette with a 2-burner electric cooktop and a microwave that doubles as an air fryer (no full-size oven)",
@@ -509,7 +502,7 @@ CASITA = {
         "In-unit washer/dryer","High-speed WiFi","Free parking (1 spot)","Pet friendly (pet fee applies)"],
     "rooms_note": "1 queen bed plus a sectional in the living room that turns into a queen bed (see Around the House).",
     "lockbox": "Attached to the hot tub, on the side patio.",
-    "lock_steps": SMARTLOCK_STEPS, "lock_note": SMARTLOCK_NOTE,
+    "lock_steps": SCHLAGE_ENCODE_STEPS, "lock_note": SCHLAGE_ENCODE_NOTE,
     "checkout_steps": ["Leave beds and used towels where they are.", "There's no dishwasher here, so leave used dishes in the sink.",
                        "Turn off the lights.", "Lock all doors and windows."],
     "howtos": [TRAUMERI_HOT_TUB, HOWTO_HOT_TUB_CASITA, HOWTO_SLEEPER, HOWTO_COFFEE_KMINI, HOWTO_SPLIT_AC, HOWTO_GRILL_CASITA,
